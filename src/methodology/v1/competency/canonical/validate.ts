@@ -1,4 +1,3 @@
-import type { CompetencyBlock } from "../types.ts";
 import type {
   CanonicalCoverage,
   CanonicalMap,

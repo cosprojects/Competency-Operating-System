@@ -16,6 +16,7 @@ import presentationGrades from "../content/generated/matrix/grades/presentation.
 import uxresearchGrades from "../content/generated/matrix/grades/uxresearch.json";
 import gameGrades from "../content/generated/matrix/grades/game.json";
 import { findCompetency } from "./content";
+import { matrixContentVersionOf } from "../../../../src/methodology/v1/matrix/content-version";
 import type { FitStatus, MatrixGrade, MatrixLevel } from "../../../../src/methodology/v1/matrix/logic";
 export type { MatrixGrade, MatrixLevel, MatrixRequirement, MatrixSummary } from "../../../../src/methodology/v1/matrix/logic";
 export { derivePlanStudyState, summarizeMatrix } from "../../../../src/methodology/v1/matrix/logic";
@@ -113,13 +114,13 @@ export function listMatrixFamilies(): Array<{ key: string; label: string; count:
   })).filter((item) => item.count > 0);
 }
 
-export const matrixContentVersion = [
-  levels.levelsVersion,
-  professions.professionsVersion,
-  competencies.competenciesVersion,
-  fit.fitVersion,
-  ...Object.values(gradeFiles).map((file) => file.gradesVersion),
-].join("+");
+export const matrixContentVersion = matrixContentVersionOf({
+  levelsVersion: levels.levelsVersion,
+  professionsVersion: professions.professionsVersion,
+  competenciesVersion: competencies.competenciesVersion,
+  fitVersion: fit.fitVersion,
+  gradeVersions: Object.values(gradeFiles).map((file) => file.gradesVersion),
+});
 
 export function listMatrixProfessions(): MatrixProfession[] {
   return professions.professions.filter((profession) => profession.ready).sort((a, b) => a.order - b.order);

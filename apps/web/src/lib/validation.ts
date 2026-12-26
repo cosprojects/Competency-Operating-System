@@ -154,6 +154,8 @@ export const EVENT_NAMES = [
   "matrix_saved",
   "matrix_plan_to_study",
   "matrix_reassess",
+  "market_block_open",
+  "market_competency_click",
   "feedback_open",
   "feedback_submit",
   "return_visit",
@@ -200,6 +202,8 @@ const EVENT_PROP_KEYS = new Set([
   "requirement_count",
   "gap_count",
   "source",
+  "market_status",
+  "sample",
 ]);
 
 export const eventSchema = z.object({

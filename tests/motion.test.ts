@@ -1,25 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import {
-  EDGE_DRAW_MAX,
-  EDGE_DRAW_MAX_MS,
-  EDGE_DRAW_STEP_MS,
-  MAGNET_MAX_DEG,
-  MAGNET_MAX_PX,
-  MAGNET_RADIUS,
-  PARALLAX_MAX_PX,
-  clamp,
-  easeOutStructure,
-  edgeDelay,
-  enterDelay,
-  followFactor,
-  interpolateView,
-  magnetPull,
-  magnetTilt,
-  normalizedPointer,
-  readingOrder,
-  shouldTrackPointer,
-} from "../apps/web/src/lib/motion/tokens.ts";
+import { EDGE_DRAW_MAX, EDGE_DRAW_MAX_MS, EDGE_DRAW_STEP_MS, MAGNET_MAX_DEG, MAGNET_MAX_PX, MAGNET_RADIUS, clamp, easeOutStructure, edgeDelay, enterDelay, followFactor, interpolateView, magnetPull, magnetTilt, normalizedPointer, readingOrder, shouldTrackPointer } from "../apps/web/src/lib/motion/tokens.ts";
 
 describe("motion tokens", () => {
   it("clamp держит границы и не пропускает NaN", () => {

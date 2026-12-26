@@ -96,10 +96,8 @@ describe("политика приёмки: пять исходов", () => {
     assert.equal(decision.reason, "format_limit");
   });
 
-  it("устаревание снимает авто", () => {
-    const decision = classifyMaterial(signal({ ageDays: 900 }));
-    assert.equal(decision.outcome, "badge");
-    assert.equal(decision.reason, "stale_source");
+  it("возраст сам по себе не меняет решение и не добавляет бейдж", () => {
+    assert.deepEqual(classifyMaterial(signal({ ageDays: 900 })), classifyMaterial(signal()));
   });
 
   it("вердикт reject и низкая релевантность — отказ", () => {

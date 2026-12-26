@@ -1,6 +1,6 @@
 import path from "node:path";
 import type { Material, CompetencyBlock } from "../../competency/types.ts";
-import type { CompetenciesFile, ProfessionCompetencyFile } from "../../competency/model/types.ts";
+import type { ProfessionCompetencyFile } from "../../competency/model/types.ts";
 import { loadCatalog } from "../../competency/catalog.ts";
 import { LlmBudget } from "../../competency/llm/policy.ts";
 import {

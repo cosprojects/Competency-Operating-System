@@ -1,0 +1,45 @@
+{
+  "queriesVersion": "1.0.0",
+  "updatedAt": "2026-12-08",
+  "professions": {
+    "uxui": {
+      "professionId": "uxui",
+      "rabotaPaths": ["дизайнер", "UX/UI-дизайнер", "дизайнер интерфейсов"],
+      "habrQueries": {
+        "ru": ["UX/UI дизайнер", "UI/UX дизайнер", "дизайнер интерфейсов"],
+        "en": ["UX/UI designer", "UI/UX designer", "product designer"]
+      },
+      "hhQueries": {
+        "ru": ["UX/UI дизайнер", "дизайнер интерфейсов"],
+        "en": ["UX/UI designer"]
+      },
+      "titlePatterns": ["ux", "ui", "интерфейс", "interface", "product designer", "продуктовый дизайнер"]
+    },
+    "product": {
+      "professionId": "product",
+      "rabotaPaths": ["продуктовый дизайнер", "product designer"],
+      "habrQueries": {
+        "ru": ["продуктовый дизайнер", "product designer"],
+        "en": ["product designer", "product design"]
+      },
+      "hhQueries": {
+        "ru": ["продуктовый дизайнер"],
+        "en": ["product designer"]
+      },
+      "titlePatterns": ["product designer", "продуктовый дизайнер", "product design"]
+    },
+    "graphic": {
+      "professionId": "graphic",
+      "rabotaPaths": ["графический дизайнер", "дизайнер графики"],
+      "habrQueries": {
+        "ru": ["графический дизайнер", "дизайнер графики"],
+        "en": ["graphic designer", "visual designer"]
+      },
+      "hhQueries": {
+        "ru": ["графический дизайнер"],
+        "en": ["graphic designer"]
+      },
+      "titlePatterns": ["графический", "graphic", "visual designer", "брендинг", "branding"]
+    }
+  }
+}

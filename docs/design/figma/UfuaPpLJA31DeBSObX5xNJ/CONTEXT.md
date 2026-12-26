@@ -1,7 +1,7 @@
 # Figma snapshot: AXIONA - mvp
 
 - fileKey: `UfuaPpLJA31DeBSObX5xNJ`
-- lastModified: 2026-11-20T20:19:34Z
+- lastModified: 2026-11-25T13:18:42Z
 - API-вызовов: 6
 
 ## Страницы
@@ -22,60 +22,70 @@
 > Переменные недоступны на этом плане (variables/local вернул ошибку).
 ## Узлы
 
-### Variant=matrix competition / default (`474:9865`)
+### 404 (`409:8104`)
 
 ```json
 {
-  "id": "474:9865",
-  "name": "Variant=matrix competition / default",
-  "type": "COMPONENT",
-  "width": 861,
-  "height": 103,
+  "id": "409:8104",
+  "name": "404",
+  "type": "FRAME",
+  "width": 1512,
+  "height": 888,
   "children": [
     {
-      "id": "474:11214",
-      "name": "header",
-      "type": "FRAME",
-      "width": 831,
-      "height": 24,
+      "id": "439:14447",
+      "name": "404-image",
+      "type": "RECTANGLE",
+      "width": 751,
+      "height": 423
+    },
+    {
+      "id": "409:8203",
+      "name": "#text «Пока пусто»",
+      "type": "TEXT",
+      "width": 364,
+      "height": 68,
+      "text": "Упс! Страница не найдена. Работаю над этим.  "
+    },
+    {
+      "id": "409:8251",
+      "name": "button",
+      "type": "INSTANCE",
+      "width": 352,
+      "height": 44,
+      "componentId": "112:3747",
       "children": [
         {
-          "id": "474:11224",
-          "name": "text",
-          "type": "FRAME",
-          "width": 649,
-          "height": 18
-        },
-        {
-          "id": "474:11297",
-          "name": "Frame 17306",
-          "type": "FRAME",
-          "width": 172,
-          "height": 24
+          "id": "I409:8251;112:3749",
+          "name": "#text «Выбрать профессию»",
+          "type": "TEXT",
+          "width": 148,
+          "height": 22,
+          "text": "Назад на главную"
         }
       ]
     },
     {
-      "id": "474:11219",
-      "name": "Frame 17304",
-      "type": "FRAME",
-      "width": 831,
-      "height": 41,
+      "id": "498:8942",
+      "name": "nav-rail",
+      "type": "INSTANCE",
+      "width": 200,
+      "height": 467,
+      "componentId": "112:3681",
       "children": [
         {
-          "id": "474:11314",
-          "name": "Frame 17307",
+          "id": "I498:8942;353:9132",
+          "name": "menu items",
           "type": "FRAME",
-          "width": 57,
-          "height": 41
+          "width": 196,
+          "height": 239
         },
         {
-          "id": "474:11305",
-          "name": "Button",
-          "type": "INSTANCE",
-          "width": 225,
-          "height": 40,
-          "componentId": "2:9910"
+          "id": "I498:8942;353:10278",
+          "name": "bottom",
+          "type": "FRAME",
+          "width": 196,
+          "height": 156
         }
       ]
     }
@@ -84,11 +94,15 @@
 ```
 
 Тексты:
-- `474:9872` Пользовательские исследования
-- `474:11298` Сейчас 1 • Цель 3
-- `474:11312` Изучено
-- `474:11317` 0 из 8
-- `I474:11305;2:9911` Добавить к изучению 
+- `409:8203` Упс! Страница не найдена. Работаю над этим.  
+- `I409:8251;112:3749` Назад на главную
+- `I498:8942;353:9136;108:4498` Главная
+- `I498:8942;353:9137;108:4498` Направления
+- `I498:8942;353:9138;108:4485` Изучаю
+- `I498:8942;436:9967;108:4498` План
+- `I498:8942;353:8879;108:4498` Зачем это?
+- `I498:8942;353:8880;108:4498` Ваш фидбек
+- `I498:8942;113:8225` Войти
 
 ## Компоненты
 
@@ -104,8 +118,8 @@
 
 ```
 meta.json
-nodes/474-9865.json
+nodes/409-8104.json
 components.json
 styles.json
-images/474-9865.png
+images/409-8104.png
 ```

@@ -17,7 +17,6 @@ export interface QualityBar {
   minActiveSources: number;
   requirePrimarySource: boolean;
   requireSourceSummary: boolean;
-  maxSourceAgeDays: number;
   requireHumanReview: boolean;
 }
 
@@ -122,7 +121,6 @@ export type GapType =
   | "source_missing"
   | "source_not_primary_active"
   | "source_summary_missing"
-  | "source_stale"
   | "source_date_invalid"
   | "source_review_missing"
   | "source_review_incomplete"
@@ -588,18 +586,6 @@ export function evaluateRelease(
             sourceId: effectiveId,
             blocking: true,
           });
-        } else {
-          const ageDays = Math.floor((asOf.getTime() - checked.getTime()) / 86_400_000);
-          if (ageDays > inputs.manifest.qualityBar.maxSourceAgeDays) {
-            rowGaps.push({
-              professionId,
-              competencyId: competency.id,
-              type: "source_stale",
-              detail: `Источник ${effectiveId} проверен ${ageDays} дн. назад (лимит ${inputs.manifest.qualityBar.maxSourceAgeDays})`,
-              sourceId: effectiveId,
-              blocking: true,
-            });
-          }
         }
 
         const link = inputs.linksByCompetency.get(competency.id);

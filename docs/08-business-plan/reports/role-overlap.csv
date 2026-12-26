@@ -1,0 +1,14 @@
+role,fit_count,unique_to_role,best_matches,shared_with_best,grade_requirements,missing_in_draft
+3ddesigner,21,8,artdir|graphic,13,83,45
+aidesigner,34,7,product,26,105,73
+appdesign,30,5,uxui,24,98,54
+artdir,24,7,graphic,17,94,55
+game,34,10,uxui,23,98,30
+graphic,21,3,artdir,17,92,42
+interior,21,9,3ddesigner|artdir|graphic|motion|presentation,12,78,45
+motion,27,9,appdesign|game|uxui,16,94,58
+presentation,19,6,artdir|graphic|motion,13,82,49
+product,30,3,aidesigner,26,99,57
+uxresearch,21,8,game|product|uxui,13,83,40
+uxui,27,0,aidesigner|product,25,91,50
+webdesigner,29,6,appdesign,23,98,54

@@ -5,7 +5,7 @@ import type { CanonicalMap } from "../canonical/types.ts";
 import { canonicalIdsByBlock, withDerivedCanonicalIds } from "../canonical/block-coverage.ts";
 import { emptyCatalog, loadCatalog, validateCatalog } from "../catalog.ts";
 import { professionIdOf, professionSlugOf } from "../priority/source.ts";
-import { dataDir, flagValue, readJson } from "./common.ts";
+import { flagValue, readJson } from "./common.ts";
 
 function mergeTags(blocks: CompetencyBlock[]): TagRecord[] {
   const byId = new Map<string, TagRecord>();

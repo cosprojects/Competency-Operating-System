@@ -1,12 +1,6 @@
 import type { TagRecord } from "../types.ts";
 import { normalizeTitle } from "../sources/common.ts";
-import type {
-  MappingCoverage,
-  MappingSupport,
-  MappingValidationInput,
-  MappingValidationResult,
-  TagMappingFile,
-} from "./types.ts";
+import type { MappingCoverage, MappingSupport, MappingValidationInput, MappingValidationResult } from "./types.ts";
 import { supportOf } from "./types.ts";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

@@ -103,6 +103,10 @@ describe("auth-core: origin и IP", () => {
 
   it("отклоняет чужой origin", () => {
     assert.equal(sameOriginValues("https://evil.example", "https://app.example/login"), false);
+    assert.equal(
+      sameOriginValues("http://127.0.0.1:3101", "http://localhost:3101/api/matrix/preview"),
+      true,
+    );
   });
 
   it("хэширует IP стабильно и без сырого адреса", () => {

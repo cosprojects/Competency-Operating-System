@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 import { PlanStepper } from "@/components/plan/PlanStepper";
 import { getCurrentUser } from "@/lib/auth";
 import { getLatestMatrix } from "@/lib/matrix-server";
-import { getGradeHighlightRows, getMatrixGrades, getMatrixProfession } from "@/lib/matrix";
+import { getMatrixRows, getGradeHighlightRows, getMatrixGrades, getMatrixProfession } from "@/lib/matrix";
 import { NOINDEX_NOFOLLOW } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
 export default async function PlanGradePage({
   searchParams,
 }: {
-  searchParams: Promise<{ profession?: string; grade?: string }>;
+  searchParams: Promise<{ profession?: string; grade?: string; focus?: string }>;
 }) {
-  const { profession: requestedProfession, grade: requestedGrade } = await searchParams;
+  const { profession: requestedProfession, grade: requestedGrade, focus } = await searchParams;
   const profession = getMatrixProfession(requestedProfession ?? "uxui");
   if (!profession) redirect("/plan/start");
 
@@ -36,6 +36,10 @@ export default async function PlanGradePage({
     ? requestedGrade
     : fallbackGrade;
   const selected = selectedCode ? grades.find((grade) => grade.code === selectedCode) : undefined;
+  const focused = profession.slug === "uxui" && typeof focus === "string"
+    ? grades.flatMap(g => getMatrixRows(profession.slug, g.code)).find(row => row.id === focus)
+    : undefined;
+  const target = selected?.requirements.find(row => row.competencyId === focused?.id);
   const selectedHighlights = selected ? getGradeHighlightRows(profession.slug, selected.code) : [];
 
   return (
@@ -48,6 +52,10 @@ export default async function PlanGradePage({
           Выбери тот, который описывает твою текущую работу, а не желаемую должность. Это ориентир: в
           компании грейды могут называться иначе.
         </p>
+        {focused && <p className="demand-focus">
+          <Link href={`/professions/uxui/${encodeURIComponent(focused.id)}?layer=demand`}>← {focused.title}</Link>
+          {selected && (target ? ` · Цель для этого грейда — ${target.targetLevel} из 4` : " · В требования этого грейда не входит")}
+        </p>}
         <Link className="plan-back" href="/plan/start">
           ← Другая профессия
         </Link>
@@ -60,7 +68,7 @@ export default async function PlanGradePage({
             return (
               <Link
                 className={`plan-grade-option${active ? " is-active" : ""}`}
-                href={`/plan/grade?profession=${profession.slug}&grade=${grade.code}`}
+                href={`/plan/grade?profession=${profession.slug}&grade=${grade.code}${focused ? "&focus=" + encodeURIComponent(focused.id) : ""}`}
                 key={grade.code}
                 aria-current={active ? "true" : undefined}
                 aria-checked={active}
@@ -102,7 +110,7 @@ export default async function PlanGradePage({
               </div>
               <Link
                 className="learning-next-cta"
-                href={`/plan/assess?profession=${profession.slug}&grade=${selected.code}`}
+                href={`/plan/assess?profession=${profession.slug}&grade=${selected.code}${target ? "&focus=" + encodeURIComponent(target.competencyId) : ""}`}
               >
                 Далее
                 <IconArrowRight />

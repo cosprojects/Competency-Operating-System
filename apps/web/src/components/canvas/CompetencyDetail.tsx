@@ -118,6 +118,8 @@ export function CompetencyDetail({
   viewer,
   expanded,
   onToggleExpanded,
+  showMatrix,
+  demand,
   onClose,
 }: {
   profession: CanvasProfession;
@@ -127,6 +129,8 @@ export function CompetencyDetail({
   viewer: CanvasViewer | null;
   expanded: boolean;
   onToggleExpanded: () => void;
+  showMatrix?: boolean;
+  demand?: React.ReactNode;
   onClose: () => void;
 }) {
   const returnTo = `/professions/${profession.slug}/${competency.id}`;
@@ -148,6 +152,46 @@ export function CompetencyDetail({
   );
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const headRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const rail = headRef.current?.closest<HTMLElement>(".detail-rail");
+    if (!rail) return;
+    const narrow = matchMedia("(max-width: 900px)");
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previous = document.body.style.overflow;
+    function update() {
+      if (!rail) return;
+      if (narrow.matches) {
+        rail.setAttribute("role", "dialog");
+        rail.setAttribute("aria-modal", "true");
+        document.body.style.overflow = "hidden";
+        rail.querySelector<HTMLElement>(".detail-close")?.focus({ preventScroll: true });
+      } else {
+        rail.removeAttribute("role");
+        rail.removeAttribute("aria-modal");
+        document.body.style.overflow = previous;
+      }
+    }
+    function trap(event: KeyboardEvent) {
+      if (!rail || !narrow.matches || event.key !== "Tab" || document.querySelector('[role="dialog"]:not(.detail-rail)')) return;
+      const targets = Array.from(rail.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],summary,[tabindex="0"]'))
+        .filter(el => el.getClientRects().length);
+      const first = targets[0], last = targets[targets.length - 1];
+      if (!rail.contains(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
+    }
+    update();
+    narrow.addEventListener("change", update);
+    document.addEventListener("keydown", trap);
+    return () => {
+      narrow.removeEventListener("change", update);
+      document.removeEventListener("keydown", trap);
+      document.body.style.overflow = previous;
+      if (narrow.matches && trigger?.isConnected) trigger.focus({ preventScroll: true });
+    };
+  }, []);
 
   // Шапка компетенции сжимается непрерывно по скроллу: без дискретных
   // состояний, высота плавно следует за прокруткой.
@@ -178,6 +222,7 @@ export function CompetencyDetail({
       if (rounded === lastProgress) return;
       lastProgress = rounded;
       head.style.setProperty("--head-collapse", String(rounded));
+      head.classList.toggle("compact-demand", rounded >= 0.9);
     };
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
@@ -201,11 +246,22 @@ export function CompetencyDetail({
       window.removeEventListener("resize", remeasure);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [showMatrix]);
 
   const learnedCount = learnedIds.size;
   const learnedPercent = studyItems.length > 0 ? Math.round((learnedCount / studyItems.length) * 100) : 0;
   const materialCounts = materialGroups.map((group) => ({ id: group.id, title: group.title, count: group.sources.length }));
+
+  const description = (<>
+        <p className="detail-desc">{competency.definition}</p>
+        <div className="detail-tags">
+          {tags.map((tag) => (
+            <span className="pill" key={tag}>
+              {tag}
+            </span>
+          ))}
+        </div>
+  </>);
 
   function markLearned(itemId: string, learned: boolean) {
     setLearnedIds((current) => {
@@ -218,7 +274,7 @@ export function CompetencyDetail({
 
   return (
     <aside
-      className={`detail-rail${expanded ? " is-expanded" : ""}`}
+      className={`detail-rail${showMatrix ? " pm-rail" : ""}${expanded ? " is-expanded" : ""}`}
       aria-label={`Компетенция: ${competency.title}`}
     >
       <header className="detail-head" ref={headRef}>
@@ -250,14 +306,7 @@ export function CompetencyDetail({
         </div>
 
         <h2>{competency.title}</h2>
-        <p className="detail-desc">{competency.definition}</p>
-        <div className="detail-tags">
-          {tags.map((tag) => (
-            <span className="pill" key={tag}>
-              {tag}
-            </span>
-          ))}
-        </div>
+        {!showMatrix && description}
         {viewer ? (
           <div className="study-progress">
             <div
@@ -279,7 +328,11 @@ export function CompetencyDetail({
           </div>
         ) : null}
       </header>
-
+      {demand}
+      {showMatrix && <details className="pm-about">
+        <summary>О компетенции</summary>
+        {description}
+      </details>}
       <DetailBlock
         title="Что нужно знать"
         count={competency.knowledge.length}

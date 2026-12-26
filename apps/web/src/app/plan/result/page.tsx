@@ -7,6 +7,7 @@ import { ViewEvent } from "@/components/ViewEvent";
 import { getCurrentUser } from "@/lib/auth";
 import { getLatestMatrix, loadStudyProgress } from "@/lib/matrix-server";
 import { summarizeMatrix } from "@/lib/matrix";
+import { getProfessionMarketLookup, isMarketDemo } from "@/lib/market";
 import { NOINDEX_NOFOLLOW } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -44,6 +45,7 @@ export default async function PlanResultPage() {
     user.id,
     latest.rows.map((row) => row.id),
   );
+  const market = getProfessionMarketLookup(latest.profession.slug);
 
   return (
     <div className="plan-page">
@@ -56,7 +58,13 @@ export default async function PlanResultPage() {
           assess: `/plan/assess?profession=${latest.profession.slug}&grade=${latest.grade.code}`,
         }}
       />
-      <MatrixResult latest={latest} summary={summary} study={study} />
+      <MatrixResult
+        latest={latest}
+        summary={summary}
+        study={study}
+        market={market}
+        marketStatus={isMarketDemo() ? "demo" : "ready"}
+      />
     </div>
   );
 }

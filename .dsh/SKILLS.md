@@ -1,7 +1,7 @@
 # Навыки и команды проекта
 
-> Сгенерировано из `~/Documents/dsh-skills` — не редактируй вручную.
-> Обновить: `~/Documents/dsh-skills/render-index.mjs --project /Users/kirillnevzorov/Competency-Operating-System`.
+> Сгенерировано из `~/dev/dsh-skills` — не редактируй вручную.
+> Обновить: `~/dev/dsh-skills/render-index.mjs --project /Users/kirillnevzorov/Competency-Operating-System`.
 
 ## Доступные агентские навыки
 
@@ -29,7 +29,14 @@
 | `npm run changelog:apply` | `node --experimental-strip-types scripts/changelog/apply.ts` |
 | `npm run changelog:check` | `node --experimental-strip-types scripts/changelog/apply.ts -- --check` |
 | `npm run agents:check` | `sh scripts/check-agent-assets.sh` |
+| `npm run doctor:scan` | `node --experimental-strip-types scripts/code-doctor/cli.ts scan` |
+| `npm run doctor:apply` | `node --experimental-strip-types scripts/code-doctor/cli.ts apply` |
+| `npm run doctor:rollback` | `node --experimental-strip-types scripts/code-doctor/cli.ts rollback` |
+| `npm run doctor:report` | `node --experimental-strip-types scripts/code-doctor/cli.ts report` |
+| `npm run doctor:state` | `node --experimental-strip-types scripts/code-doctor/cli.ts state` |
 | `npm run copy:check` | `node scripts/web/copy-check.mjs` |
+| `npm run og:build` | `node scripts/web/build-og-image.mjs` |
+| `npm run seo:verify` | `node scripts/seo/verify.mjs` |
 | `npm run figma:compare` | `node scripts/web/figma-compare.mjs` |
 | `npm run deck:build` | `node scripts/deck/build.mjs` |
 | `npm run deck:verify` | `node scripts/deck/verify.mjs` |
@@ -99,9 +106,22 @@
 | `npm run guides:review` | `node --env-file-if-exists=.env.local --experimental-strip-types src/methodology/v1/guides/cli/review.ts` |
 | `npm run matrix:validate` | `node --experimental-strip-types src/methodology/v1/matrix/cli/validate.ts` |
 | `npm run matrix:report` | `node --experimental-strip-types src/methodology/v1/matrix/cli/validate.ts` |
+| `npm run market:fixtures` | `node --experimental-strip-types scripts/market/make-demo-fixtures.ts` |
+| `npm run market:demo` | `node --experimental-strip-types src/methodology/v1/market/cli/demo.ts` |
+| `npm run market:validate` | `node --experimental-strip-types src/methodology/v1/market/cli/validate.ts` |
+| `npm run market:benchmark` | `node --experimental-strip-types src/methodology/v1/market/cli/benchmark.ts` |
+| `npm run market:doctor` | `node --experimental-strip-types src/methodology/v1/market/cli/doctor.ts` |
+| `npm run market:collect` | `node --env-file-if-exists=.env.local --experimental-strip-types src/methodology/v1/market/cli/collect.ts` |
+| `npm run market:map` | `node --experimental-strip-types src/methodology/v1/market/cli/map.ts` |
+| `npm run market:aggregate` | `node --experimental-strip-types src/methodology/v1/market/cli/aggregate.ts` |
+| `npm run market:pipeline` | `node --experimental-strip-types src/methodology/v1/market/cli/pipeline.ts` |
+| `npm run market:rollback` | `node --experimental-strip-types src/methodology/v1/market/cli/rollback.ts` |
+| `npm run market:publish` | `node --experimental-strip-types src/methodology/v1/market/cli/pipeline.ts` |
+| `npm run market:hh-auth` | `node --env-file-if-exists=.env.local scripts/market/hh-auth.mjs` |
+| `npm run market:hh-token` | `node --env-file-if-exists=.env.local scripts/market/hh-token.mjs` |
 
 ## Как пользоваться
 
 - В сообщении: `/имя-навыка` — например `/ux-copy` или `/ba-spec`.
 - Или словами: «перепиши этот текст», «проверь документацию» — агент загрузит подходящий навык сам.
-- Полный реестр всех ролей: `~/Documents/dsh-skills/INDEX.md`.
+- Полный реестр всех ролей: `~/dev/dsh-skills/INDEX.md`.

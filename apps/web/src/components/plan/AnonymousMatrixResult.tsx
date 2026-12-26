@@ -6,8 +6,13 @@ import { MatrixResult, type MatrixResultData } from "@/components/plan/MatrixRes
 import { PlanStepper } from "@/components/plan/PlanStepper";
 import { readMatrixDraft } from "@/lib/matrix-draft";
 import type { MatrixPreview, MatrixSummary } from "@/lib/matrix";
+import type { MarketLookup } from "@/lib/market";
 
-type Preview = MatrixPreview & { summary: MatrixSummary };
+type Preview = MatrixPreview & {
+  summary: MatrixSummary;
+  market: MarketLookup | null;
+  marketStatus: "ready" | "demo" | "empty";
+};
 
 type State =
   | { status: "loading" }
@@ -99,7 +104,14 @@ export function AnonymousMatrixResult() {
           assess: `/plan/assess?profession=${data.profession.slug}&grade=${data.grade.code}`,
         }}
       />
-      <MatrixResult latest={latest} summary={data.summary} study={{}} anonymous />
+      <MatrixResult
+        latest={latest}
+        summary={data.summary}
+        study={{}}
+        market={data.market}
+        marketStatus={data.marketStatus}
+        anonymous
+      />
     </div>
   );
 }

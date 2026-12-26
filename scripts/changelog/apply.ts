@@ -9,17 +9,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import {
-  latestEntryDate,
-  parseChangelog,
-  readChangelog,
-  renderChangelog,
-  splitSentences,
-  upsertEntry,
-  validateEntries,
-  validateEntry,
-  type ChangelogEntry,
-} from "./changelog-file.ts";
+import { latestEntryDate, parseChangelog, renderChangelog, splitSentences, upsertEntry, validateEntries, validateEntry, type ChangelogEntry } from "./changelog-file.ts";
 import { readState, stateAfterLog, writeState } from "./window.ts";
 import {
   flagValue,

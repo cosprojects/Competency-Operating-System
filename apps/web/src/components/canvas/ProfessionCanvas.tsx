@@ -1,5 +1,9 @@
 "use client";
 
+import { personalLayer, type Grade, type Snapshot } from "@/lib/personal-layer";
+import { readMatrixDraft } from "@/lib/matrix-draft";
+import { PersonalList, PersonalContext, PersonalDetail } from "./PersonalLayer";
+import { DemandContext, DemandDetail, DemandList } from "./Demand";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CanvasToolbar } from "@/components/canvas/CanvasToolbar";
@@ -7,6 +11,7 @@ import { useDragToScroll } from "@/components/canvas/useDragToScroll";
 import { CompetencyDetail } from "@/components/canvas/CompetencyDetail";
 import { CompetencyTile } from "@/components/canvas/CompetencyTile";
 import { CompetencyGraph, type GraphHandle } from "@/components/canvas/CompetencyGraph";
+import { MarketBlock } from "@/components/plan/MarketBlock";
 import type {
   CanvasCompetency,
   CanvasProfession,
@@ -71,6 +76,9 @@ export function ProfessionCanvas({
   professionSaved,
   initialCompetencyId,
   initialView = "board",
+  matrixGrades,
+  snapshot,
+  market = null,
   prevProfession,
   nextProfession,
 }: {
@@ -82,6 +90,10 @@ export function ProfessionCanvas({
   professionSaved: boolean;
   initialCompetencyId?: string;
   initialView?: GraphMode;
+  /** Рынок P0: блок в рейле, только для разрешённых профессий. */
+  matrixGrades: Grade[];
+  snapshot: Snapshot | null;
+  market?: import("@/lib/market").MarketBlockView | null;
   prevProfession?: { slug: string; title: string } | null;
   nextProfession?: { slug: string; title: string } | null;
 }) {
@@ -252,12 +264,16 @@ export function ProfessionCanvas({
       // поисковик видит отдельный адрес вместо параметра фильтра.
       const url = new URL(window.location.href);
       url.pathname = `/professions/${profession.slug}/${encodeURIComponent(id)}`;
-      window.history.replaceState(null, "", url);
+      if (url.pathname !== location.pathname) window.history.pushState(null, "", url);
     },
     [profession.id, profession.slug, scrollTileIntoView, cancelAutoOpen],
   );
 
   const selectFromGraph = useCallback((id: string) => select(id, { scroll: true }), [select]);
+  const selectFromMarket = useCallback(
+    (id: string) => select(id, { scroll: true, focusGraph: true }),
+    [select],
+  );
   const selectFromTile = useCallback((id: string) => select(id, { focusGraph: true }), [select]);
 
   const closeDetail = useCallback(() => {
@@ -281,16 +297,13 @@ export function ProfessionCanvas({
   useEffect(() => {
     if (!selectedId) return;
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key !== "Escape") return;
-      setExpanded((current) => {
-        if (current) return false;
-        setSelectedId(null);
-        return false;
-      });
+      if (event.key !== "Escape" || event.defaultPrevented || document.querySelector('[role="dialog"]:not(.detail-rail)')) return;
+      if (expanded) setExpanded(false);
+      else closeDetail();
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedId]);
+  }, [selectedId, expanded, closeDetail]);
 
   /**
    * Секвенция открытия профессии: сначала появляется левый рейл и собирается
@@ -304,7 +317,7 @@ export function ProfessionCanvas({
    */
   useEffect(() => {
     if (autoOpenDoneRef.current) return;
-    if (initialCompetencyId) return;
+    if (initialCompetencyId || new URLSearchParams(location.search).has("layer")) return;
     // На мобильных первая компетенция не открывает шторку сама — только по тапу.
     if (window.matchMedia("(max-width: 900px)").matches) return;
     const firstId = profession.sections
@@ -356,9 +369,75 @@ export function ProfessionCanvas({
     return () => window.clearTimeout(timer);
   }, [initialCompetencyId, byId, scrollTileIntoView]);
 
+  const pilot = profession.slug === "uxui" && market && !market.insufficient && !market.stale ? market : null;
+  const [layer, setLayer] = useState("overview");
+  const [mode, setMode] = useState<"gap" | "market">("gap");
+  const [guest, setGuest] = useState<Snapshot | null>(null);
+  const uxui = profession.slug === "uxui";
+  useEffect(() => {
+    function restore() {
+      const id = location.pathname.split("/")[3] ?? "";
+      const params = new URLSearchParams(location.search);
+      const next = params.get("layer");
+      setLayer(next === "matrix" || (next === "demand" && pilot) ? next : "overview");
+      setSelectedId(byId.has(id) ? id : null);
+      setExpanded(false);
+      if (byId.has(id)) requestAnimationFrame(() => graphRef.current?.focus(id));
+    }
+    if (uxui || market) restore();
+    window.addEventListener("popstate", restore);
+    window.addEventListener("pageshow", restore);
+    const params = new URLSearchParams(location.search);
+    setMode(params.get("priority") === "market" ? "market" : "gap");
+    if (!viewer) setGuest(readMatrixDraft());
+    return () => {
+      window.removeEventListener("popstate", restore);
+      window.removeEventListener("pageshow", restore);
+    };
+  }, [uxui, viewer, pilot, byId, market]);
+  const available = useMemo(() => new Set(competencies.map(c => c.id)), [competencies]);
+  const marketMap = useMemo(() => pilot
+    ? new Map(pilot.items.map(row => [row.competencyId, row])) : null, [pilot]);
+  const demand = layer === "demand" ? marketMap : null;
+  const mine = uxui && layer === "matrix";
+  const personal = useMemo(() => mine ? personalLayer(matrixGrades, viewer ? snapshot : guest,
+    new Map(competencies.map(c => [c.id, c.title])), marketMap) : null,
+    [mine, matrixGrades, viewer, snapshot, guest, competencies, marketMap]);
+  const personalItems = useMemo(() => personal
+    ? new Map(personal.items.map(it => [it.id, it])) : null, [personal]);
+  const previousView = useRef(view);
+  useEffect(() => {
+    const changed = previousView.current !== view;
+    previousView.current = view;
+    if (!changed || !personal || !selectedId) return;
+    const frame = requestAnimationFrame(() => graphRef.current?.focus(selectedId));
+    return () => cancelAnimationFrame(frame);
+  }, [view, personal, selectedId]);
+  const resultHref = "/plan/result";
+  function changePriority(next: "gap" | "market") {
+    setMode(next);
+    const url = new URL(location.href);
+    url.searchParams.set("priority", next);
+    history.replaceState(null, "", url);
+  }
+  function switchLayer(next: string) {
+    cancelAutoOpen();
+    if (!location.pathname.split("/")[3]) setSelectedId(null);
+    setLayer(next);
+    const url = new URL(location.href);
+    if (next !== "overview") url.searchParams.set("layer", next);
+    else url.searchParams.delete("layer");
+    history.replaceState(null, "", url);
+    railScrollRef.current?.scrollTo(0, 0);
+    if (next === "demand" && pilot) trackClient("market_block_open", {
+      profession_id: pilot.professionId, market_status: pilot.status, sample: pilot.sample,
+    });
+  }
   const selected = selectedId ? byId.get(selectedId) : undefined;
   const selectedState = selectedId ? states[selectedId] : undefined;
 
+  const comparison = selected && personal ? <PersonalDetail item={personalItems?.get(selected.id)}
+    grade={personal.grade} resultHref={resultHref} /> : null;
   return (
     <div className={`canvas-screen${selected ? " has-detail" : ""}${expanded ? " is-expanded" : ""}`}>
       {selected ? <div className="sheet-backdrop" role="presentation" onClick={closeDetail} /> : null}
@@ -429,8 +508,13 @@ export function ProfessionCanvas({
             )}
           </div>
           <h1 className="summary-title">{profession.title}</h1>
-          <p className="summary-desc">{profession.description}</p>
-          <div className="coverage">
+          {uxui && <div className="demand-switch pm-switch" role="group" aria-label="Слой схемы">
+            <button type="button" aria-pressed={layer==="overview"} onClick={() => switchLayer("overview")}>Обзор</button>
+            {pilot && <button type="button" data-layer="demand" aria-pressed={!!demand} onClick={() => switchLayer("demand")}>Спрос</button>}
+            <button type="button" data-layer="matrix" aria-pressed={mine} onClick={() => switchLayer("matrix")}>Моя матрица</button>
+          </div>}
+          <p hidden={!!demand || mine} className="summary-desc">{profession.description}</p>
+          <div hidden={!!demand || mine} className="coverage">
             <div className="coverage-bar" aria-hidden="true">
               <span style={{ width: `${profession.percent}%` }} />
             </div>
@@ -444,6 +528,18 @@ export function ProfessionCanvas({
         </div>
 
         <div className="rail-scroll" ref={railScrollRef}>
+          {mine ? personal ? <PersonalList data={personal} selected={selectedId} select={selectFromMarket}
+            mode={mode} setMode={changePriority} demo={pilot?.status === "demo"} resultHref={resultHref} />
+            : <section className="pm-layer pm-start">
+              <h3>{snapshot?.stale ? "Требования изменились" : "Сравни себя с грейдом"}</h3>
+              <p>Выбери грейд и заверши самооценку. На схеме появятся твои уровни и цели по каждой компетенции грейда.</p>
+              <Link className="button" href="/plan/grade?profession=uxui">Выбрать грейд</Link>
+            </section> : pilot && demand ? <DemandList market={pilot} selected={selectedId} available={available}
+            select={id => {
+              trackClient("market_competency_click", { profession_id: pilot.professionId,
+                competency_id: id, market_status: pilot.status, sample: pilot.sample });
+              selectFromMarket(id);
+            }} /> : <>
           <div className="section-list">
           {profession.sections.map((section, index) => (
             <section
@@ -487,6 +583,9 @@ export function ProfessionCanvas({
               сообщи о пробеле
             </FeedbackTrigger>
           </div>
+
+          {market && !pilot ? <MarketBlock available={available} market={market} onSelect={selectFromMarket} /> : null}
+          </>}
         </div>
       </div>
 
@@ -518,6 +617,8 @@ export function ProfessionCanvas({
           <p className="canvas-search-hint">В этой профессии нет навыков по запросу «{query.trim()}».</p>
         ) : null}
 
+        <PersonalContext.Provider value={personalItems}>
+        <DemandContext.Provider value={demand}>
         <CompetencyGraph
           ref={graphRef}
           nodes={graphNodes}
@@ -530,6 +631,8 @@ export function ProfessionCanvas({
           onZoomChange={setZoomPercent}
         />
 
+        </DemandContext.Provider>
+        </PersonalContext.Provider>
         <CanvasToolbar
           zoomPercent={zoomPercent}
           view={view}
@@ -545,6 +648,8 @@ export function ProfessionCanvas({
         // (COS-COM-007 §5), а внутренний скролл честно начинается сверху.
         <CompetencyDetail
           key={selected.id}
+          showMatrix={!!comparison}
+          demand={pilot ? <DemandDetail id={selected.id} market={pilot} personal={comparison} /> : comparison && <section className="demand-detail">{comparison}</section>}
           profession={profession}
           competency={selected}
           state={selectedState ?? { saved: false, status: "NOT_STARTED" }}

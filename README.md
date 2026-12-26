@@ -15,6 +15,7 @@ MVP — слой сборки компетенций и ресурсной ба�
 - Content gate: 514/616 связей опубликовано, 157/157 компетенций, 0 пробелов. `release:validate` — PASS. AI native дизайнер — 16 секций, 67 компетенций; гейм-дизайнер — 8 секций, 57 компетенций; у всех дизайнерских профессий — слои «Продуктовые и профессиональные навыки», «Общепрофессиональные навыки» и «Лидерство и развитие».
 - Source review — AI-assisted (1 387 решений); человеческий spot-check основателя проведён 2026-11-09, остались некритичные расхождения. Манифест — `ready`.
 - **«План»** — матрица компетенций и самооценка по грейдам для всех 13 профессий: выбор профессии и грейда, уровни 0–4, сильные стороны и разрывы, связь с «Изучаю». Это самооценка, не аттестация; LLM, цели и лид-режим не входят. `npm run matrix:validate` — проверка контента.
+- **Рынок P0** — частота упоминаний требований в открытых вакансиях как контекст матрицы: свёрнутый блок в рейле профессии и строки в разрывах. Три сигнала без единого балла; СНГ, 3 профессии, 37 компетенций. См. `COS-REL-018`; реальный сбор только после legal-approved источников.
 
 ## Основной инструмент: агрегация по профессиям
 
@@ -113,6 +114,49 @@ npm run guides:review -- --sample 0.2 --concurrency 4                           
 Нужны `BRAVE_API_KEY` и `DEEPSEEK_API_KEY` в корневом `.env.local`; прогон кеширует поиск,
 страницы и ответы LLM в `data/guides/.cache`, поэтому повторный запуск почти бесплатный.
 Контракт и планка качества — [`AGENTS-guides-writer`](agents/AGENTS-guides-writer.md).
+
+## Рынок вакансий P0
+
+P0 проверяет рыночный слой внутри матрицы, а не отдельным разделом: блок в левом рейле
+профессии и строки «В вакансиях» в разрывах. Отдельных страниц, навигации и SEO нет.
+Границы и гейты — [`COS-REL-018`](docs/12-release/COS-REL-018-Market-P0-Scope.md),
+метод — [`COS-RES-038`](docs/09-research/COS-RES-038-Market-Vacancy-Method.md).
+
+```bash
+npm run market:doctor                         # источники, legal, запросы, P0-пул
+npm run market:fixtures                       # синтетические вакансии стенда
+npm run market:demo                           # настоящий пайплайн по «рыбным» данным
+npm run market:benchmark                      # precision на золотом наборе
+npm run market:validate                       # инварианты latest/demo
+npm run market:pipeline -- --demo             # demo + validate + benchmark
+```
+
+Стенд:
+
+```bash
+MARKET_DEMO=1 npm --workspace apps/web run dev -- -p 3101
+# http://localhost:3101/professions/uxui — блок в рейле
+# http://localhost:3101/plan/result — строки рынка (черновик матрицы в localStorage)
+```
+
+### hh.ru
+
+API одобрен, доступ — OAuth `authorization_code`. Секрет и токены живут только в
+`.env.local` (gitignored), не в репозитории:
+
+```bash
+npm run market:hh-auth                         # ссылка авторизации
+npm run market:hh-token -- --code <code>       # обмен code → HH_ACCESS_TOKEN
+npm run market:hh-token -- --refresh           # продлить токен
+npm run market:collect -- --source hh --profession uxui,product,graphic
+```
+
+Реальный сбор (`market:collect`, `market:map`, `market:aggregate --write`) требует
+источника с `legalReview: "approved"`; до этого он останавливается. hh.ru не парсится
+сайтом — только официальный API с токеном. Adzuna в P0 не используется.
+Публикация снимка автоматическая после гейтов: схема, PII/цитаты, версия матрицы,
+покрытие, golden precision, выборка и diff-guard. При провале остаётся предыдущий
+`latest.json`, пишется отчёт.
 
 ## Быстрый старт
 

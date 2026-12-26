@@ -8,7 +8,7 @@ AI-native платформа компетенций: карта професси
 
 ## Навыки агента
 
-Глобальные навыки подключены из `~/Documents/dsh-skills` (симлинки в `.dsh/skills`), проектный
+Глобальные навыки подключены из `~/dev/dsh-skills` (симлинки в `.dsh/skills`), проектный
 `/changelog` лежит прямо в `.dsh/skills/changelog` и коммитится вместе с репозиторием:
 
 | Команда | Роль |
@@ -19,7 +19,7 @@ AI-native платформа компетенций: карта професси
 | `/changelog` | лог обновлений: собрать дайджест рабочей сессии и обновить блок на главной |
 
 - Полная шпаргалка проекта (навыки + npm-скрипты): `.dsh/SKILLS.md`.
-- Реестр всех ролей и навыков: `~/Documents/dsh-skills/INDEX.md`.
+- Реестр всех ролей и навыков: `~/dev/dsh-skills/INDEX.md`.
 - Перед импровизацией проверь, есть ли подходящий навык, и используй его.
 
 ## Голос и тексты
@@ -32,7 +32,7 @@ AI-native платформа компетенций: карта професси
 Перед любой правкой текста:
 
 1. Загрузи навык `/ux-copy` (написать) или `/ux-copy-review` (проверить); анти-слоп-чеклист —
-   `~/Documents/dsh-skills/ux/ux-copy/references/anti-slop.md`.
+   `~/dev/dsh-skills/ux/ux-copy/references/anti-slop.md`.
 2. Прогони `npm run copy:check` — анти-слоп по интерфейсным строкам `apps/web/src`.
 
 Правила, которые нельзя нарушать:
@@ -70,13 +70,13 @@ AI-native платформа компетенций: карта професси
 Любой запрос «сверстай / актуализируй элемент по макету» начинается со **снимка дизайна в репозиторий**, а не с живых вызовов MCP.
 
 ```sh
-~/Documents/dsh-skills/tools/figma.sh \
+~/dev/dsh-skills/tools/figma.sh \
   "https://www.figma.com/design/<fileKey>/<name>?node-id=1-2" \
   --out docs/design/figma
 ```
 
 1. Снимок требует Figma PAT в macOS Keychain. Если токена нет — попроси пользователя выполнить
-   `~/Documents/dsh-skills/tools/figma-pat-set.sh`; не подменяй снимок вызовами MCP.
+   `~/dev/dsh-skills/tools/figma-pat-set.sh`; не подменяй снимок вызовами MCP.
 2. Работай по файлам: `docs/design/figma/<fileKey>/CONTEXT.md`, `nodes/*.json`, `images/*`.
 3. Меняй только затрагиваемый элемент; сверяй токены с `apps/web/src/app/globals.css`
    (`--ink`, `--muted`, `--soft`, `--accent`, `--accent-sky`, `--line-soft`, `--r-12/16/24`) и с существующими компонентами.
@@ -159,10 +159,54 @@ Legacy-канвасы `web/*.html` и `web:canvases` удалены: конте�
 показывает статус запусков, объём собранных данных, сессии/токены и граф связей, а также
 запускает объявленные команды (`npm run …`) с журналом в `.agent-console/runs/`.
 
-- Плагин живёт отдельно: `~/Documents/GitHub/dsh-agent-console` (bundle установлен в профиль Harness).
+- Плагин живёт отдельно: `~/dev/GitHub/dsh-agent-console` (bundle установлен в профиль Harness). Если папка переезжает — переустанови bundle из нового пути и перезапусти `dsh web`.
 - Новый агент добавляется либо в `agent-console.json`, либо формой «Новый агент» в панели.
 - `.agent-console/` — рабочее состояние, в git не коммитим; `agent-console.json` — коммитим.
 - Меняется состав агентов/данных — правь `agent-console.json` в том же коммите, что и контракт.
+
+### Агент проверки кода (Code Doctor)
+
+Вкладка **«Проверка кода»** в панели запускает итерацию `npm run doctor:scan`: проверки
+(`typecheck`, типы приложения, тесты, `copy:check`) плюс статический и AST-разбор. Находки
+показываются с рекомендациями и чекбоксами: можно починить выбранное, все авто-правки или
+откатить пачку. Контракт — `agents/AGENTS-code-doctor.md`, состояние — `.agent-doctor/`
+(рабочее, в git не коммитим). Каждая правка идёт с бэкапом: если проверки после записи упали,
+файлы возвращаются сами. Вручную: `doctor:scan`, `doctor:apply -- --all`,
+`doctor:rollback -- --last`, `doctor:report`, `doctor:state`.
+
+## Дизайн-лид
+
+Любая задача про интерфейс, композицию, иерархию, плотность, состояния или визуальный
+язык начинается с контракта [`agents/AGENTS-design-lead.md`](agents/AGENTS-design-lead.md).
+Роль — Senior UI/UX Product Designer: не generic dashboard, не набор одинаковых карточек,
+не «нейрослоп». Сначала цель человека и иерархия, затем композиция; реальные таблицы для
+таблиц, списки для строк, графики только там, где они объясняют смысл. Перед правкой
+текста — `/ux-copy`, после — `npm run copy:check`.
+
+## Рынок вакансий P0
+
+Рыночный слой — производный от матрицы: он не меняет компетенции, дескрипторы, грейды
+и fit. P0 — СНГ, 3 профессии (UX/UI, Product, Graphic), 37 компетенций требований
+грейдов, только legal-approved источники. Показываем три сигнала: самооценка, частота
+упоминаний, надёжность сопоставления. Единого балла и грейда вакансии нет.
+
+```bash
+npm run market:doctor
+npm run market:demo
+npm run market:benchmark
+npm run market:validate
+npm run market:pipeline -- --demo
+```
+
+- Реальный сбор (`market:collect`, `market:map`, `market:aggregate --write`) запускается
+  только после `legalReview: "approved"`; без этого команда останавливается.
+- hh.ru — только официальный API после одобрения; сайт не скрапим. Adzuna в P0 нет.
+- Полные тексты вакансий — только `data/market/raw` (gitignored), контакты вычищаются;
+  в снимок — агрегаты и ≤ 3 цитат ≤ 160 символов.
+- Публикация автоматическая после гейтов; при провале остаётся предыдущий снимок.
+- Контракты агентов: `agents/AGENTS-market-collector.md`, `AGENTS-market-mapper.md`,
+  `AGENTS-market-publisher.md`, `AGENTS-market-pipeline.md`.
+- Границы и задачи: `COS-REL-018`; метод — `COS-RES-038`; legal — `COS-LEG-007`.
 
 ## Проверка перед «готово»
 

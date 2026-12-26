@@ -1,0 +1,45 @@
+{
+  "sourcesVersion": "1.0.0",
+  "updatedAt": "2026-12-08",
+  "sources": [
+    {
+      "id": "rabota",
+      "title": "rabota.ru",
+      "region": "cis",
+      "access": "public_html",
+      "home": "https://www.rabota.ru",
+      "robotsCheckedAt": "2026-12-08",
+      "tosUrl": "https://www.rabota.ru/terms/",
+      "attribution": "rabota.ru",
+      "legalReview": "pending",
+      "enabled": false,
+      "notes": "Чистые пути /vacancy/<профессия>/ и ?page=; query-строки robots запрещает. Перед включением проверить ToS и атрибуцию."
+    },
+    {
+      "id": "habr",
+      "title": "Хабр Карьера",
+      "region": "cis",
+      "access": "public_html",
+      "home": "https://career.habr.com",
+      "robotsCheckedAt": "2026-12-08",
+      "tosUrl": "https://career.habr.com/docs/terms",
+      "attribution": "Хабр Карьера",
+      "legalReview": "pending",
+      "enabled": false,
+      "notes": "Список /vacancies и детальные страницы с JSON-LD JobPosting; robots запрещает только служебные подпути. Перед включением проверить ToS."
+    },
+    {
+      "id": "hh",
+      "title": "hh.ru",
+      "region": "cis",
+      "access": "public_api",
+      "home": "https://hh.ru",
+      "robotsCheckedAt": "2026-12-08",
+      "tosUrl": "https://hh.ru/terms",
+      "attribution": "hh.ru",
+      "legalReview": "approved",
+      "enabled": true,
+      "notes": "API одобрен 2026-12-10. Токен — OAuth authorization_code: market:hh-auth → market:hh-token. Сайт не парсим."
+    }
+  ]
+}

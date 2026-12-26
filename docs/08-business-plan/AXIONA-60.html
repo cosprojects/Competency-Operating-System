@@ -1,0 +1,86 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AXIONA · Пять лет</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:3vw;background:#f6f7fb;color:#132238;font:16px/1.5 system-ui}header{color:#4f46e5;font-weight:700;letter-spacing:2px}h1{font-size:clamp(30px,5vw,56px);letter-spacing:-.05em;line-height:1.04;margin:20px 0}button,input,select{font:inherit;padding:8px 12px;border:1px solid #d5daeb;border-radius:8px;color:inherit;background:white}button{cursor:pointer;margin:4px}button:hover,button.active{background:#4f46e5;color:white}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}label,small{font-size:14px}input{width:100%;display:block}article{padding:16px;background:#132238;border-radius:14px;color:#d4def2;font-size:14px}b{font-size:27px;color:white;display:block}figure{padding:16px;background:white;border-radius:14px;margin:20px 0}svg{width:100%;min-width:560px}div{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px}td,th{padding:10px;text-align:right;border-bottom:1px solid #dce2ed}td:first-child,th:first-child{text-align:left}th{background:#edf0fb}summary{cursor:pointer;font-weight:650}details{margin:18px 0}p{max-width:950px}#warn{font-weight:600;color:#a13920}tr:hover{background:#e6eeff}</style>
+<header>AXIONA　/　ФИНАНСЫ</header><h1>Пять лет развития</h1>
+<p>Месяц 1 — начало работы по плану. Суммы в долларах США до налогов. Стартовый остаток и подтверждённое финансирование равны нулю. Выбери сценарий, затем измени допущения.</p>
+<nav id="presets"></nav><section id="inputs"></section>
+<p id="setup"></p><p id="warn"></p><section id="stats"></section>
+<figure><strong style="color:#4f46e5">Подписки в месяц</strong>　<span style="color:#00836f">Расходы</span>　<span style="color:#64748b">Лимит $3 500</span><div id="chart"></div><small>Пилоты приносят разовую выручку. Устойчивое покрытие измеряется по подпискам за три месяца подряд без затрат пилота. Месяц указан по началу периода.</small></figure>
+<h2>Динамика по годам</h2><div id="years"></div>
+<p>Аудитория и подписки — на конец года. Выручка, расходы и результат — за год. Остаток накоплен с начала проекта без внешних поступлений. Команды не включены в индивидуальную аудиторию.</p>
+<details><summary>Все 60 месяцев</summary><div id="months"></div></details>
+<details><summary>Состав расходов и ограничения</summary><p>Основатель $2 500. Внешние расходы ограничены $1 000 вместе с комиссиями. ИИ и поиск — $100 в месяц плюс $20,80 за новую профессию и $1,04 за обновление каждой карты. Инфраструктура — $80 + $0,015 на активного пользователя + $1,50 на команду. Прочие сервисы $60. Мобильное направление — $120 в первые три месяца, затем $40. Речь о собственном мобильном веб-интерфейсе для изучения и справочника. Подрядная разработка и зарплаты команды не предусмотрены.</p><p>При превышении лимита модель показывает предупреждение и полную стоимость без урезания работ. Сценарий требует пересмотра. Изменения не сохраняются при перезагрузке.</p></details>
+<script>
+
+const scenarios=[
+ {name:'Осторожный',roles:[2,4,4,5,5],traffic:[60,120,180,240,300],share:.12,ret:.63,conv:.008,churn:.13,team:[0,0.5,1,1,1],win:.1,loss:.06,start:13,mobile:0},
+ {name:'Рабочий',roles:[4,8,10,12,12],traffic:[110,230,380,550,750],share:.25,ret:.74,conv:.02,churn:.08,team:[0,2,3,4,5],win:.15,loss:.035,start:7,mobile:25},
+ {name:'Ускоренный',roles:[6,10,14,16,18],traffic:[150,330,540,750,950],share:.35,ret:.78,conv:.028,churn:.07,team:[0,3,4,5,6],win:.18,loss:.03,start:5,mobile:19}]
+const defaults={price:9,biz:129,reach:1,rate:1,fee:.03,api:1,delay:0,cap:1000}
+function run(s,p=defaults){
+ let rows=[],roles=13,free=0,pro=0,teams=0,balance=0,low=0,lowMonth=0,reg=0,full=0,buffer=0,hit=null
+ for(let m=1;m<=60;m++){
+ const y=Math.floor((m-1)/12),t=(m-1)%12, span=y===0?9:12,j=y===0?Math.max(0,t-2):t+1
+ const added=Math.floor(j*s.roles[y]/span)-Math.floor(Math.max(0,j-1)*s.roles[y]/span)
+ roles+=added
+ const newUsers=m<=3?0:Math.round((s.traffic[y]+(roles-13)*s.share*30)*p.reach)
+ reg+=newUsers
+ const selling=m>=s.start+p.delay,sub=selling?newUsers*s.conv*p.rate:0
+ free=free*s.ret+newUsers-sub
+ pro=pro*(1-s.churn)+sub
+ const leads=m>=13+p.delay&&selling?s.team[y]:0
+ teams=teams*(1-s.loss)+leads*s.win
+ const cycles=selling&&m<=12&&m%3===0?1:0
+ const b2c=pro*p.price,b2b=teams*p.biz,pilot=cycles*750,mrr=b2c+b2b,revenue=mrr+pilot
+ const mau=free+pro,cloud=80+mau*.015+teams*1.5
+ const ai=p.api*(100+added*20.8+roles*1.04)
+ const mobile=s.mobile&&m>=s.mobile?(m<s.mobile+3?120:40):0
+ const other=60,fees=p.fee*mrr+pilot*.20
+ const outside=cloud+ai+mobile+other+fees
+ const cost=2500+outside,net=revenue-cost
+ balance+=net;full+=revenue-2500-p.cap
+ if(balance<low){low=balance;lowMonth=m}
+ buffer=Math.min(buffer,full)
+ if(outside>p.cap&&hit===null)hit=m
+ rows.push({m,roles,added,newUsers,reg,free,pro,mau,leads,teams,cycles,b2c,b2b,pilot,mrr,revenue,cloud,ai,mobile,other,fees,outside,room:p.cap-outside,cost,net,balance,full})
+ }
+ const first=fn=>rows.findIndex(fn)+1||null
+ const stable=first((r,i)=>i<=57&&rows.slice(i,i+3).every(a=>a.mrr>=a.cost-a.pilot*.2))
+ const covered=first((r,i)=>i<=57&&rows.slice(i,i+3).every(a=>a.mrr>=2500+p.cap))
+ const returned=first((r,i)=>r.balance>=0&&rows.slice(i).every(a=>a.balance>=0))
+ return {rows,stable,covered,returned,low,lowMonth,buffer,hit}
+}
+function annual(r){
+ return [0,1,2,3,4].map(y=>{
+ const a=r.rows.slice(y*12,y*12+12),end=a.at(-1),sum=k=>a.reduce((b,c)=>b+c[k],0)
+ return {year:y+1,roles:end.roles,reg:end.reg,mau:end.mau,pro:end.pro,teams:end.teams,mrr:end.mrr,b2c:sum('b2c'),b2b:sum('b2b'),pilot:sum('pilot'),revenue:sum('revenue'),ai:sum('ai'),cost:sum('cost'),net:sum('net'),balance:end.balance}
+ })
+}
+
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('ru-RU'),usd=n=>'$'+fmt(n),when=n=>n?'М'+n:'За 5 лет нет'
+const fields=[['price','Подписка, $/мес.'],['biz','Команда, $/мес.'],['pace','Новые роли, % плана'],['reach','Регистрации, % плана'],['conv','Покупают, %'],['churn','Отток B2C, %/мес.'],['win','Продажа команде, %'],['fee','Комиссии, %'],['api','ИИ, % сметы'],['delay','Задержка оплат, мес.'],['mobile','Мобильный запуск, М (0 выкл.)']]
+let chosen
+function selectCase(i){
+ chosen=i
+ const s=scenarios[i],v=[9,129,100,100,s.conv*100,s.churn*100,s.win*100,3,100,0,s.mobile]
+ $('presets').innerHTML=scenarios.map((q,j)=>'<button class="'+(j===i?'active':'')+'" onclick="selectCase('+j+')">'+q.name+'</button>').join('')+'<button onclick="selectCase(chosen)">Сбросить</button>'
+ $('inputs').innerHTML=fields.map(([id,n],j)=>'<label>'+n+'<input type="number" step="any" min="0" id="'+id+'" value="'+(+v[j].toFixed(3))+'" oninput="refresh()"></label>').join('')
+ refresh()
+}
+function grid(at,data,cols){
+ $(at).innerHTML='<table><tr>'+cols.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr>'+data.map(row=>'<tr>'+cols.map(([k])=>'<td>'+fmt(row[k])+'</td>').join('')+'</tr>').join('')+'</table>'
+}
+function refresh(){
+ const n=k=>Math.max(0,+$(k).value),pc=k=>Math.min(100,n(k))/100
+ const s={...scenarios[chosen],roles:scenarios[chosen].roles.map(k=>Math.round(k*n('pace')/100)),conv:pc('conv'),churn:pc('churn'),win:pc('win'),mobile:Math.floor(n('mobile'))}
+ const r=run(s,{...defaults,price:n('price'),biz:n('biz'),reach:n('reach')/100,api:n('api')/100,fee:pc('fee'),delay:Math.floor(n('delay'))}),last=r.rows.at(-1)
+ $('setup').textContent='Новые профессии по годам — '+s.roles.join(' / ')+'. Начало оплаты не раньше М'+(s.start+Math.floor(n('delay')))+'.'
+ $('warn').textContent=r.hit?'С М'+r.hit+' впервые превышен лимит внешних расходов. Пик '+usd(Math.max(...r.rows.map(a=>a.outside)))+'. Расчёт выходит за бюджет.':''
+ $('stats').innerHTML=[['Покрытие расходов',when(r.stable)],['Покрытие $3 500',when(r.covered)],['Пиковый дефицит',usd(-r.low)],['Возврат всех затрат',when(r.returned)],['Подписки в М60',usd(last.mrr)]].map(([l,x])=>'<article>'+l+'<b>'+x+'</b></article>').join('')
+ const top=Math.ceil(Math.max(3500,...r.rows.map(x=>Math.max(x.mrr,x.cost)))/1000)*1000
+ const y=x=>230-205*x/top,line=(key,color)=>'<polyline stroke="'+color+'" stroke-width="3" fill="none" points="'+r.rows.map((v,i)=>(76+15*i)+','+y(v[key])).join(' ')+'"/>'
+ $('chart').innerHTML='<svg viewBox="0 0 990 262">'+[0,top/2,top,3500].filter((v,i,a)=>a.indexOf(v)===i).map(v=>'<text x="3" y="'+(y(v)+4)+'" font-size="13">'+usd(v)+'</text><path d="M75 '+y(v)+'h890" stroke="'+(v===3500?'#697585':'#e2e8f0')+'" stroke-dasharray="6 4"/>').join('')+line('cost','#00836f')+line('mrr','#4f46e5')+[1,12,24,36,48,60].map(m=>'<text x="'+(51+15*m)+'" y="254" font-size="14">М'+m+'</text>').join('')+'</svg>'
+ const common=[['roles','Роли'],['reg','Регистрации'],['mau','Активны'],['pro','Платят'],['teams','Команды'],['mrr','Подписки/мес.'],['revenue','Выручка'],['ai','ИИ и поиск'],['cost','Расходы'],['net','Итог'],['balance','Остаток']]
+ grid('years',annual(r),[['year','Год'],...common]);grid('months',r.rows,[['m','Месяц'],...common,['room','Свободно из $1 000'],['full','Остаток при $3 500']])
+}
+selectCase(1)
+</script></html>

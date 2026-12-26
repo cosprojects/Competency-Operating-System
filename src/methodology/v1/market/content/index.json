@@ -1,0 +1,26 @@
+{
+  "indexVersion": "1.0.0",
+  "updatedAt": "2026-12-26",
+  "current": "2026-12-26",
+  "snapshots": [
+    {
+      "id": "2026-12-26",
+      "file": "snapshots/2026-12-26.json",
+      "period": {
+        "from": "2026-11-27",
+        "to": "2026-12-26",
+        "days": 30
+      },
+      "matrixContentVersion": "1.0.0+1.1.0+1.0.0+1.1.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0",
+      "regions": [
+        "cis"
+      ],
+      "counts": {
+        "segments": 1840,
+        "mappedSegments": 137,
+        "ambiguousSegments": 19,
+        "unmappedSegments": 1684
+      }
+    }
+  ]
+}

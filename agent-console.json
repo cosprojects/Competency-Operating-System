@@ -695,6 +695,367 @@
           ]
         }
       ]
+    },
+    {
+      "id": "code-doctor",
+      "name": "Агент проверки кода",
+      "role": "debug · оптимизация · рефакторинг",
+      "summary": "Прогоняет проверки и статический разбор, отдаёт находки с рекомендациями, применяет выбранные автоправки и откатывает пачку, если проверки после правки упали.",
+      "kind": "command",
+      "contract": "agents/AGENTS-code-doctor.md",
+      "tags": [
+        "debug",
+        "refactor",
+        "quality",
+        "checks"
+      ],
+      "inputs": [
+        {
+          "path": "apps/web/src",
+          "label": "код приложения"
+        },
+        {
+          "path": "src/methodology",
+          "label": "методология"
+        },
+        {
+          "path": "scripts",
+          "label": "скрипты"
+        },
+        {
+          "path": "agent-console.json",
+          "label": "манифест агентов"
+        }
+      ],
+      "outputs": [
+        {
+          "path": ".agent-doctor",
+          "label": "итерации, отчёты и бэкапы правок"
+        }
+      ],
+      "commands": [
+        {
+          "id": "scan",
+          "label": "Итерация проверки",
+          "hint": "Проверки, статический разбор и отчёт: находки с рекомендациями и авто-правками",
+          "argv": [
+            "npm",
+            "run",
+            "doctor:scan"
+          ],
+          "timeoutMs": 1800000
+        },
+        {
+          "id": "fix",
+          "label": "Починить выбранное",
+          "hint": "Авто-правки выбранных находок; после записи идут проверки, при падении файлы возвращаются",
+          "argv": [
+            "npm",
+            "run",
+            "doctor:apply",
+            "--"
+          ],
+          "timeoutMs": 1800000
+        },
+        {
+          "id": "fix-all",
+          "label": "Починить все авто-правки",
+          "hint": "Применить все авто-правки последней итерации, затем прогнать проверки",
+          "argv": [
+            "npm",
+            "run",
+            "doctor:apply",
+            "--",
+            "--all"
+          ],
+          "timeoutMs": 1800000
+        },
+        {
+          "id": "rollback",
+          "label": "Откатить последнюю правку",
+          "hint": "Вернуть файлы последней пачки из бэкапа и проверить, что система снова зелёная",
+          "argv": [
+            "npm",
+            "run",
+            "doctor:rollback",
+            "--"
+          ],
+          "timeoutMs": 900000
+        },
+        {
+          "id": "report",
+          "label": "Собрать отчёт",
+          "hint": "Пересобрать markdown-отчёт последней итерации",
+          "argv": [
+            "npm",
+            "run",
+            "doctor:report"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "market-collector",
+      "name": "Сборщик рынка",
+      "role": "market · сбор вакансий",
+      "summary": "Собирает открытые вакансии P0 в raw: только legal-approved источники, robots/лимиты, без контактов. Реальный сбор ждёт approval; демо — market:demo.",
+      "kind": "session",
+      "contract": "agents/AGENTS-market-collector.md",
+      "tags": [
+        "market",
+        "parser",
+        "vacancies"
+      ],
+      "inputs": [
+        {
+          "path": "src/methodology/v1/market/content/sources.json",
+          "label": "реестр источников"
+        },
+        {
+          "path": "src/methodology/v1/market/content/queries.json",
+          "label": "запросы P0"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "data/market/raw",
+          "label": "сырые вакансии"
+        },
+        {
+          "path": "data/market/reports",
+          "label": "отчёты источников"
+        }
+      ],
+      "commands": [
+        {
+          "id": "doctor",
+          "label": "Проверить источники",
+          "hint": "Ключи, legal, robots, запросы; без записи",
+          "argv": [
+            "npm",
+            "run",
+            "market:doctor"
+          ]
+        },
+        {
+          "id": "collect",
+          "label": "Собрать raw",
+          "hint": "Только approved-источники; без legal завершится отказом",
+          "argv": [
+            "npm",
+            "run",
+            "market:collect",
+            "--",
+            "--source",
+            "rabota,habr",
+            "--profession",
+            "uxui,product,graphic"
+          ],
+          "timeoutMs": 1800000,
+          "requiresEnv": []
+        }
+      ]
+    },
+    {
+      "id": "market-mapper",
+      "name": "Разметчик рынка",
+      "role": "market · требования → компетенции",
+      "summary": "Извлекает требования, сопоставляет с 37 компетенциями P0-пула, разделяет matrix/outside/tool/ambiguous/unmapped и проверяет золотой набор.",
+      "kind": "session",
+      "contract": "agents/AGENTS-market-mapper.md",
+      "tags": [
+        "market",
+        "mapping",
+        "competencies"
+      ],
+      "inputs": [
+        {
+          "path": "data/market/raw",
+          "label": "сырые вакансии"
+        },
+        {
+          "path": "tests/fixtures/market/golden.json",
+          "label": "золотой набор"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "data/market/mapped",
+          "label": "размеченные вакансии"
+        },
+        {
+          "path": "src/methodology/v1/market/content/aliases.json",
+          "label": "словарь алиасов"
+        }
+      ],
+      "commands": [
+        {
+          "id": "map",
+          "label": "Разметить raw",
+          "hint": "Требования → компетенции + отчёт покрытия",
+          "argv": [
+            "npm",
+            "run",
+            "market:map",
+            "--",
+            "--run",
+            "latest"
+          ],
+          "timeoutMs": 600000
+        },
+        {
+          "id": "benchmark",
+          "label": "Проверить золотой набор",
+          "hint": "Precision ≥ 0.9",
+          "argv": [
+            "npm",
+            "run",
+            "market:benchmark"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "market-publisher",
+      "name": "Публикатор рынка",
+      "role": "market · снимок и публикация",
+      "summary": "Агрегирует снимок, проверяет гейты и публикует latest автоматически; при провале оставляет предыдущий снимок и пишет отчёт.",
+      "kind": "session",
+      "contract": "agents/AGENTS-market-publisher.md",
+      "tags": [
+        "market",
+        "publishing",
+        "gates"
+      ],
+      "inputs": [
+        {
+          "path": "data/market/mapped",
+          "label": "размеченные вакансии"
+        },
+        {
+          "path": "tests/fixtures/market/golden.json",
+          "label": "золотой набор"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "src/methodology/v1/market/content/latest.json",
+          "label": "текущий снимок"
+        },
+        {
+          "path": "src/methodology/v1/market/content/snapshots",
+          "label": "архив снимков"
+        },
+        {
+          "path": "apps/web/src/content/generated/market",
+          "label": "web-контент"
+        }
+      ],
+      "commands": [
+        {
+          "id": "demo",
+          "label": "Демо-контур",
+          "hint": "Рыбные данные → demo + validate + benchmark",
+          "argv": [
+            "npm",
+            "run",
+            "market:pipeline",
+            "--",
+            "--demo"
+          ],
+          "timeoutMs": 600000
+        },
+        {
+          "id": "publish",
+          "label": "Собрать и опубликовать",
+          "hint": "Только approved-источники; гейты обязательны",
+          "argv": [
+            "npm",
+            "run",
+            "market:pipeline",
+            "--",
+            "--run",
+            "latest"
+          ],
+          "timeoutMs": 3600000
+        },
+        {
+          "id": "validate",
+          "label": "Проверить снимок",
+          "hint": "Инварианты latest/demo",
+          "argv": [
+            "npm",
+            "run",
+            "market:validate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design-lead",
+      "name": "Дизайн-лид",
+      "role": "design · UX/UI системы",
+      "summary": "Отвечает за информационную архитектуру, иерархию, плотность, состояния и визуальное качество интерфейсов. Подключается к любой задаче проектирования и правки UI.",
+      "kind": "session",
+      "contract": "agents/AGENTS-design-lead.md",
+      "tags": [
+        "design",
+        "ux",
+        "ui",
+        "product"
+      ],
+      "inputs": [
+        {
+          "path": "apps/web/src/components",
+          "label": "компоненты"
+        },
+        {
+          "path": "apps/web/src/app/globals.css",
+          "label": "токены и стили"
+        },
+        {
+          "path": "docs/06-communication/COS-COM-010-Voice-and-Tone.md",
+          "label": "голос"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "apps/web/src/components",
+          "label": "UI-компоненты"
+        },
+        {
+          "path": "docs/04-experience-architecture",
+          "label": "спеки опыта"
+        }
+      ],
+      "commands": [
+        {
+          "id": "dev",
+          "label": "Открыть стенд",
+          "hint": "Локальный Next.js для визуальной проверки",
+          "argv": [
+            "npm",
+            "--workspace",
+            "apps/web",
+            "run",
+            "dev",
+            "--",
+            "-p",
+            "3101"
+          ],
+          "timeoutMs": 600000
+        },
+        {
+          "id": "copy",
+          "label": "Проверить тексты",
+          "hint": "Анти-слоп по интерфейсным строкам",
+          "argv": [
+            "npm",
+            "run",
+            "copy:check"
+          ]
+        }
+      ]
     }
   ],
   "pipeline": {
@@ -848,5 +1209,17 @@
         }
       }
     ]
+  },
+  "review": {
+    "agent": "code-doctor",
+    "title": "Проверка кода",
+    "subtitle": "итерация проверок, автоправки и откат по бэкапу",
+    "statePath": ".agent-doctor/state.json",
+    "reportPath": ".agent-doctor/iterations",
+    "commands": {
+      "scan": "scan",
+      "apply": "fix",
+      "rollback": "rollback"
+    }
   }
 }

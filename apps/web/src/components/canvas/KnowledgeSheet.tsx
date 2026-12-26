@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { FeedbackTrigger } from "@/components/feedback/FeedbackTrigger";
-import { IconArrowLeft, IconArrowRight, IconCloseCircle } from "@/components/icons";
+import { IconCloseCircle } from "@/components/icons";
 
 interface GuideSection {
   heading: string;

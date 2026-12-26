@@ -1,0 +1,1069 @@
+{
+  "marketVersion": "1.0.0",
+  "snapshotId": "2026-12-26",
+  "status": "ready",
+  "generatedAt": "2026-12-26T15:07:43.000Z",
+  "matrixContentVersion": "1.0.0+1.1.0+1.0.0+1.1.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0",
+  "period": {
+    "from": "2026-11-27",
+    "to": "2026-12-26",
+    "days": 30
+  },
+  "regions": {
+    "cis": {
+      "region": "cis",
+      "label": "Россия",
+      "professions": {
+        "uxui": {
+          "professionId": "uxui",
+          "title": "UX/UI-дизайнер",
+          "family": "digital-product",
+          "vacancies": 60,
+          "analyzed": 60,
+          "mapped": 35,
+          "employers": 34,
+          "employersUnknown": 0,
+          "largestEmployerShare": 0.05714285714285714,
+          "coverage": {
+            "segments": 478,
+            "mappedSegments": 57,
+            "ambiguousSegments": 4,
+            "unmappedSegments": 417
+          },
+          "competencies": [
+            {
+              "competencyId": "ux-user-flows",
+              "title": "Сценарии и флоу",
+              "mentions": 17,
+              "sample": 35,
+              "share": 0.486,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Умение проектировать пользовательские сценарии",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140399685?tech_source=api",
+                  "date": "2026-12-26"
+                },
+                {
+                  "text": "Строить user flow",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140399685?tech_source=api",
+                  "date": "2026-12-26"
+                },
+                {
+                  "text": "Анализ текущих экранов и пользовательских сценариев...",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140244681?tech_source=api",
+                  "date": "2026-12-26"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-typography",
+              "title": "Типографика",
+              "mentions": 6,
+              "sample": 35,
+              "share": 0.171,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "композицией и типографикой",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140565087?tech_source=api",
+                  "date": "2026-12-25"
+                },
+                {
+                  "text": "умение работать с типографикой",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140690162?tech_source=api",
+                  "date": "2026-12-24"
+                },
+                {
+                  "text": "типографика).",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140707573?tech_source=api",
+                  "date": "2026-12-18"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-layout",
+              "title": "Композиция, сетки и визуальная иерархия",
+              "mentions": 5,
+              "sample": 35,
+              "share": 0.143,
+              "level": "low",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "чувство композиции",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140690162?tech_source=api",
+                  "date": "2026-12-24"
+                },
+                {
+                  "text": "сетки",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140977844?tech_source=api",
+                  "date": "2026-12-22"
+                },
+                {
+                  "text": "чувство композиции",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140553378?tech_source=api",
+                  "date": "2026-12-16"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-analytics",
+              "title": "Продуктовая аналитика",
+              "mentions": 5,
+              "sample": 35,
+              "share": 0.143,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Навыки UX-исследований и анализа данных.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140707573?tech_source=api",
+                  "date": "2026-12-18"
+                },
+                {
+                  "text": "Анализировать данные: изучать конкурентов",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140389173?tech_source=api",
+                  "date": "2026-12-11"
+                },
+                {
+                  "text": "Анализировать данные (входящие материалы",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/138420243?tech_source=api",
+                  "date": "2026-12-10"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-wireframes",
+              "title": "Вайрфреймы и структура экранов",
+              "mentions": 3,
+              "sample": 35,
+              "share": 0.086,
+              "level": "low",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "вайрфреймов и прототипов UI.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140162302?tech_source=api",
+                  "date": "2026-12-25"
+                },
+                {
+                  "text": "Создание вайрфреймов и кликабельных прототипов.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140235370?tech_source=api",
+                  "date": "2026-12-25"
+                },
+                {
+                  "text": "вайрфреймы",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140143785?tech_source=api",
+                  "date": "2026-12-04"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-user-research",
+              "title": "Пользовательские исследования",
+              "mentions": 3,
+              "sample": 35,
+              "share": 0.086,
+              "level": "low",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "Проводить пользовательские интервью",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140399685?tech_source=api",
+                  "date": "2026-12-26"
+                },
+                {
+                  "text": "Участвовать в UX-исследованиях",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140966332?tech_source=api",
+                  "date": "2026-12-22"
+                },
+                {
+                  "text": "Опыт в проведении UX-исследований (A/B-тестирование",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140151937?tech_source=api",
+                  "date": "2026-12-04"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-accessibility",
+              "title": "Доступность и инклюзивный дизайн",
+              "mentions": 2,
+              "sample": 35,
+              "share": 0.057,
+              "level": "low",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "Знание принципов адаптивного проектирования и доступности интерфейсов.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140959499?tech_source=api",
+                  "date": "2026-12-22"
+                },
+                {
+                  "text": "Принципы доступности (WCAG 2.1 AA)",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140977844?tech_source=api",
+                  "date": "2026-12-22"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-visual-elements",
+              "title": "Иконки и визуальные элементы",
+              "mentions": 2,
+              "sample": 35,
+              "share": 0.057,
+              "level": "low",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "Иллюстрация",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140289299?tech_source=api",
+                  "date": "2026-12-09"
+                },
+                {
+                  "text": "интерфейсные иллюстрации и т.п.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139947193?tech_source=api",
+                  "date": "2026-12-25"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-product-thinking",
+              "title": "Продуктовое мышление",
+              "mentions": 2,
+              "sample": 35,
+              "share": 0.057,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Продуктовое мышление.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140707573?tech_source=api",
+                  "date": "2026-12-18"
+                },
+                {
+                  "text": "Продуктовое мышление и высокая насмотренность: умение предлагать визуальные и UX-решения под бизнес-задачу",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140553378?tech_source=api",
+                  "date": "2026-12-16"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-systems-thinking",
+              "title": "Системное мышление",
+              "mentions": 2,
+              "sample": 35,
+              "share": 0.057,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Системное мышление и структурный подход к...",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140265664?tech_source=api",
+                  "date": "2026-12-26"
+                },
+                {
+                  "text": "требующий системного мышления.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140263563?tech_source=api",
+                  "date": "2026-12-08"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-design-systems",
+              "title": "Дизайн-системы и токены",
+              "mentions": 1,
+              "sample": 35,
+              "share": 0.029,
+              "level": "low",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "Умение работать в Figma: глубокое понимание архитектуры компонентов...",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139982013?tech_source=api",
+                  "date": "2026-12-24"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-interactive-prototype",
+              "title": "Интерактивные прототипы",
+              "mentions": 1,
+              "sample": 35,
+              "share": 0.029,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Создавать макеты и интерактивные прототипы.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140986584?tech_source=api",
+                  "date": "2026-12-22"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-communication-collaboration",
+              "title": "Коммуникация и командная работа",
+              "mentions": 1,
+              "sample": 35,
+              "share": 0.029,
+              "level": "low",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "Умение аргументировать решения и предлагать улучшения.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139307868?tech_source=api",
+                  "date": "2026-12-10"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-metrics",
+              "title": "Продуктовые метрики",
+              "mentions": 1,
+              "sample": 35,
+              "share": 0.029,
+              "level": "low",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "Проектирование с опорой на KPI и метрики.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140455362?tech_source=api",
+                  "date": "2026-12-14"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-color",
+              "title": "Цвет",
+              "mentions": 1,
+              "sample": 35,
+              "share": 0.029,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "цветом и отступами.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140690162?tech_source=api",
+                  "date": "2026-12-24"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-usability-testing",
+              "title": "Юзабилити-тестирование",
+              "mentions": 1,
+              "sample": 35,
+              "share": 0.029,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "опросы и юзабилити-тесты.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140399685?tech_source=api",
+                  "date": "2026-12-26"
+                }
+              ]
+            }
+          ],
+          "outside": [
+            {
+              "competencyId": "tool:figma",
+              "title": "figma",
+              "kind": "tool",
+              "mentions": 8
+            },
+            {
+              "competencyId": "tool:adobe illustrator",
+              "title": "adobe illustrator",
+              "kind": "tool",
+              "mentions": 1
+            },
+            {
+              "competencyId": "tool:after effects",
+              "title": "after effects",
+              "kind": "tool",
+              "mentions": 1
+            },
+            {
+              "competencyId": "tool:framer",
+              "title": "framer",
+              "kind": "tool",
+              "mentions": 1
+            },
+            {
+              "competencyId": "tool:illustrator",
+              "title": "illustrator",
+              "kind": "tool",
+              "mentions": 1
+            }
+          ],
+          "warnings": []
+        },
+        "product": {
+          "professionId": "product",
+          "title": "Продуктовый дизайнер",
+          "family": "digital-product",
+          "vacancies": 41,
+          "analyzed": 41,
+          "mapped": 15,
+          "employers": 15,
+          "employersUnknown": 0,
+          "largestEmployerShare": 0.06666666666666667,
+          "coverage": {
+            "segments": 308,
+            "mappedSegments": 24,
+            "ambiguousSegments": 3,
+            "unmappedSegments": 281
+          },
+          "competencies": [
+            {
+              "competencyId": "ux-user-flows",
+              "title": "Сценарии и флоу",
+              "mentions": 6,
+              "sample": 15,
+              "share": null,
+              "level": "unknown",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Строить user flow",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140399685?tech_source=api",
+                  "date": "2026-12-26"
+                },
+                {
+                  "text": "пользовательские сценарии",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/141100608?tech_source=api",
+                  "date": "2026-12-25"
+                },
+                {
+                  "text": "демонстрирующее умение работать со сложными пользовательскими сценариями...",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139521638?tech_source=api",
+                  "date": "2026-12-08"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-planning-organization",
+              "title": "Планирование и организация",
+              "mentions": 3,
+              "sample": 15,
+              "share": null,
+              "level": "unknown",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "Определять приоритеты",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140571920?tech_source=api",
+                  "date": "2026-12-16"
+                },
+                {
+                  "text": "Соблюдение утверждённых приоритетов и...",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139105431?tech_source=api",
+                  "date": "2026-12-18"
+                },
+                {
+                  "text": "В этой роли ты будешь: Вместе с продактами формировать приоритеты",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139411035?tech_source=api",
+                  "date": "2026-12-02"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-metrics",
+              "title": "Продуктовые метрики",
+              "mentions": 3,
+              "sample": 15,
+              "share": null,
+              "level": "unknown",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Понимание продуктовых метрик: конверсия",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140399685?tech_source=api",
+                  "date": "2026-12-26"
+                },
+                {
+                  "text": "Понимание продуктовых метрик",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139442344?tech_source=api",
+                  "date": "2026-12-25"
+                },
+                {
+                  "text": "Знание продуктовых метрик.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140117512?tech_source=api",
+                  "date": "2026-12-03"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-information-architecture",
+              "title": "Информационная архитектура",
+              "mentions": 2,
+              "sample": 15,
+              "share": null,
+              "level": "unknown",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "информационная архитектура",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/141100608?tech_source=api",
+                  "date": "2026-12-25"
+                },
+                {
+                  "text": "Создание информационной архитектуры...",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139983913?tech_source=api",
+                  "date": "2026-12-24"
+                }
+              ]
+            },
+            {
+              "competencyId": "product-jtbd",
+              "title": "Jobs-to-be-Done",
+              "mentions": 1,
+              "sample": 15,
+              "share": null,
+              "level": "unknown",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "JTBD и др.).",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139442344?tech_source=api",
+                  "date": "2026-12-25"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-wireframes",
+              "title": "Вайрфреймы и структура экранов",
+              "mentions": 1,
+              "sample": 15,
+              "share": null,
+              "level": "unknown",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "вайрфреймы",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140143785?tech_source=api",
+                  "date": "2026-12-04"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-visual-communication",
+              "title": "Визуальная коммуникация",
+              "mentions": 1,
+              "sample": 15,
+              "share": null,
+              "level": "unknown",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "Навыки презентации дизайна бизнес...",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139984385?tech_source=api",
+                  "date": "2026-11-30"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-interactive-prototype",
+              "title": "Интерактивные прототипы",
+              "mentions": 1,
+              "sample": 15,
+              "share": null,
+              "level": "unknown",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "интерактивные прототипы и макеты интерфейсов.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/141100608?tech_source=api",
+                  "date": "2026-12-25"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-creative-thinking",
+              "title": "Креативное мышление",
+              "mentions": 1,
+              "sample": 15,
+              "share": null,
+              "level": "unknown",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "Насмотренность и развитое чувство вкуса",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140905094?tech_source=api",
+                  "date": "2026-12-21"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-user-research",
+              "title": "Пользовательские исследования",
+              "mentions": 1,
+              "sample": 15,
+              "share": null,
+              "level": "unknown",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "Проводить пользовательские интервью",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140399685?tech_source=api",
+                  "date": "2026-12-26"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-product-thinking",
+              "title": "Продуктовое мышление",
+              "mentions": 1,
+              "sample": 15,
+              "share": null,
+              "level": "unknown",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Продуктовое мышление.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140233863?tech_source=api",
+                  "date": "2026-12-07"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-interaction-states",
+              "title": "Состояния и микровзаимодействия",
+              "mentions": 1,
+              "sample": 15,
+              "share": null,
+              "level": "unknown",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "Взаимодействие с разработкой: передача задач в разработку",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139531709?tech_source=api",
+                  "date": "2026-12-25"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-usability-testing",
+              "title": "Юзабилити-тестирование",
+              "mentions": 1,
+              "sample": 15,
+              "share": null,
+              "level": "unknown",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "опросы и юзабилити-тесты.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140399685?tech_source=api",
+                  "date": "2026-12-26"
+                }
+              ]
+            }
+          ],
+          "outside": [
+            {
+              "competencyId": "tool:figma",
+              "title": "figma",
+              "kind": "tool",
+              "mentions": 3
+            },
+            {
+              "competencyId": "tool:adobe photoshop",
+              "title": "adobe photoshop",
+              "kind": "tool",
+              "mentions": 1
+            },
+            {
+              "competencyId": "tool:illustrator",
+              "title": "illustrator",
+              "kind": "tool",
+              "mentions": 1
+            },
+            {
+              "competencyId": "tool:photoshop",
+              "title": "photoshop",
+              "kind": "tool",
+              "mentions": 1
+            }
+          ],
+          "warnings": [
+            "мало данных: 15 разобранных вакансий"
+          ]
+        },
+        "graphic": {
+          "professionId": "graphic",
+          "title": "Графический дизайнер",
+          "family": "visual-brand",
+          "vacancies": 106,
+          "analyzed": 106,
+          "mapped": 36,
+          "employers": 35,
+          "employersUnknown": 0,
+          "largestEmployerShare": 0.05555555555555555,
+          "coverage": {
+            "segments": 1054,
+            "mappedSegments": 56,
+            "ambiguousSegments": 12,
+            "unmappedSegments": 986
+          },
+          "competencies": [
+            {
+              "competencyId": "ui-layout",
+              "title": "Композиция, сетки и визуальная иерархия",
+              "mentions": 17,
+              "sample": 36,
+              "share": 0.472,
+              "level": "medium",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "У вас есть знание основ композиции",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140627309?tech_source=api",
+                  "date": "2026-12-26"
+                },
+                {
+                  "text": "понимание композиции",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140459705?tech_source=api",
+                  "date": "2026-12-26"
+                },
+                {
+                  "text": "Понимание принципов композиции",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/141101631?tech_source=api",
+                  "date": "2026-12-25"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-typography",
+              "title": "Типографика",
+              "mentions": 8,
+              "sample": 36,
+              "share": 0.222,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "типографики",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140459705?tech_source=api",
+                  "date": "2026-12-26"
+                },
+                {
+                  "text": "типографики",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/141101631?tech_source=api",
+                  "date": "2026-12-25"
+                },
+                {
+                  "text": "Знает правила типографики",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139994540?tech_source=api",
+                  "date": "2026-12-24"
+                }
+              ]
+            },
+            {
+              "competencyId": "graphic-brand-identity",
+              "title": "Бренд-айдентика",
+              "mentions": 7,
+              "sample": 36,
+              "share": 0.194,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Развитие и поддержание визуальной идентичности брендов группы компаний.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140158723?tech_source=api",
+                  "date": "2026-12-25"
+                },
+                {
+                  "text": "Опыт разработки айдентики и работы с графическими системами.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/141103903?tech_source=api",
+                  "date": "2026-12-25"
+                },
+                {
+                  "text": "Опыт разработки айдентики и работы с графическими системами.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/141102964?tech_source=api",
+                  "date": "2026-12-25"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-visual-elements",
+              "title": "Иконки и визуальные элементы",
+              "mentions": 7,
+              "sample": 36,
+              "share": 0.194,
+              "level": "low",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "коммерческие иллюстрации",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140087315?tech_source=api",
+                  "date": "2026-12-26"
+                },
+                {
+                  "text": "иконки",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139994540?tech_source=api",
+                  "date": "2026-12-24"
+                },
+                {
+                  "text": "инфографику и иконки для карточек товаров на...",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140288809?tech_source=api",
+                  "date": "2026-12-24"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-color",
+              "title": "Цвет",
+              "mentions": 5,
+              "sample": 36,
+              "share": 0.139,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "знать основы композиции и цвета.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140087315?tech_source=api",
+                  "date": "2026-12-26"
+                },
+                {
+                  "text": "цвета и...",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140459705?tech_source=api",
+                  "date": "2026-12-26"
+                },
+                {
+                  "text": "размеры и цвета изделий.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139231373?tech_source=api",
+                  "date": "2026-12-24"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-visual-communication",
+              "title": "Визуальная коммуникация",
+              "mentions": 3,
+              "sample": 36,
+              "share": 0.083,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Формирование и развитие визуального языка онлайн-журнала: иллюстрации",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/141100593?tech_source=api",
+                  "date": "2026-12-25"
+                },
+                {
+                  "text": "Высшее образование ( графический дизайн и визуальные коммуникации).",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/137711606?tech_source=api",
+                  "date": "2026-12-22"
+                },
+                {
+                  "text": "Создать и развивать единый визуальный язык интернет-магазина и других digital-каналов.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139212145?tech_source=api",
+                  "date": "2026-12-04"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-creative-thinking",
+              "title": "Креативное мышление",
+              "mentions": 2,
+              "sample": 36,
+              "share": 0.056,
+              "level": "low",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "Хорошую визуальную насмотренность",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140459705?tech_source=api",
+                  "date": "2026-12-26"
+                },
+                {
+                  "text": "Хороший визуальный вкус и насмотренность.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/141013646?tech_source=api",
+                  "date": "2026-12-22"
+                }
+              ]
+            },
+            {
+              "competencyId": "graphic-print-production",
+              "title": "Печать и производство",
+              "mentions": 2,
+              "sample": 36,
+              "share": 0.056,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Понимание принципов допечатной подготовки и требований к...",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/140238371?tech_source=api",
+                  "date": "2026-12-26"
+                },
+                {
+                  "text": "Подготавливать файлы к печати и производству.",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/141013646?tech_source=api",
+                  "date": "2026-12-22"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-user-flows",
+              "title": "Сценарии и флоу",
+              "mentions": 1,
+              "sample": 36,
+              "share": 0.028,
+              "level": "low",
+              "confidence": "medium",
+              "evidence": [
+                {
+                  "text": "Проектирование пользовательских сценариев и интерфейсов для десктопных",
+                  "sourceId": "hh",
+                  "url": "https://hh.ru/vacancy/139014361?tech_source=api",
+                  "date": "2026-12-24"
+                }
+              ]
+            }
+          ],
+          "outside": [
+            {
+              "competencyId": "tool:photoshop",
+              "title": "photoshop",
+              "kind": "tool",
+              "mentions": 12
+            },
+            {
+              "competencyId": "tool:illustrator",
+              "title": "illustrator",
+              "kind": "tool",
+              "mentions": 10
+            },
+            {
+              "competencyId": "tool:adobe photoshop",
+              "title": "adobe photoshop",
+              "kind": "tool",
+              "mentions": 9
+            },
+            {
+              "competencyId": "tool:figma",
+              "title": "figma",
+              "kind": "tool",
+              "mentions": 9
+            },
+            {
+              "competencyId": "tool:adobe illustrator",
+              "title": "adobe illustrator",
+              "kind": "tool",
+              "mentions": 4
+            },
+            {
+              "competencyId": "tool:after effects",
+              "title": "after effects",
+              "kind": "tool",
+              "mentions": 1
+            },
+            {
+              "competencyId": "3d-texturing",
+              "title": "Материалы и текстуры",
+              "kind": "unknown",
+              "mentions": 1
+            }
+          ],
+          "warnings": []
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "hh",
+      "status": "ok",
+      "fetched": 220,
+      "accepted": 220,
+      "legalReview": "approved",
+      "note": "страниц 7"
+    }
+  ],
+  "coverage": {
+    "segments": 1840,
+    "mappedSegments": 137,
+    "ambiguousSegments": 19,
+    "unmappedSegments": 1684
+  },
+  "warnings": []
+}

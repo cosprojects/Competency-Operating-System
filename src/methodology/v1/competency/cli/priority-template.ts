@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import type { PriorityFile } from "../priority/types.ts";
 import { buildPriorityTemplate, renderPriorityTemplate } from "../priority/template.ts";
 import { professionIdOf, professionSlugOf, resolvePriorityBlocks, type PriorityBlockSource } from "../priority/source.ts";
-import { dataDir, flagValue, readJson, writeJson } from "./common.ts";
+import { dataDir, flagValue, writeJson } from "./common.ts";
 
 async function main(): Promise<void> {
   const argv = process.argv.slice(2);

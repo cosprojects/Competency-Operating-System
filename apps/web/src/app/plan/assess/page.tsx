@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { focusRows } from "@/lib/focus";
+import { progressKey } from "@/lib/assessment";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { MatrixForm } from "@/components/plan/MatrixForm";
@@ -6,7 +8,7 @@ import { PlanStepper } from "@/components/plan/PlanStepper";
 import { ViewEvent } from "@/components/ViewEvent";
 import { getCurrentUser } from "@/lib/auth";
 import { getLatestMatrix } from "@/lib/matrix-server";
-import { getMatrixGrade, getMatrixProfession, getMatrixRows } from "@/lib/matrix";
+import { matrixContentVersion, getMatrixGrade, getMatrixProfession, getMatrixRows } from "@/lib/matrix";
 import { NOINDEX_NOFOLLOW } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -19,9 +21,9 @@ export const metadata: Metadata = {
 export default async function PlanAssessPage({
   searchParams,
 }: {
-  searchParams: Promise<{ profession?: string; grade?: string }>;
+  searchParams: Promise<{ profession?: string; grade?: string; focus?: string }>;
 }) {
-  const { profession: requestedProfession, grade: requestedGrade } = await searchParams;
+  const { profession: requestedProfession, grade: requestedGrade, focus } = await searchParams;
   const professionSlug = requestedProfession ?? "uxui";
   const gradeCode = requestedGrade ?? "designer";
   const user = await getCurrentUser();
@@ -29,11 +31,15 @@ export default async function PlanAssessPage({
   if (!profession) redirect("/plan");
   const grade = getMatrixGrade(professionSlug, gradeCode);
   if (!grade) redirect(`/plan/grade?profession=${professionSlug}`);
-  const rows = getMatrixRows(professionSlug, gradeCode);
+  const { rows, focusedId } = focusRows(
+    getMatrixRows(professionSlug, gradeCode), professionSlug === "uxui" ? focus : undefined,
+  );
+  const focusQuery = focusedId ? "&focus=" + encodeURIComponent(focusedId) : "";
 
   const latest = user ? await getLatestMatrix(user.id) : null;
-  const initialLevels =
-    latest && latest.profession.slug === professionSlug && latest.grade.code === gradeCode ? latest.levels : {};
+  const saved = latest && !latest.stale && latest.profession.slug === professionSlug &&
+    latest.grade.code === gradeCode ? latest : null;
+  const storageKey = progressKey(user?.id ?? null, professionSlug, gradeCode, matrixContentVersion);
 
   return (
     <div className="plan-page">
@@ -42,8 +48,8 @@ export default async function PlanAssessPage({
         current="assess"
         links={{
           profession: "/plan/start",
-          grade: `/plan/grade?profession=${professionSlug}&grade=${gradeCode}`,
-          assess: `/plan/assess?profession=${professionSlug}&grade=${gradeCode}`,
+          grade: `/plan/grade?profession=${professionSlug}&grade=${gradeCode}${focusQuery}`,
+          assess: `/plan/assess?profession=${professionSlug}&grade=${gradeCode}${focusQuery}`,
         }}
       />
       <MatrixForm
@@ -52,12 +58,16 @@ export default async function PlanAssessPage({
         gradeCode={gradeCode}
         gradeTitle={grade.title}
         gradeScope={grade.scope}
+        focusedId={focusedId}
         rows={rows}
-        initialLevels={initialLevels}
+        key={storageKey}
+        storageKey={storageKey}
+        baseline={saved?.createdAt.getTime() ?? 0}
+        initialLevels={saved?.levels ?? {}}
         isAuthed={Boolean(user)}
       />
       <p className="small muted plan-form-foot">
-        Хочешь другой грейд? <Link href={`/plan/grade?profession=${professionSlug}`}>Вернуться к выбору</Link>.
+        Хочешь другой грейд? <Link href={`/plan/grade?profession=${professionSlug}${focusQuery}`}>Вернуться к выбору</Link>.
       </p>
     </div>
   );

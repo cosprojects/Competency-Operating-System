@@ -6,7 +6,7 @@ import { stageInputSchema, stageOutputSchema } from "../contracts/workflow.ts";
 import type { MaterialsStore } from "../materials/store.ts";
 import { StageError } from "../workflow/errors.ts";
 import type { StageHandler } from "../workflow/runner.ts";
-import { DEFAULT_REVIEW_POLICY, classifyMaterial, reviewSignalSchema, toStageDecision } from "./policy.ts";
+import { DEFAULT_REVIEW_POLICY, classifyMaterial, toStageDecision } from "./policy.ts";
 import { buildReviewContext, signalFromReviewItem } from "./signals.ts";
 
 export function createReviewHandler(

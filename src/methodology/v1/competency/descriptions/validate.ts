@@ -1,4 +1,4 @@
-import type { DescriptionIssue, DescriptionKind, DescriptionValidationInput } from "./types.ts";
+import type { DescriptionIssue, DescriptionValidationInput } from "./types.ts";
 import { DESCRIPTION_LIMITS } from "./types.ts";
 
 const FORBIDDEN_PREFIX = /^(понимание|умение|знание|навык)\s*[:\-—]/i;

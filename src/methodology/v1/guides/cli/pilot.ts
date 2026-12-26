@@ -49,18 +49,7 @@ import {
   type PublicContent,
   type PublicProfession,
 } from "../items.ts";
-import type {
-  FetchedPage,
-  GuideCluster,
-  GuideClusterItem,
-  GuideContent,
-  GuideDoc,
-  GuideResult,
-  GuideSource,
-  ItemInput,
-  ItemKind,
-  SearchHit,
-} from "../types.ts";
+import type { FetchedPage, GuideCluster, GuideClusterItem, GuideContent, GuideResult, GuideSource, ItemInput, ItemKind, SearchHit } from "../types.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "../../../../..");
 const PROMPT_VERSION = "guides-2";

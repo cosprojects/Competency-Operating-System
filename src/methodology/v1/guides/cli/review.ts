@@ -15,7 +15,6 @@
  * Ревью не меняет кластер: `review.status` остаётся `auto`, пока разбор не прочитал человек.
  */
 
-import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { DeepSeekTransport } from "../../competency/llm/transport.ts";

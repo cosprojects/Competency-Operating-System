@@ -3,7 +3,7 @@ import type { FetchLike } from "../../candidate-parser/types.ts";
 import type { CatalogFile } from "../../competency/types.ts";
 import { loadCatalog } from "../../competency/catalog.ts";
 import { LlmBudget } from "../../competency/llm/policy.ts";
-import { cacheDir, dataDir, flagValue, makeTransport, policyFromArgv, readJson, writeJson } from "../../competency/cli/common.ts";
+import { cacheDir, flagValue, makeTransport, policyFromArgv, readJson, writeJson } from "../../competency/cli/common.ts";
 import { runMaterialAgent, describeAgentReadiness } from "../agent.ts";
 import { loadMaterialSourceIds } from "../source-config.ts";
 

@@ -53,7 +53,7 @@ references:
 | 8 | платный доступ | badge | `paid_access` |
 | 9 | мягкий флаг (`marketing`, `paywall`, `no_practice`, `outdated`, …) | badge | `flag_*` |
 | 10 | конфликт с принятым материалом | badge | `conflict_with_accepted` |
-| 11 | устаревание / лимит формата | badge | `stale_source` / `format_limit` |
+| 11 | лимит формата | badge | `format_limit` |
 | 12 | вердикт `accept` + уверенность и релевантность выше порогов + известный домен | **auto_accept** | `two_independent_signals` |
 
 `auto_accept` требует **двух независимых сигналов**: LLM-вердикт и структурный контекст
@@ -70,7 +70,7 @@ references:
 | `access` | каталог (журнал не содержит) |
 | `domainHistory` | реестр источников (active → известен, blocked → блокирует) + принятые материалы каталога |
 | `competency.hasAcceptedMaterials`, `acceptedInFormat` | каталог: материалы → компетенции через `canonicalIds` |
-| `ageDays` | дата источника |
+| `ageDays` | справочное поле, не влияет на решение и метки |
 
 **Важная находка.** `score` из журнала расширения — это match-score со сдвинутой шкалой
 (наблюдения: 0.30–0.64), а `usefulness` — оценка полезности (0.50–0.90). Если подставить

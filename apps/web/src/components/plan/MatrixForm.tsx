@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { LevelGuide } from "./LevelGuide";
+import { AssessmentBar, useAssessment } from "./Assessment";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SkillLevel } from "@/components/ui/SkillLevel";
@@ -29,7 +31,10 @@ export function MatrixForm({
   gradeTitle,
   gradeScope,
   rows,
+  focusedId,
   initialLevels,
+  storageKey,
+  baseline,
   isAuthed,
 }: {
   professionSlug: string;
@@ -38,37 +43,18 @@ export function MatrixForm({
   gradeTitle: string;
   gradeScope: string;
   rows: MatrixRow[];
+  focusedId?: string;
+  storageKey: string;
+  baseline: number;
   initialLevels: Record<string, number>;
   /** false — оценка без аккаунта: уровни остаются в браузере, в БД не пишутся. */
   isAuthed: boolean;
 }) {
   const router = useRouter();
-  const [levels, setLevels] = useState<Record<string, number | undefined>>(() => {
-    const initial: Record<string, number | undefined> = {};
-    for (const row of rows) initial[row.id] = initialLevels[row.id];
-    return initial;
-  });
   const [tab, setTab] = useState<Tab>("all");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Без аккаунта возвращаемся к своей незаконченной оценке: черновик лежит в браузере.
-  useEffect(() => {
-    if (isAuthed) return;
-    const draft = readMatrixDraft();
-    if (!draft || draft.professionSlug !== professionSlug || draft.gradeCode !== gradeCode) return;
-    setLevels((current) => {
-      const next = { ...current };
-      for (const row of rows) {
-        const value = draft.levels[row.id];
-        if (value !== undefined) next[row.id] = value;
-      }
-      return next;
-    });
-  }, [isAuthed, professionSlug, gradeCode, rows]);
-
-  const answered = useMemo(() => rows.filter((row) => levels[row.id] !== undefined).length, [levels, rows]);
-  const complete = answered === rows.length;
   const groups = useMemo(() => {
     const map = new Map<string, MatrixRow[]>();
     for (const row of rows) {
@@ -77,19 +63,25 @@ export function MatrixForm({
     }
     return [...map.entries()];
   }, [rows]);
-  const coreCount = useMemo(
-    () => rows.filter((row) => groupLabel(row.group) === "Ядро").length,
-    [rows],
+  const ids = useMemo(() => groups.flatMap(([, items]) => items.map(row => row.id)), [groups]);
+  const { levels, answer, ready, status, clearProgress } = useAssessment(
+    storageKey, ids, initialLevels, baseline, () => {
+      if (isAuthed) return null;
+      const draft = readMatrixDraft();
+      return draft?.professionSlug === professionSlug && draft.gradeCode === gradeCode ? draft : null;
+    },
   );
-  const professionalCount = rows.length - coreCount;
+  const complete = ids.length > 0 && ids.every(id => levels[id] !== undefined);
+  const count = (items: MatrixRow[]) => items.filter(row => levels[row.id] !== undefined).length + "/" + items.length;
+  const core = rows.filter(row => groupLabel(row.group) === "Ядро");
+  const professional = rows.filter(row => groupLabel(row.group) === "Профессиональные");
   const visibleGroups = groups.filter(([label]) => {
     if (tab === "all") return true;
     return tab === "core" ? label === "Ядро" : label === "Профессиональные";
   });
-  const ratio = rows.length === 0 ? 0 : Math.round((answered / rows.length) * 100);
-
   async function submit(event: React.FormEvent) {
     event.preventDefault();
+    if (busy || !ready) return;
     if (!complete) {
       setError("Заполни все компетенции: «Не владею» — тоже ответ.");
       return;
@@ -99,12 +91,14 @@ export function MatrixForm({
     try {
       const payload = Object.fromEntries(rows.map((row) => [row.id, levels[row.id] ?? 0]));
       if (!isAuthed) {
-        writeMatrixDraft({
+        const saved = writeMatrixDraft({
           professionSlug,
           gradeCode,
           levels: payload,
           savedAt: new Date().toISOString(),
         });
+        if (!saved) throw new Error("Браузер не сохранил матрицу. Проверь свободное место и разреши хранение данных. Ответы остались на экране.");
+        clearProgress();
         router.push("/plan/result");
         return;
       }
@@ -117,6 +111,7 @@ export function MatrixForm({
         const data = (await response.json().catch(() => null)) as { error?: string } | null;
         throw new Error(data?.error ?? "Матрица не сохранилась");
       }
+      clearProgress();
       router.push("/plan/result");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Матрица не сохранилась. Попробуй ещё раз — отметки остались на экране.");
@@ -134,19 +129,10 @@ export function MatrixForm({
           {professionTitle} · {gradeTitle}. Отметь текущий уровень по требованиям грейда. Это
           самооценка, а не аттестация.
         </p>
-        <div className="plan-progress">
-          <div className="plan-progress-head">
-            <span className="small muted">
-              Заполнено {answered} из {rows.length}
-            </span>
-            <span className="plan-progress-value">{ratio}%</span>
-          </div>
-          <div className="plan-progress-bar" aria-hidden="true">
-            <span style={{ width: `${ratio}%` }} />
-          </div>
-        </div>
       </header>
 
+      <AssessmentBar ids={ids} levels={levels} status={error ?? status}
+        showAll={() => setTab("all")} busy={!ready || busy} />
       <div className="plan-tabs" role="tablist" aria-label="Группы компетенций">
         <button
           className={`plan-tab${tab === "all" ? " is-active" : ""}`}
@@ -155,7 +141,7 @@ export function MatrixForm({
           aria-selected={tab === "all"}
           onClick={() => setTab("all")}
         >
-          Все <span>{rows.length}</span>
+          Все <span>{count(rows)}</span>
         </button>
         <button
           className={`plan-tab${tab === "core" ? " is-active" : ""}`}
@@ -164,7 +150,7 @@ export function MatrixForm({
           aria-selected={tab === "core"}
           onClick={() => setTab("core")}
         >
-          Ядро <span>{coreCount}</span>
+          Ядро <span>{count(core)}</span>
         </button>
         <button
           className={`plan-tab${tab === "professional" ? " is-active" : ""}`}
@@ -173,7 +159,7 @@ export function MatrixForm({
           aria-selected={tab === "professional"}
           onClick={() => setTab("professional")}
         >
-          Профессиональные <span>{professionalCount}</span>
+          Профессиональные <span>{count(professional)}</span>
         </button>
       </div>
 
@@ -186,7 +172,7 @@ export function MatrixForm({
           {groupRows.map((row) => {
             const value = levels[row.id];
             return (
-              <article className="plan-row" key={row.id}>
+              <article id={`assessment-${row.id}`} tabIndex={-1} aria-label={row.title} className="plan-row" key={row.id}>
                 <div className="plan-row-head">
                   <h3>{row.title}</h3>
                   <div className="plan-row-target">
@@ -195,7 +181,8 @@ export function MatrixForm({
                   </div>
                 </div>
                 <p className="plan-row-definition">{row.definition}</p>
-                <fieldset className="plan-levels" aria-label={`Уровень: ${row.title}`}>
+                <LevelGuide descriptors={row.descriptors} focused={focusedId === row.id} />
+                <fieldset disabled={busy || !ready} className="plan-levels" aria-label={`Уровень: ${row.title}`}>
                   <legend className="sr-only">Текущий уровень</legend>
                   {LEVELS.map((level) => (
                     <label
@@ -208,7 +195,7 @@ export function MatrixForm({
                         name={`level-${row.id}`}
                         value={level}
                         checked={value === level}
-                        onChange={() => setLevels((current) => ({ ...current, [row.id]: level }))}
+                        onChange={() => { setError(null); answer(row.id, level); }}
                       />
                       <span className="plan-level-code">{level}</span>
                       <span className="plan-level-label">{LEVEL_LABEL[level]}</span>
@@ -231,23 +218,11 @@ export function MatrixForm({
         </section>
       ))}
 
-      {error ? (
-        <p className="plan-error" role="alert">
-          {error}
-        </p>
-      ) : null}
-
-      <div className="plan-actions plan-actions--save">
-        <button className="button" type="submit" disabled={busy || !complete}>
-          {busy ? "Сохраняю…" : isAuthed ? "Сохранить и посмотреть результат" : "Посмотреть результат"}
-          {!busy ? <span aria-hidden="true">→</span> : null}
-        </button>
-        <p className="small muted">
-          {isAuthed
-            ? "Потом можно переоценить уровень и собрать матрицу заново."
-            : "Без аккаунта матрица останется в этом браузере. С аккаунтом она сохранится и откроет «Изучаю»."}
-        </p>
-      </div>
+      <p className="small muted">
+        {isAuthed
+          ? "В аккаунте матрица появится после перехода к результату."
+          : "До входа ответы доступны только в этом браузере."}
+      </p>
     </form>
   );
 }

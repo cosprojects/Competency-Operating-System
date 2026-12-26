@@ -48,7 +48,7 @@ references:
 |---|---|---|---|
 | `v0.1.0` | I | Beta 1 foundation | Демо-карта 4 профессий, 54 компетенции, аккаунт, сохранения, отзывы, аналитика |
 | `v0.2.0` | I | Public Beta readiness | Публичная Beta: РФ-хостинг, PostgreSQL, legal, домен, QA, первые 15–25 участников |
-| `v0.3.0` | II / IV | Beta learning & quality | Отчёт Beta, исправление контента, личное пространство v2 |
+| `v0.3.0` | II / IV | Beta learning & quality + Market P0 | Отчёт Beta, исправление контента, личное пространство v2; рыночный контекст в матрице (`COS-REL-018`) |
 | `v0.4.0` | III | Source automation | Описанный процесс источников, discovery/relevance, health-check |
 | `v0.5.0` | V / VI | Expansion & commercial validation | Новые профессии, интервью, партнёрские предложения, гипотезы монетизации |
 | `v0.6.0` | VII | Digital Competency Profile | Профиль, evidence, подтверждение, API/UI |
@@ -139,7 +139,7 @@ references:
 |---|---:|---:|---|
 | v0.1.0 | 8 | 3 | spot-check, дизайн, demo, docs, профиль, release-docs sync, WIP-стабилизация |
 | v0.2.0 | 12 | 8 | legal, РФ-тест, домен/email, deploy, QA, аналитика, отзывы, приглашения, access+audit, релиз, бизнес-план, deck, сайт |
-| v0.3.0 (deferred) | 4 | 1 | отчёт Beta, контент, личное пространство, дизайн-система |
+| v0.3.0 (deferred) | 4 | 1 | отчёт Beta, контент, личное пространство, дизайн-система, Market P0 |
 | v0.4.0 (deferred) | 3 | 0 | процесс источников, discovery/relevance, health-check |
 | v0.5.0 (deferred) | 4 | 0 | новые профессии, коммерческие гипотезы, партнёры |
 | v0.6.0 (deferred) | 3 | 0 | Digital Profile, evidence, API/UI |

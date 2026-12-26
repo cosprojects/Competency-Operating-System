@@ -1,10 +1,10 @@
 ---
 id: COS-REL-007
 title: Реестр документации перед Beta 1
-version: 1.8.1
+version: 2.0.0
 status: Draft
 owner: Product Team
-last_updated: 2026-11-23
+last_updated: 2026-12-08
 references:
   - COS-REL-000
   - COS-REL-008
@@ -27,6 +27,10 @@ references:
   - COS-EAR-017
   - COS-EAR-018
   - COS-RES-033
+  - COS-RES-034
+  - COS-RES-035
+  - COS-RES-036
+  - COS-RES-037
 ---
 
 # COS-REL-007 — Реестр документации перед Beta 1
@@ -60,6 +64,19 @@ references:
 | `docs/04-experience-architecture/COS-EAR-014-Owner-Console.md` | Спека кабинета владельца: материалы, метрики, email-база | Draft-спека (актуальна) | `COS-ARCH-173`, `COS-REL-004`, `COS-REL-009`, `T-040` | Design, Infra, Web | Предусловие — `T-040`; дизайн-концепт «Аудит приёмки» в Figma | До Beta |
 | `docs/04-experience-architecture/COS-EAR-015-Registration-by-Email.md` | Спека публичной регистрации по email: экраны, согласие, состояния, критерии | Draft-спека (актуальна) | `COS-EAR-012`, `COS-REL-008`, `COS-COM-010`, `COS-LEG-001/002` | Design, Web | Реализация по `COS-EAR-015` и ADR-022; публичное открытие — за gate ADR-004 | До Beta |
 | `docs/09-research/COS-RES-033-Fit-Matrix-and-Design-Core.md` | Fit-матрица компетенций и ядро дизайнера для MVP «План» | Draft-исследование (актуально) | `COS-RES-032`, `COS-EAR-018` | Research, Methodologist | Fit 13 профессий; все 13 матриц и грейдов готовы (волна 1 — цифровые, волна 2 — остальные) | После Beta |
+| `docs/09-research/COS-RES-034-User-Testing-Program.md` | Программа пользовательского тестирования Beta: цели, гипотезы, критерии, выборка, форматы | Draft (актуально) | `COS-RES-035`, `COS-RES-036`, `COS-RES-037`, `T-012` | Research, Product | Провести 10–12 сессий по `T-012`/`T-057`; обновлять по итогам волн | До Beta |
+| `docs/09-research/COS-RES-035-User-Testing-Script.md` | Сценарий сессии: 8 заданий, правила подсказок, дебрифинг, асинхронный формат | Draft (актуально) | `COS-RES-034`, `COS-RES-037` | Research, Product | Вести пилот `T-056`, править формулировки по фактическим затруднениям | До Beta |
+| `docs/09-research/COS-RES-036-User-Recruitment-and-Consent.md` | Рекрутинг: каналы, сообщения, скрининг, согласие, хранение данных | Draft (актуально) | `COS-RES-034`, `COS-LEG-004`, `COS-LEG-006` | Research | Собрать пул по `T-012`; согласие проверить у юриста в `T-005` | До Beta |
+| `docs/09-research/COS-RES-037-User-Testing-Observations.md` | Наблюдения и синтез: теги, rubric, 7-дневный возврат, отчёт | Draft (актуально) | `COS-RES-034`, `COS-REL-004`, `COS-REL-006` | Research | Использовать после каждой волны; отчёт по `T-058` питает `T-014` | До Beta |
+| `docs/12-release/reports/market-p0-stand-2026-12-09.md` | Стенд P0: демо-пайплайн, скриншоты, проверки и замечания | Draft | `COS-REL-018`, `COS-RES-038` | Product, QA | Обновлять после каждой итерации стенда; реальные данные — после legal | P0 |
+| `docs/12-release/COS-REL-018-Market-P0-Scope.md` | P0 «Рынок в матрице»: рамки, источники, профессии, метрики, конфликт-чек | Draft (актуально) | `COS-REL-001/008/012/017`, `COS-EAR-018`, `COS-RES-038`, `COS-LEG-007` | Product, Research, Legal | Не расширять до P1 без usefulness gate; синхронизировать при изменении источников/порогов | P0 |
+| `docs/09-research/COS-RES-038-Market-Vacancy-Method.md` | Метод рыночного слоя P0: вакансии → требования → компетенции | Draft (актуально) | `COS-REL-018`, `COS-RES-010/033`, `COS-LEG-007` | Research | Обновлять при изменении словаря, порогов, источников и золотого набора | P0 |
+| `docs/10-legal/COS-LEG-007-Market-Data-Sources.md` | Рыночный слой: источники, доступ, публикация производных данных | Draft | `COS-REL-018`, `COS-LEG-001/002`, `COS-RES-038` | Legal, Product | Блокирующий документ для реальных источников; public только после проверки | P0 |
+| `agents/AGENTS-market-collector.md` | Контракт агента сбора вакансий | Draft | `COS-RES-038`, `COS-LEG-007` | Engineering | Не собирать без legal-approved источника | P0 |
+| `agents/AGENTS-market-mapper.md` | Контракт агента сопоставления требований | Draft | `COS-RES-038`, `COS-REL-018` | Engineering | P0-пул 37; модель не расширять | P0 |
+| `agents/AGENTS-market-publisher.md` | Контракт агента публикации снимка | Draft | `COS-RES-038`, `COS-REL-018` | Engineering | Гейты и откат обязательны | P0 |
+| `agents/AGENTS-design-lead.md` | Контракт дизайн-лида: иерархия, композиция, плотность, состояния, планка качества UI | Draft | `AGENTS.md`, `COS-COM-010` | Design, Product | Подключать к любой задаче проектирования/правки UI; не переписывать авторские тексты | Постоянно |
+| `agents/AGENTS-market-pipeline.md` | Оркестрация P0-контура рынка | Draft | `COS-RES-038`, `COS-REL-018` | Engineering | Демо vs реальный сбор; стоп на первом провале | P0 |
 | `docs/04-experience-architecture/COS-EAR-018-Competency-Matrix-and-Plan.md` | Спека «План»: матрица компетенций, самооценка, связь с «Изучаю» | Draft-спека (актуальна) | `COS-RES-033`, `COS-EAR-017`, `COS-REL-008`, `COS-LEG-001/002` | Design, Web | Реализованы все 13 профессий и редизайн 2.0 (шаги, профессии, грейды, табы, результат); лид-режим, цели и паспорт — следующие слои | После Beta |
 | `docs/02-architecture/COS-ARCH-000-Enterprise-Architecture-Overview.md` | Архитектурный обзор | Уточнить | Foundation, DDD | ADE, Experience | Добавить current-state note: Beta использует JSON-модель + тонкое приложение | До Beta |
 | `docs/02-architecture/COS-ARCH-001-Development-Workflow.md` | Процесс развития | Уточнить | Foundation | Engineering Standard | Разделить архитектурную стадию и Beta release track; последовательность не менять | После Beta |
@@ -144,3 +161,5 @@ references:
 | 1.8.0 | 2026-11-20 | Голос и анти-слоп: `COS-COM-010` 2.1.0, `COS-COM-008/009` 1.1.0, `AGENTS.md`, ADR-032, отчёт `ui-copy-audit-2026-11-20`, `npm run copy:check` |
 | 1.5.0 | 2026-11-11 | Legal 1.1.0: реквизиты НПД, Resend/Proton, `COS-LEG-005` (РКН), VDS/Resend отчёты |
 | 1.5.1 | 2026-11-12 | Добавлен `COS-COM-011` — промпт-кит ролика (визуальный язык, сценарий, раскадровка, видео-промпты) |
+| 1.9.0 | 2026-12-08 | Добавлен контур пользовательского тестирования: `COS-RES-034…037`, шаблоны в `docs/09-research/testing`, задачи `T-055…T-058` |
+| 2.0.0 | 2026-12-08 | P0 «Рынок в матрице»: `COS-REL-018`, `COS-RES-038`, `COS-LEG-007`, контракты `AGENTS-market-*`; обновлены `COS-EAR-018`, `COS-REL-008` (ADR-035), задачи `T-059…T-066` |

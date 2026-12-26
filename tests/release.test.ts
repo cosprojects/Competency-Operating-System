@@ -92,7 +92,6 @@ function manifest(overrides: Partial<ReleaseManifest> = {}): ReleaseManifest {
       minActiveSources: 1,
       requirePrimarySource: false,
       requireSourceSummary: true,
-      maxSourceAgeDays: 30,
       requireHumanReview: true,
     },
     sourceReviewFile: "release/test-source-review.json",
@@ -204,6 +203,26 @@ describe("release evaluation", () => {
     assert.equal(evaluation.totals.passed, true);
     assert.equal(evaluation.totals.publishedLinks, 1);
     assert.equal(evaluation.totals.blockingGaps, 0);
+  });
+
+  it("сохраняет дату проверки без ограничения по возрасту источника", () => {
+    const value = inputs();
+    const date = "2018-01-01";
+    value.registry.sources[0]!.lastChecked = date;
+    for (const strictSourceReview of [true, false]) {
+      const result = evaluateRelease(value, { asOf, strictSourceReview });
+      assert.equal(result.totals.passed, true);
+      assert.equal(result.gaps.length, 0);
+      const content = buildPublicContent(value, result);
+      assert.equal(content.professions[0]!.sections[0]!.competencies[0]!.sources[0]!.lastChecked, date);
+    }
+  });
+
+  it("некорректная дата по-прежнему блокирует публикацию", () => {
+    const value = inputs();
+    value.registry.sources[0]!.lastChecked = "invalid";
+    const result = evaluateRelease(value, { asOf });
+    assert.ok(result.gaps.some(gap => gap.type === "source_date_invalid" && gap.blocking));
   });
 
   it("ловит неполный состав", () => {

@@ -1,0 +1,13 @@
+{
+  "base": "http://localhost:3101",
+  "generatedAt": "2026-12-10T15:32:32.353Z",
+  "screenshots": "docs/12-release/reports/screenshots/market-p0/2026-12-10",
+  "checks": {
+    "marketBlock": true,
+    "demoLabel": true,
+    "marketNumbers": true,
+    "matrixMarketSummary": true,
+    "matrixMarketHint": true,
+    "errors": []
+  }
+}

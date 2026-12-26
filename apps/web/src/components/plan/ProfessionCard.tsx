@@ -1,21 +1,7 @@
 import Link from "next/link";
 import type { ComponentType } from "react";
 import { IconGamepad, IconHome } from "@/components/icons";
-import {
-  IconLinearArrowRight,
-  IconLinearBolt,
-  IconLinearBox,
-  IconLinearCrown,
-  IconLinearGraph,
-  IconLinearLayers,
-  IconLinearMagic,
-  IconLinearPalette,
-  IconLinearRulerCrossPen,
-  IconLinearPhone,
-  IconLinearPresentation,
-  IconLinearStructure,
-  IconLinearWeb,
-} from "@/components/icons-library";
+import { IconLinearArrowRight, IconLinearBolt, IconLinearBox, IconLinearCrown, IconLinearGraph, IconLinearLayers, IconLinearMagic, IconLinearPalette, IconLinearRulerCrossPen, IconLinearPhone, IconLinearPresentation, IconLinearWeb } from "@/components/icons-library";
 import { matrixFamilyLabel, type MatrixProfession } from "@/lib/matrix";
 
 type IconComponent = ComponentType<{ className?: string }>;

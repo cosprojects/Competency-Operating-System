@@ -1,6 +1,5 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
-import type { FetchLike } from "../../candidate-parser/types.ts";
 import { DEFAULT_LLM_POLICY, type LlmPolicy } from "../llm/policy.ts";
 import { DeepSeekTransport, FixtureTransport, type LlmTransport } from "../llm/transport.ts";
 

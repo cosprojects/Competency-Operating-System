@@ -1,17 +1,7 @@
 import type { CanonicalMap } from "../canonical/types.ts";
 import type { PriorityFile } from "../priority/types.ts";
 import type { SourceRegistry, TargetFile } from "../types.ts";
-import type {
-  CompetenciesFile,
-  GlobalCompetency,
-  ProfessionCompetencyFile,
-  ProfessionModelRecord,
-  ProfessionsFile,
-  ProfessionSourceFile,
-  SphereRecord,
-  SpheresFile,
-  SphereSourceFile,
-} from "./types.ts";
+import type { CompetenciesFile, GlobalCompetency, ProfessionCompetencyFile, ProfessionModelRecord, ProfessionSourceFile, SphereRecord, SpheresFile, SphereSourceFile } from "./types.ts";
 
 export interface LearningSourceLink {
   competencyId: string;

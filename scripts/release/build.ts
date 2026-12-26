@@ -67,6 +67,38 @@ async function main(): Promise<void> {
   } catch {
     console.log("release:build: кластер матрицы отсутствует, matrix не обновлялся");
   }
+  // Рыночный слой P0 (COS-REL-018) — снимок и демо рядом с матрицей.
+  // Полные тексты вакансий сюда не попадают: только агрегаты и короткие цитаты.
+  try {
+    await cp(
+      path.join(root, "src/methodology/v1/market/content"),
+      path.join(root, "apps/web/src/content/generated/market"),
+      { recursive: true, force: true },
+    );
+    const latestRaw = await readFile(
+      path.join(root, "src/methodology/v1/market/content/latest.json"),
+      "utf8",
+    );
+    const latest = JSON.parse(latestRaw) as {
+      snapshotId?: string;
+      status?: string;
+      period?: { days?: number };
+      coverage?: { mappedSegments?: number };
+    };
+    if (latest.status !== "empty" && latest.snapshotId === undefined) {
+      throw new Error("latest.json: нет snapshotId");
+    }
+    console.log(
+      `release:build: market → apps/web/src/content/generated/market; ` +
+        `snapshot ${latest.snapshotId ?? "empty"}; status ${latest.status ?? "?"}; ` +
+        `period ${latest.period?.days ?? "?"} дней; mapped ${latest.coverage?.mappedSegments ?? 0} сегментов`,
+    );
+  } catch (error) {
+    if (error instanceof SyntaxError || (error instanceof Error && error.message.includes("latest.json"))) {
+      throw error;
+    }
+    console.log("release:build: кластер рынка отсутствует, market не обновлялся");
+  }
   console.log(
     `release:build: ${file}; status ${content.status}; professions ${content.stats.professions}; ` +
       `competencies ${content.stats.publishedCompetencies}; links ${content.stats.publishedLinks}; sources ${content.stats.sources}`,

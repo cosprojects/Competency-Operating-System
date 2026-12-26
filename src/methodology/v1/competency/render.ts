@@ -1,4 +1,4 @@
-import type { CompetencyBlock, CompetencyCandidate, TagRecord } from "./types.ts";
+import type { CompetencyBlock, CompetencyCandidate } from "./types.ts";
 
 export function renderCandidateReview(candidates: CompetencyCandidate[], unassigned: string[]): string {
   const lines: string[] = [];

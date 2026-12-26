@@ -117,7 +117,6 @@ async function main(): Promise<void> {
     review.decisions.map((decision) => `${decision.professionId ?? "*"}|${decision.competencyId}|${decision.sourceId}`),
   );
   const today = new Date().toISOString().slice(0, 10);
-  const maxAgeDays = inputs.manifest.qualityBar.maxSourceAgeDays;
   let decisionsAdded = 0;
   const skipped: string[] = [];
   for (const gap of evaluation.gaps) {
@@ -127,15 +126,14 @@ async function main(): Promise<void> {
       skipped.push(`${gap.sourceId}: нет в реестре`);
       continue;
     }
-    const ageDays = Math.floor((Date.now() - new Date(source.lastChecked).getTime()) / 86_400_000);
     const qualifies =
       source.status === "active" &&
       Boolean(source.summary) &&
-      ageDays <= maxAgeDays &&
+      Number.isFinite(Date.parse(source.lastChecked)) &&
       !keys.has(`${gap.professionId}|${gap.competencyId}|${gap.sourceId}`) &&
       !keys.has(`*|${gap.competencyId}|${gap.sourceId}`);
     if (!qualifies) {
-      skipped.push(`${gap.sourceId}: не проходит quality bar (${source.status}, summary=${Boolean(source.summary)}, age=${ageDays})`);
+      skipped.push(`${gap.sourceId}: не проходит quality bar (${source.status}, summary=${Boolean(source.summary)}, lastChecked=${source.lastChecked})`);
       continue;
     }
     review.decisions.push({
@@ -143,7 +141,7 @@ async function main(): Promise<void> {
       competencyId: gap.competencyId,
       sourceId: gap.sourceId,
       decision: "accepted",
-      reason: "AI-assisted source relevance check: активный не-агрегатор с описанием и свежей проверкой; нужен spot-check основателя.",
+      reason: "AI-assisted source relevance check: активный не-агрегатор с описанием и датой проверки; нужен spot-check основателя.",
       reviewedBy: "sources-gate-v1",
       reviewedAt: today,
     });

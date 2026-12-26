@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import "next/link";
 import { useRouter } from "next/navigation";
 import { useDeferredValue, useMemo, useState } from "react";
 import { IconCloseSquare } from "@/components/icons";

@@ -67,4 +67,6 @@ export interface ProfessionCanvasProps {
   itemStates: ItemStates;
   viewer: CanvasViewer | null;
   initialCompetencyId?: string;
+  /** Рынок P0: только для разрешённых профессий и достаточной выборки. */
+  market?: import("@/lib/market").MarketBlockView | null;
 }

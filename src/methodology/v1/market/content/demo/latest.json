@@ -1,0 +1,1888 @@
+{
+  "marketVersion": "1.0.0",
+  "snapshotId": "demo-2026-12-08",
+  "status": "demo",
+  "generatedAt": "2026-12-08T12:00:00.000Z",
+  "matrixContentVersion": "1.0.0+1.1.0+1.0.0+1.1.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0+1.0.0",
+  "period": {
+    "from": "2026-11-08",
+    "to": "2026-12-08",
+    "days": 30
+  },
+  "regions": {
+    "cis": {
+      "region": "cis",
+      "label": "СНГ",
+      "professions": {
+        "uxui": {
+          "professionId": "uxui",
+          "title": "UX/UI-дизайнер",
+          "family": "digital-product",
+          "vacancies": 28,
+          "analyzed": 28,
+          "mapped": 24,
+          "employers": 12,
+          "employersUnknown": 0,
+          "coverage": {
+            "segments": 154,
+            "mappedSegments": 129,
+            "ambiguousSegments": 4,
+            "unmappedSegments": 21
+          },
+          "competencies": [
+            {
+              "competencyId": "ux-information-architecture",
+              "title": "Информационная архитектура",
+              "mentions": 12,
+              "sample": 24,
+              "share": 0.5,
+              "level": "high",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Информационная архитектура.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "Requirements: — Experience with: Information architecture.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "— Уверенное владение: Информационная архитектура.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-7",
+                  "date": "2026-11-16"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-design-systems",
+              "title": "Дизайн-системы и токены",
+              "mentions": 11,
+              "sample": 24,
+              "share": 0.458,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Дизайн-системы и токены.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Дизайн-системы и токены.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-7",
+                  "date": "2026-11-16"
+                },
+                {
+                  "text": "— Уверенное владение: Дизайн-системы и токены.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-8",
+                  "date": "2026-11-17"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-accessibility",
+              "title": "Доступность и инклюзивный дизайн",
+              "mentions": 10,
+              "sample": 24,
+              "share": 0.417,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Доступность и инклюзивный дизайн.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Experience with: Accessibility.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Доступность и инклюзивный дизайн.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-6",
+                  "date": "2026-11-15"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-user-flows",
+              "title": "Сценарии и флоу",
+              "mentions": 10,
+              "sample": 24,
+              "share": 0.417,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Пользовательские сценарии и флоу.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Уверенное владение: Пользовательские сценарии и флоу.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Experience with: User flows.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-4",
+                  "date": "2026-11-13"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-design-thinking",
+              "title": "Дизайн-мышление",
+              "mentions": 9,
+              "sample": 24,
+              "share": 0.375,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Требования: — Уверенное владение: Дизайн-мышление.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Уверенное владение: Дизайн-мышление.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "— Уверенное владение: Дизайн-мышление.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-7",
+                  "date": "2026-11-16"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-user-research",
+              "title": "Пользовательские исследования",
+              "mentions": 9,
+              "sample": 24,
+              "share": 0.375,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Требования: — Уверенное владение: Пользовательские исследования.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Experience with: User research.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "— Уверенное владение: Пользовательские исследования.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-8",
+                  "date": "2026-11-17"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-handoff",
+              "title": "Передача макетов в разработку",
+              "mentions": 8,
+              "sample": 24,
+              "share": 0.333,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Передача макетов в разработку.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Уверенное владение: Передача макетов в разработку.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-12",
+                  "date": "2026-11-21"
+                },
+                {
+                  "text": "— Уверенное владение: Передача макетов в разработку.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-14",
+                  "date": "2026-11-23"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-metrics",
+              "title": "Продуктовые метрики",
+              "mentions": 8,
+              "sample": 24,
+              "share": 0.333,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Продуктовые метрики.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Уверенное владение: Продуктовые метрики и бизнес-обоснование.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "— Уверенное владение: Продуктовые метрики.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-10",
+                  "date": "2026-11-19"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-usability-testing",
+              "title": "Юзабилити-тестирование",
+              "mentions": 8,
+              "sample": 24,
+              "share": 0.333,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Юзабилити-тестирование.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Уверенное владение: Юзабилити-тестирование.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Юзабилити-тестирование.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-8",
+                  "date": "2026-11-17"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-components",
+              "title": "Компоненты и паттерны",
+              "mentions": 7,
+              "sample": 24,
+              "share": 0.292,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Компоненты и паттерны.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-7",
+                  "date": "2026-11-16"
+                },
+                {
+                  "text": "— Уверенное владение: Компоненты и паттерны.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-10",
+                  "date": "2026-11-19"
+                },
+                {
+                  "text": "Навыки: Компоненты и паттерны, Информационная архитектура, Юзабилити-тестирование, Пользовательские исследования, Типографика, Продуктовые метрики, Figma.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-13",
+                  "date": "2026-11-22"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-interactive-prototype",
+              "title": "Интерактивные прототипы",
+              "mentions": 6,
+              "sample": 24,
+              "share": 0.25,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Интерактивные прототипы.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Уверенное владение: Интерактивные прототипы.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-7",
+                  "date": "2026-11-16"
+                },
+                {
+                  "text": "— Уверенное владение: Интерактивные прототипы.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-14",
+                  "date": "2026-11-23"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-layout",
+              "title": "Композиция, сетки и визуальная иерархия",
+              "mentions": 6,
+              "sample": 24,
+              "share": 0.25,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Experience with: Layout and composition.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "Навыки: Компоненты и паттерны, Коммуникация и командная работа, Передача макетов в разработку, Композиция, сетки и визуальная иерархия, Интерактивные прототипы…",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-5",
+                  "date": "2026-11-14"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Композиция, сетки и визуальная иерархия.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-10",
+                  "date": "2026-11-19"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-color",
+              "title": "Цвет",
+              "mentions": 6,
+              "sample": 24,
+              "share": 0.25,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Теория цвета и колористика.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "— Уверенное владение: Цвет.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-12",
+                  "date": "2026-11-21"
+                },
+                {
+                  "text": "— Уверенное владение: Цвет.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-14",
+                  "date": "2026-11-23"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-wireframes",
+              "title": "Вайрфреймы и структура экранов",
+              "mentions": 5,
+              "sample": 24,
+              "share": 0.208,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Вайрфреймы и структура экранов.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-8",
+                  "date": "2026-11-17"
+                },
+                {
+                  "text": "— Уверенное владение: Вайрфреймы и структура экранов.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-15",
+                  "date": "2026-11-24"
+                },
+                {
+                  "text": "— Уверенное владение: Вайрфреймы и структура экранов.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-19",
+                  "date": "2026-11-28"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-communication-collaboration",
+              "title": "Коммуникация и командная работа",
+              "mentions": 5,
+              "sample": 24,
+              "share": 0.208,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Коммуникация и командная работа.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Уверенное владение: Коммуникация и командная работа.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "Requirements: — Experience with: Communication and collaboration.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-11",
+                  "date": "2026-11-20"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-product-thinking",
+              "title": "Продуктовое мышление",
+              "mentions": 5,
+              "sample": 24,
+              "share": 0.208,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Experience with: Product thinking.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-11",
+                  "date": "2026-11-20"
+                },
+                {
+                  "text": "— Уверенное владение: Продуктовое мышление.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-15",
+                  "date": "2026-11-24"
+                },
+                {
+                  "text": "— Уверенное владение: Продуктовое мышление.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-16",
+                  "date": "2026-11-25"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-typography",
+              "title": "Типографика",
+              "mentions": 4,
+              "sample": 24,
+              "share": 0.167,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Experience with: Typography.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "— Уверенное владение: Типографика.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/uxui-8",
+                  "date": "2026-11-17"
+                },
+                {
+                  "text": "— Experience with: Typography.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/uxui-11",
+                  "date": "2026-11-20"
+                }
+              ]
+            }
+          ],
+          "outside": [
+            {
+              "competencyId": "tool:photoshop",
+              "title": "photoshop",
+              "kind": "tool",
+              "mentions": 9
+            },
+            {
+              "competencyId": "tool:figma",
+              "title": "figma",
+              "kind": "tool",
+              "mentions": 6
+            },
+            {
+              "competencyId": "tool:adobe photoshop",
+              "title": "adobe photoshop",
+              "kind": "tool",
+              "mentions": 5
+            },
+            {
+              "competencyId": "tool:after effects",
+              "title": "after effects",
+              "kind": "tool",
+              "mentions": 5
+            },
+            {
+              "competencyId": "tool:adobe illustrator",
+              "title": "adobe illustrator",
+              "kind": "tool",
+              "mentions": 4
+            },
+            {
+              "competencyId": "tool:illustrator",
+              "title": "illustrator",
+              "kind": "tool",
+              "mentions": 4
+            }
+          ],
+          "warnings": []
+        },
+        "product": {
+          "professionId": "product",
+          "title": "Продуктовый дизайнер",
+          "family": "digital-product",
+          "vacancies": 28,
+          "analyzed": 28,
+          "mapped": 25,
+          "employers": 12,
+          "employersUnknown": 0,
+          "coverage": {
+            "segments": 154,
+            "mappedSegments": 130,
+            "ambiguousSegments": 3,
+            "unmappedSegments": 21
+          },
+          "competencies": [
+            {
+              "competencyId": "product-experimentation",
+              "title": "Эксперименты и проверка гипотез",
+              "mentions": 10,
+              "sample": 25,
+              "share": 0.4,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Эксперименты и проверка гипотез.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Experience with: Product experimentation.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Эксперименты и проверка гипотез.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-12",
+                  "date": "2026-11-21"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-metrics",
+              "title": "Продуктовые метрики",
+              "mentions": 9,
+              "sample": 25,
+              "share": 0.36,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Продуктовые метрики и бизнес-обоснование.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Уверенное владение: Продуктовые метрики и бизнес-обоснование.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "— Уверенное владение: Продуктовые метрики.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-8",
+                  "date": "2026-11-17"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-information-architecture",
+              "title": "Информационная архитектура",
+              "mentions": 8,
+              "sample": 25,
+              "share": 0.32,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Информационная архитектура.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Уверенное владение: Информационная архитектура.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "— Уверенное владение: Информационная архитектура.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-8",
+                  "date": "2026-11-17"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-user-research",
+              "title": "Пользовательские исследования",
+              "mentions": 8,
+              "sample": 25,
+              "share": 0.32,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Пользовательские исследования.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "— Уверенное владение: Пользовательские исследования.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-7",
+                  "date": "2026-11-16"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Пользовательские исследования.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-8",
+                  "date": "2026-11-17"
+                }
+              ]
+            },
+            {
+              "competencyId": "product-growth",
+              "title": "Рост, воронки и удержание",
+              "mentions": 8,
+              "sample": 25,
+              "share": 0.32,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Рост, воронки и удержание.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-7",
+                  "date": "2026-11-16"
+                },
+                {
+                  "text": "— Уверенное владение: Рост, воронки и удержание.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-10",
+                  "date": "2026-11-19"
+                },
+                {
+                  "text": "— Experience with: Growth, Funnels and Retention.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-11",
+                  "date": "2026-11-20"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-user-flows",
+              "title": "Сценарии и флоу",
+              "mentions": 8,
+              "sample": 25,
+              "share": 0.32,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Пользовательские сценарии и флоу.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Уверенное владение: Пользовательские сценарии и флоу.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-8",
+                  "date": "2026-11-17"
+                },
+                {
+                  "text": "— Уверенное владение: Сценарии и флоу.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-10",
+                  "date": "2026-11-19"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-communication-collaboration",
+              "title": "Коммуникация и командная работа",
+              "mentions": 7,
+              "sample": 25,
+              "share": 0.28,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Требования: — Уверенное владение: Коммуникация и командная работа.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Уверенное владение: Коммуникация и командная работа.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Уверенное владение: Коммуникация и командная работа.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-10",
+                  "date": "2026-11-19"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-typography",
+              "title": "Типографика",
+              "mentions": 7,
+              "sample": 25,
+              "share": 0.28,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Типографика.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Уверенное владение: Типографика.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-8",
+                  "date": "2026-11-17"
+                },
+                {
+                  "text": "— Experience with: Typography.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-11",
+                  "date": "2026-11-20"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-wireframes",
+              "title": "Вайрфреймы и структура экранов",
+              "mentions": 6,
+              "sample": 25,
+              "share": 0.24,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Вайрфреймы и структура экранов.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-7",
+                  "date": "2026-11-16"
+                },
+                {
+                  "text": "— Experience with: Wireframes and Screen Structure.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-11",
+                  "date": "2026-11-20"
+                },
+                {
+                  "text": "— Уверенное владение: Вайрфреймы и структура экранов.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-12",
+                  "date": "2026-11-21"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-design-systems",
+              "title": "Дизайн-системы и токены",
+              "mentions": 6,
+              "sample": 25,
+              "share": 0.24,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Дизайн-системы и токены.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "Requirements: — Experience with: Design Systems and Tokens.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "— Уверенное владение: Дизайн-системы и токены.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-10",
+                  "date": "2026-11-19"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-layout",
+              "title": "Композиция, сетки и визуальная иерархия",
+              "mentions": 6,
+              "sample": 25,
+              "share": 0.24,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Навыки: Критерии выбора, Дизайн-мышление, Типографика, Компоненты и паттерны, Коммуникация и командная работа, Композиция, сетки и визуальная иерархия, Figma.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-5",
+                  "date": "2026-11-14"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Композиция, сетки и визуальная иерархия.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-7",
+                  "date": "2026-11-16"
+                },
+                {
+                  "text": "Навыки: Продуктовое мышление, Типографика, Композиция, сетки и визуальная иерархия, Вайрфреймы и структура экранов, Продуктовые метрики и бизнес-обоснование, Ю…",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-9",
+                  "date": "2026-11-18"
+                }
+              ]
+            },
+            {
+              "competencyId": "product-strategy",
+              "title": "Продуктовая стратегия",
+              "mentions": 6,
+              "sample": 25,
+              "share": 0.24,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Продуктовая стратегия.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Experience with: Product strategy.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "— Уверенное владение: Продуктовая стратегия.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-20",
+                  "date": "2026-11-29"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-color",
+              "title": "Цвет",
+              "mentions": 6,
+              "sample": 25,
+              "share": 0.24,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Теория цвета и колористика.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Уверенное владение: Цвет.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-7",
+                  "date": "2026-11-16"
+                },
+                {
+                  "text": "— Experience with: Color Theory and Coloristics.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-11",
+                  "date": "2026-11-20"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-achievement-focus",
+              "title": "Ориентация на достижения",
+              "mentions": 5,
+              "sample": 25,
+              "share": 0.2,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Требования: — Уверенное владение: Ориентация на достижения.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-10",
+                  "date": "2026-11-19"
+                },
+                {
+                  "text": "— Уверенное владение: Ориентация на достижения.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-14",
+                  "date": "2026-11-23"
+                },
+                {
+                  "text": "— Уверенное владение: Ориентация на достижения.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-16",
+                  "date": "2026-11-25"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-analytics",
+              "title": "Продуктовая аналитика",
+              "mentions": 5,
+              "sample": 25,
+              "share": 0.2,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Продуктовая аналитика.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Experience with: Product analytics.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "— Уверенное владение: Продуктовая аналитика.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-6",
+                  "date": "2026-11-15"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-usability-testing",
+              "title": "Юзабилити-тестирование",
+              "mentions": 5,
+              "sample": 25,
+              "share": 0.2,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Юзабилити-тестирование.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-12",
+                  "date": "2026-11-21"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Юзабилити-тестирование.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-16",
+                  "date": "2026-11-25"
+                },
+                {
+                  "text": "— Experience with: Usability testing.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-18",
+                  "date": "2026-11-27"
+                }
+              ]
+            },
+            {
+              "competencyId": "product-jtbd",
+              "title": "Jobs-to-be-Done",
+              "mentions": 5,
+              "sample": 25,
+              "share": 0.2,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Experience with: Jobs-to-be-Done.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Основы подхода Jobs-to-be-Done.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-14",
+                  "date": "2026-11-23"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Связь задачи и ценности продукта.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-15",
+                  "date": "2026-11-24"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-design-thinking",
+              "title": "Дизайн-мышление",
+              "mentions": 4,
+              "sample": 25,
+              "share": 0.16,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Требования: — Уверенное владение: Дизайн-мышление.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "— Уверенное владение: Дизайн-мышление.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-15",
+                  "date": "2026-11-24"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Дизайн-мышление.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-22",
+                  "date": "2026-12-01"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-product-thinking",
+              "title": "Продуктовое мышление",
+              "mentions": 4,
+              "sample": 25,
+              "share": 0.16,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Experience with: Product thinking.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "— Experience with: Product thinking.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-18",
+                  "date": "2026-11-27"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Продуктовое мышление.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-26",
+                  "date": "2026-12-05"
+                }
+              ]
+            },
+            {
+              "competencyId": "product-cjm",
+              "title": "Customer Journey Map",
+              "mentions": 4,
+              "sample": 25,
+              "share": 0.16,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Точки контакта и каналы.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "— Уверенное владение: Возможности улучшения опыта.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-8",
+                  "date": "2026-11-17"
+                },
+                {
+                  "text": "— Experience with: Customer Journey Map.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/product-18",
+                  "date": "2026-11-27"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-components",
+              "title": "Компоненты и паттерны",
+              "mentions": 3,
+              "sample": 25,
+              "share": 0.12,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Требования: — Уверенное владение: Компоненты и паттерны.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Уверенное владение: Компоненты и паттерны.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-15",
+                  "date": "2026-11-24"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Компоненты и паттерны.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/product-23",
+                  "date": "2026-12-02"
+                }
+              ]
+            }
+          ],
+          "outside": [
+            {
+              "competencyId": "tool:photoshop",
+              "title": "photoshop",
+              "kind": "tool",
+              "mentions": 9
+            },
+            {
+              "competencyId": "tool:figma",
+              "title": "figma",
+              "kind": "tool",
+              "mentions": 6
+            },
+            {
+              "competencyId": "tool:adobe illustrator",
+              "title": "adobe illustrator",
+              "kind": "tool",
+              "mentions": 5
+            },
+            {
+              "competencyId": "tool:adobe photoshop",
+              "title": "adobe photoshop",
+              "kind": "tool",
+              "mentions": 5
+            },
+            {
+              "competencyId": "tool:after effects",
+              "title": "after effects",
+              "kind": "tool",
+              "mentions": 5
+            },
+            {
+              "competencyId": "tool:illustrator",
+              "title": "illustrator",
+              "kind": "tool",
+              "mentions": 5
+            }
+          ],
+          "warnings": []
+        },
+        "graphic": {
+          "professionId": "graphic",
+          "title": "Графический дизайнер",
+          "family": "visual-brand",
+          "vacancies": 28,
+          "analyzed": 28,
+          "mapped": 24,
+          "employers": 11,
+          "employersUnknown": 0,
+          "coverage": {
+            "segments": 154,
+            "mappedSegments": 129,
+            "ambiguousSegments": 4,
+            "unmappedSegments": 21
+          },
+          "competencies": [
+            {
+              "competencyId": "ux-strategy-vision",
+              "title": "Стратегия и видение",
+              "mentions": 12,
+              "sample": 24,
+              "share": 0.5,
+              "level": "high",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Требования: — Уверенное владение: Стратегия и видение.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Стратегия и видение.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Experience with: Strategy and vision.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-4",
+                  "date": "2026-11-13"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-achievement-focus",
+              "title": "Ориентация на достижения",
+              "mentions": 11,
+              "sample": 24,
+              "share": 0.458,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Ориентация на достижения.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Уверенное владение: Ориентация на достижения.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Уверенное владение: Ориентация на достижения.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-6",
+                  "date": "2026-11-15"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-communication-collaboration",
+              "title": "Коммуникация и командная работа",
+              "mentions": 10,
+              "sample": 24,
+              "share": 0.417,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Коммуникация и командная работа.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-7",
+                  "date": "2026-11-16"
+                },
+                {
+                  "text": "— Уверенное владение: Коммуникация и командная работа.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-8",
+                  "date": "2026-11-17"
+                },
+                {
+                  "text": "— Уверенное владение: Коммуникация и командная работа.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-10",
+                  "date": "2026-11-19"
+                }
+              ]
+            },
+            {
+              "competencyId": "graphic-editorial-layout",
+              "title": "Редакционный дизайн и вёрстка",
+              "mentions": 10,
+              "sample": 24,
+              "share": 0.417,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Experience with: Editorial design.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "— Уверенное владение: Редакционный дизайн и вёрстка.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "— Уверенное владение: Редакционный дизайн и вёрстка.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-7",
+                  "date": "2026-11-16"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-design-thinking",
+              "title": "Дизайн-мышление",
+              "mentions": 9,
+              "sample": 24,
+              "share": 0.375,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Дизайн-мышление.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Experience with: Design thinking.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "— Уверенное владение: Дизайн-мышление.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-7",
+                  "date": "2026-11-16"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-accessibility",
+              "title": "Доступность и инклюзивный дизайн",
+              "mentions": 8,
+              "sample": 24,
+              "share": 0.333,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Доступность и инклюзивный дизайн.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Experience with: Accessibility.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "— Уверенное владение: Доступность и инклюзивный дизайн.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-8",
+                  "date": "2026-11-17"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-layout",
+              "title": "Композиция, сетки и визуальная иерархия",
+              "mentions": 7,
+              "sample": 24,
+              "share": 0.292,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Композиция, сетки и визуальная иерархия.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Experience with: Layout and composition.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "— Уверенное владение: Композиция, сетки и визуальная иерархия.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-10",
+                  "date": "2026-11-19"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-components",
+              "title": "Компоненты и паттерны",
+              "mentions": 7,
+              "sample": 24,
+              "share": 0.292,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Experience with: Components and patterns.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-11",
+                  "date": "2026-11-20"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Компоненты и паттерны.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-12",
+                  "date": "2026-11-21"
+                },
+                {
+                  "text": "— Уверенное владение: Компоненты и паттерны.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-15",
+                  "date": "2026-11-24"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-planning-organization",
+              "title": "Планирование и организация",
+              "mentions": 7,
+              "sample": 24,
+              "share": 0.292,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Планирование и организация.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Уверенное владение: Планирование и организация.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Планирование и организация.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-10",
+                  "date": "2026-11-19"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-systems-thinking",
+              "title": "Системное мышление",
+              "mentions": 7,
+              "sample": 24,
+              "share": 0.292,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Системное мышление.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Уверенное владение: Системное мышление.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-3",
+                  "date": "2026-11-12"
+                },
+                {
+                  "text": "— Уверенное владение: Системное мышление.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-15",
+                  "date": "2026-11-24"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-design-systems",
+              "title": "Дизайн-системы и токены",
+              "mentions": 6,
+              "sample": 24,
+              "share": 0.25,
+              "level": "medium",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Дизайн-системы и токены.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-12",
+                  "date": "2026-11-21"
+                },
+                {
+                  "text": "— Уверенное владение: Дизайн-системы и токены.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-16",
+                  "date": "2026-11-25"
+                },
+                {
+                  "text": "— Experience with: Design Systems and Tokens.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-18",
+                  "date": "2026-11-27"
+                }
+              ]
+            },
+            {
+              "competencyId": "graphic-brand-identity",
+              "title": "Бренд-айдентика",
+              "mentions": 5,
+              "sample": 24,
+              "share": 0.208,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Requirements: — Experience with: Brand identity.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-4",
+                  "date": "2026-11-13"
+                },
+                {
+                  "text": "— Уверенное владение: Бренд-айдентика.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-7",
+                  "date": "2026-11-16"
+                },
+                {
+                  "text": "— Уверенное владение: Бренд-айдентика.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-10",
+                  "date": "2026-11-19"
+                }
+              ]
+            },
+            {
+              "competencyId": "graphic-print-production",
+              "title": "Печать и производство",
+              "mentions": 5,
+              "sample": 24,
+              "share": 0.208,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Требования: — Уверенное владение: Печать и производство.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "— Уверенное владение: Печать и производство.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-14",
+                  "date": "2026-11-23"
+                },
+                {
+                  "text": "— Уверенное владение: Печать и производство.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-20",
+                  "date": "2026-11-29"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-typography",
+              "title": "Типографика",
+              "mentions": 5,
+              "sample": 24,
+              "share": 0.208,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Типографика.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-12",
+                  "date": "2026-11-21"
+                },
+                {
+                  "text": "— Experience with: Typography.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-18",
+                  "date": "2026-11-27"
+                },
+                {
+                  "text": "— Уверенное владение: Типографика.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-22",
+                  "date": "2026-12-01"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-color",
+              "title": "Цвет",
+              "mentions": 5,
+              "sample": 24,
+              "share": 0.208,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Навыки: Планирование и организация, Продуктовое мышление, Визуальная коммуникация, Теория цвета и колористика, Бренд-айдентика, Дизайн-мышление, Figma.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-1",
+                  "date": "2026-11-10"
+                },
+                {
+                  "text": "— Уверенное владение: Цвет.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-2",
+                  "date": "2026-11-11"
+                },
+                {
+                  "text": "— Уверенное владение: Теория цвета и колористика.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-3",
+                  "date": "2026-11-12"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-visual-elements",
+              "title": "Иконки и визуальные элементы",
+              "mentions": 4,
+              "sample": 24,
+              "share": 0.167,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Требования: — Уверенное владение: Иконки и визуальные элементы.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-7",
+                  "date": "2026-11-16"
+                },
+                {
+                  "text": "— Уверенное владение: Иконки и визуальные элементы.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-8",
+                  "date": "2026-11-17"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Иконки и визуальные элементы.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-20",
+                  "date": "2026-11-29"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-uncertainty-risk",
+              "title": "Работа в условиях неопределённости",
+              "mentions": 4,
+              "sample": 24,
+              "share": 0.167,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Работа в условиях неопределённости.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "— Уверенное владение: Работа в условиях неопределённости.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-20",
+                  "date": "2026-11-29"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Работа в условиях неопределённости.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-23",
+                  "date": "2026-12-02"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-creative-thinking",
+              "title": "Креативное мышление",
+              "mentions": 3,
+              "sample": 24,
+              "share": 0.125,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Требования: — Уверенное владение: Креативное мышление.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-8",
+                  "date": "2026-11-17"
+                },
+                {
+                  "text": "Требования: — Уверенное владение: Креативное мышление.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-24",
+                  "date": "2026-12-03"
+                },
+                {
+                  "text": "— Уверенное владение: Креативное мышление.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-27",
+                  "date": "2026-12-06"
+                }
+              ]
+            },
+            {
+              "competencyId": "ui-visual-communication",
+              "title": "Визуальная коммуникация",
+              "mentions": 2,
+              "sample": 24,
+              "share": 0.083,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "Требования: — Уверенное владение: Визуальная коммуникация.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-14",
+                  "date": "2026-11-23"
+                },
+                {
+                  "text": "— Уверенное владение: Визуальная коммуникация.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-19",
+                  "date": "2026-11-28"
+                }
+              ]
+            },
+            {
+              "competencyId": "ux-product-thinking",
+              "title": "Продуктовое мышление",
+              "mentions": 2,
+              "sample": 24,
+              "share": 0.083,
+              "level": "low",
+              "confidence": "high",
+              "evidence": [
+                {
+                  "text": "— Уверенное владение: Продуктовое мышление.",
+                  "sourceId": "habr",
+                  "url": "https://example.com/demo/habr/graphic-6",
+                  "date": "2026-11-15"
+                },
+                {
+                  "text": "Requirements: — Experience with: Product thinking.",
+                  "sourceId": "rabota",
+                  "url": "https://example.com/demo/rabota/graphic-11",
+                  "date": "2026-11-20"
+                }
+              ]
+            }
+          ],
+          "outside": [
+            {
+              "competencyId": "tool:photoshop",
+              "title": "photoshop",
+              "kind": "tool",
+              "mentions": 9
+            },
+            {
+              "competencyId": "tool:figma",
+              "title": "figma",
+              "kind": "tool",
+              "mentions": 7
+            },
+            {
+              "competencyId": "tool:adobe photoshop",
+              "title": "adobe photoshop",
+              "kind": "tool",
+              "mentions": 5
+            },
+            {
+              "competencyId": "tool:after effects",
+              "title": "after effects",
+              "kind": "tool",
+              "mentions": 5
+            },
+            {
+              "competencyId": "tool:adobe illustrator",
+              "title": "adobe illustrator",
+              "kind": "tool",
+              "mentions": 3
+            },
+            {
+              "competencyId": "tool:illustrator",
+              "title": "illustrator",
+              "kind": "tool",
+              "mentions": 3
+            }
+          ],
+          "warnings": []
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "rabota",
+      "status": "ok",
+      "fetched": 42,
+      "accepted": 42,
+      "note": "синтетические демо-данные",
+      "legalReview": "pending"
+    },
+    {
+      "sourceId": "habr",
+      "status": "ok",
+      "fetched": 42,
+      "accepted": 42,
+      "note": "синтетические демо-данные",
+      "legalReview": "pending"
+    }
+  ],
+  "coverage": {
+    "segments": 462,
+    "mappedSegments": 388,
+    "ambiguousSegments": 11,
+    "unmappedSegments": 63
+  },
+  "warnings": [
+    "демо-данные: синтетические вакансии, не рынок"
+  ]
+}

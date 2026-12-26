@@ -3,7 +3,10 @@ import { ProfessionCanvas } from "@/components/canvas/ProfessionCanvas";
 import type { CanvasCompetency, CanvasProfession, CompetencyStates, ItemStates } from "@/components/canvas/types";
 import { JsonLd } from "@/components/JsonLd";
 import { ViewEvent } from "@/components/ViewEvent";
+import { getMatrixGrades, getMatrixCompetency } from "@/lib/matrix";
+import { getLatestMatrix } from "@/lib/matrix-server";
 import { getCurrentUser } from "@/lib/auth";
+import { getProfessionMarketBlock } from "@/lib/market";
 import { findCompetencies, getProfession, getProfessionGroups, professionSphere } from "@/lib/content";
 import { getDb } from "@/lib/db";
 import { loadProfessionSourceReviews } from "@/lib/source-review-server";
@@ -108,6 +111,18 @@ export async function ProfessionView({
     })),
   );
 
+  const uxui = profession.slug === "uxui";
+  const latest = uxui && user ? await getLatestMatrix(user.id) : null;
+  const snapshot = latest?.profession.slug === profession.slug ? {
+    professionSlug: profession.slug, gradeCode: latest.grade.code, levels: latest.levels, stale: latest.stale,
+  } : null;
+  const matrixGrades = uxui ? getMatrixGrades(profession.slug).map(({code, title, requirements}) => ({
+    code, title, requirements: requirements.map(({competencyId, targetLevel}) => ({
+      competencyId, targetLevel,
+      description: getMatrixCompetency(competencyId)?.descriptors[String(targetLevel) as "1"|"2"|"3"|"4"],
+    })),
+  })) : [];
+  const market = getProfessionMarketBlock(profession.slug);
   const sphere = professionSphere(profession);
   const canvasProfession: CanvasProfession = {
     id: profession.id,
@@ -173,6 +188,9 @@ export async function ProfessionView({
         professionSaved={professionSaved}
         initialCompetencyId={initialCompetencyId}
         initialView={initialView}
+        matrixGrades={matrixGrades}
+        snapshot={snapshot}
+        market={market}
         prevProfession={prevProfession}
         nextProfession={nextProfession}
       />

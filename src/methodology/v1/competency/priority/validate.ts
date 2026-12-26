@@ -1,4 +1,3 @@
-import type { CompetencyBlock } from "../types.ts";
 import { normalizeTitle } from "../sources/common.ts";
 import type {
   PriorityFile,

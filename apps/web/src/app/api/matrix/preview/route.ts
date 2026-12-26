@@ -10,6 +10,7 @@ import {
   type MatrixPreview,
 } from "@/lib/matrix";
 import { matrixSchema } from "@/lib/validation";
+import { activeMarketSnapshot, getProfessionMarketLookup } from "@/lib/market";
 
 /**
  * Предпросмотр матрицы без аккаунта.
@@ -58,5 +59,10 @@ export async function POST(request: Request) {
     rows,
     levels,
   };
-  return NextResponse.json({ ...preview, summary: summarizeMatrix(grade.requirements, levels, titles) });
+  return NextResponse.json({
+    ...preview,
+    summary: summarizeMatrix(grade.requirements, levels, titles),
+    market: getProfessionMarketLookup(professionSlug),
+    marketStatus: activeMarketSnapshot().status,
+  });
 }

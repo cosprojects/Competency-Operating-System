@@ -1,60 +1,132 @@
-# Источники и доказательства
+# Реестр источников • 26.12.2026
 
-**Дата сбора:** 2026-11-10
-**Правило:** каждое число в `COS-BP-010` сопровождается ссылкой, датой, типом и ограничением. Источники с пометкой «предварительно» требуют сверки с первоисточником до инвесторской версии.
+Период данных и ограничения приведены в [исследовании](../../COS-BP-002-Global-Market-Analysis.md) и [сравнении](03-competitors.md).
 
-| ID | Источник | URL | Дата | Тип | Что берём | Ограничение |
-|---|---|---|---|---|---|---|
-| S-01 | АСИ, исследование индустрии «Дизайн» (PDF, 73 с.) | [asi.ru](https://asi.ru/library/creative/204411/) / [PDF](https://s3.asi.ru/asi-site-bitrix/files-asi-ice/iblock/7cc/7cc5743988a4f4075592aa2fea3abbac/Dizayn.pdf) | 2025 | РС/ТО | 72,3 тыс. занятых в дизайне (ОКВЭД 74.10); 144,6 тыс. в смежных секторах; 18 507 ИП; выручка 26 млрд ₽ (2023), прогноз 110,5 млрд ₽ к 2030; 0,01% ВВП | государственная статистика + расчёты; не все дизайнеры видны по ОКВЭД |
-| S-02 | Коммерсантъ / Smart Ranking, итоги EdTech-2025 | [kommersant.ru](https://www.kommersant.ru/doc/8398823) | 2026-02-03 | ТО | топ-100 EdTech: 154 млрд ₽, +12%; ДПО +6%; рост стоимости привлечения | выручка топ-100, не рынок AXIONA |
-| S-03 | Российская газета / Smart Ranking | [rg.ru](https://rg.ru/2026/02/04/edtech-otrasl-v-2025-godu-sinergiia-rastet-platformy-dlia-infobiznesa-padaiut.html) | 2026-02-04 | ТО | то же; ДПО +6%; сегмент платформ стагнирует | пересказ исследования |
-| S-04 | RB.ru / GetCourse | [rb.ru](https://rb.ru/news/kursy-po-dizajnu-stali-samymi-populyarnymi-v-onlajn-obrazovanii-v-2025-m-it-i-smm-teryayut-pozicii-vtoroj-god-podryad/) | 2026-01-05 | ТО | дизайн — 21% онлайн-школ на GetCourse; курсы >100 тыс. ₽ покупают меньше | платформа GetCourse, не весь рынок |
-| S-05 | GetCourse / Forbes / Авито | [getcourse.ru](https://getcourse.ru/magazine/top5-vostrebovannyh-professiy-kotoriye-rossiyane-osvaivayut-online-2025) | 2025 | ТО | дизайн — 21%; спрос на обучение дизайну +2,3× (янв–окт 2025) | данные платформы и Авито Услуг |
-| S-06 | Коммерсантъ / Авито Работа | [kommersant.ru](https://www.kommersant.ru/doc/8571550) | 2026-04-08 | ТО | digital-резюме +11%; графические дизайнеры +40%, веб +32%; ожидания новичков 54,3/57,9 тыс. ₽; курсы +13%, ДПО +25% | зима 2025/26, не весь год |
-| S-07 | kod.ru (блог дизайн-директора VK) | [kod.ru](https://kod.ru/pochemu-naem-dizajnerov-slomalsya) | 2026-08-04 | ТО | 22,1 активного резюме на вакансию дизайнера (июнь 2025); активные +25%, новые +36%; 59% хотят учить ИИ | авторская колонка, не исследование |
-| S-08 | RT / hh.ru + МХПИ | [russiatoday.ru](https://russiatoday.ru/russia/news/1498796-issledovanie-rabota-zarplata) | 2025-06-27 | ТО | художники/дизайнеры — 79 тыс. ₽ в среднем; арт-директора — 100,4 тыс. ₽; game-дизайнеры — 102,6 тыс. ₽ | средние по стране, не сегмент |
-| S-09 | HRTime / «Бекетов Групп», рынок карьерных практиков | [hrtime.ru](https://hrtime.ru/material/karernyy-konsultant-kouch-i-proforientolog-v-rossii-portret-profess-165270/) | 2026-03-17 | ТО | 286 респондентов; 51% берут 3–7 тыс. ₽/час, 32% — 7–15 тыс., 8% — 15–30 тыс.; 79% запросов — смена профессии; 80% клиентов — сарафан | опрос практиков и клиентов, не репрезентативно |
-| S-10 | h.careers | [h.careers](https://h.careers/) | 2026-11-10 | ФА (цены) | min_price менторов 3 500–15 000 ₽ за сессию (JSON страницы) | публичные карточки, не средний чек |
-| S-11 | Contented (карточка курса) | [kursograf.ru](https://kursograf.ru/vse-kursy/dizajn-klass/professiya-ux-ui-dizajner) | 2026-11-10 | ТО | UX/UI — 135 828 ₽; Нетология — 131 100 ₽; Логомашина — 160 596 ₽; Skillbox — 167 838 ₽ | агрегатор; цены со скидками/на дату |
-| S-12 | Bang Bang Education (карточка курса) | [kursograf.ru](https://kursograf.ru/vse-kursy/dizajn-klass/professiya-2d-animacziya) | 2026-11-10 | ТО | 2D-анимация — 109 500 ₽ | агрегатор; не UX/UI |
-| S-13 | Skillbox, страница курса | [skillbox.ru](https://skillbox.ru/course/profession-graphdesigner/) | 2026-11-10 | ФА | скидка −40%, «профессия за 4 месяца», трудоустройство/возврат | маркетинговые условия; цена зависит от акции |
-| S-14 | Profilum | [profilum.ru](https://profilum.ru/) | 2026-11-10 | ТО | 3 млн+ профориентаций, 800 тыс.+ пользователей, 3 600 школ | заявления компании |
-| S-15 | TestGorilla pricing | [testgorilla.com](https://www.testgorilla.com/pricing-gen4/) | 2026-11-10 | ФА | Assessments: $215/мес Core, $520/мес Plus (annual) | B2B, не B2C |
-| S-16 | ADPList | [adplist.org](https://adplist.org/) | 2026-11-10 | ТО | бесплатное менторство, 160+ стран | global, не РФ |
-| S-17 | Truity | [truity.com](https://www.truity.com/) | 2026-11-10 | ТО | «более 50 млн человек» использовали тесты (заявление компании) | self-reported |
-| S-18 | Unbounce, конверсия лендингов | [unbounce.com](https://unbounce.com/landing-pages/whats-a-good-conversion-rate/) | 2025-07-25 | ТО | ориентиры конверсии по индустриям/каналам | не РФ, не education |
-| S-19 | РБК Research, рынок онлайн-школ дизайна | [marketing.rbc.ru](https://marketing.rbc.ru/research/53584/) | 2026-07-04 | ТО (платный) | отчёт 199 тыс. ₽: PAM-TAM-SAM, цены, конкуренты | не purchased; только описание |
-| S-20 | `Market-Research-Report.pdf` (репозиторий) | `docs/08-business-plan/Market-Research-Report.pdf` | 2026-09-30 | исторический | ранний B2B-обзор LMS/EdTech | содержит LLM-артефакты citations; не использовать как источник |
-| S-21 | Репозиторий AXIONA: `README.md`, `release/beta-1.json`, `COS-REL-014`, `reports/vds-2026-11-10.md` | локально | 2026-11-10 | ФА | 12 профессий, 131 компетенция, 292 связи, 170/133 источников, production `app.axiona.world`, регистрация закрыта | факты продукта, не рынок |
-| S-22 | WEF, Future of Jobs Report 2025 | [weforum.org](https://www.weforum.org/publications/the-future-of-jobs-report-2025/), [summary](https://etradeforall.org/fr/node/12999) | 2025-01-09 | ТО | 1 000+ компаний, 14 млн работников; быстрее всего растут big data, fintech, AI/ML, software/apps, security management; 39% навыков изменятся к 2030; 19 млн jobs created / 9 млн displaced | глобальный опрос, не РФ |
-| S-23 | CNBC / LinkedIn Jobs on the Rise 2026 | [cnbc.com](https://www.cnbc.com/2026/01/07/the-fastest-growing-jobs-in-the-us-and-where-theyre-hiring-the-most-according-to-linkedin.html) | 2026-01-07 | ТО | US top-10: AI engineers, AI consultants, data annotators, AI/ML researchers; AI — 3 из 5 топ-позиций | США, не глобальный рынок |
-| S-24 | CNews / hh.ru, IT-вакансии 2025 | [cnews.ru](https://zoom.cnews.ru/news/item/649908) | 2026 | ТО | IT-вакансии 291 тыс. vs 352,5 тыс. (-20%); программисты 62,5 тыс. vs 90,1 тыс.; медиана IT 96,7 тыс. ₽; data scientist 249,6 тыс. ₽; дефицит 700 тыс. (Минцифры, 2023) | hh.ru, не весь рынок; статья декабрь 2026 |
-| S-25 | Коммерсантъ / hh.ru, отклики 2025 | [kommersant.ru](https://www.kommersant.ru/doc/8340958) | 2026-01-14 | ТО | программисты — 3 млн откликов, QA — 1,4 млн; рост откликов: системные аналитики ×3,4, DevOps ×2,7, BI/data ×2,5 | отклики ≠ вакансии; один кандидат может откликаться многократно |
-| S-26 | Open-source learning stack | [Open edX](https://openedx.org/), [Moodle](https://moodle.org/), [H5P](https://h5p.org/), [FSRS](https://github.com/open-spaced-repetition/free-spaced-repetition-scheduler), [Oppia](https://github.com/oppia/oppia), [Kolibri](https://github.com/learningequality/kolibri) | 2026-11-13 | ФА | Open edX: 70 тыс. курсов, 140 млн learners; Moodle: 300 млн+ users, 2 000+ plugins; H5P MIT; FSRS MIT; лицензии проверить | лицензии/архитектура требуют юридической и технической проверки |
-| S-27 | Learning science | [Roediger & Karpicke 2006](https://doi.org/10.1111/j.1467-9280.2006.01693.x), [Cepeda et al. 2006](https://doi.org/10.1037/0033-2909.132.3.354), [Kulik et al. 1990](https://doi.org/10.3102/00346543060002265), [Ericsson et al. 1993](https://doi.org/10.1037/0033-295X.100.3.363) | 1990–2006 | research | retrieval practice, distributed practice, mastery learning, deliberate practice | эффекты зависят от контекста; не гарантия результата |
-| S-28 | Коммерсантъ / hh.ru, prompt-навыки | [kommersant.ru](https://www.kommersant.ru/doc/8248229) | 2025-12-01 | ТО | вакансии с prompt-навыками +52% до 1,3 тыс. (янв–окт 2025); резюме ×3,1; медиана 138,9 тыс. ₽; Москва 171 тыс.; старт от 60 тыс.; эксперты 320,7 тыс.; SuperJob: AI-вакансии ×2,3 | hh.ru; prompt — навык, не только профессия |
-| S-29 | Autodesk AI Jobs Report 2025 | [adsknews.autodesk.com](https://adsknews.autodesk.com/en/news/ai-jobs-report/) | 2025-06-26 | ТО | упоминания AI в US-вакансиях +56,1% (2025); AI Engineer +143,2%, Prompt Engineer +135,8%, AI Content Creator +134,5% | US job listings; не РФ |
-| S-30 | Авито / Рамблер, хендмейд-хобби | [rambler.ru](https://news.rambler.ua/love/54359784-shite-i-vyazanie-stali-samymi-rasprostranennymi-sredi-rossiyan-vidami-hobbi/), [novostiitkanala.ru](https://www.novostiitkanala.ru/news/detail.php?ID=183416) | 2025-03-17 | ТО | 58% россиян занимаются рукоделием; шитьё/вязание — 39%; 55% женщин vs 11% мужчин; 54% 55+; 66% 18–24; траты ~2 тыс. ₽/мес; 16–20% продают изделия; 57% — терапия | опрос 10 000, самоотчёт |
-| S-31 | Коммерсантъ / hh.ru, рабочие зарплаты | [kommersant.ru](https://www.kommersant.ru/doc/8341690), [mn.ru](https://www.mn.ru/smart/svarshhik-ili-stolyar-komu-platyat-bolshe-vsego) | 2026-01-14/15 | ТО | сварщики — 162,3 тыс. ₽ (+17%), топ рабочих зарплат; дефицит рабочих кадров; 25% россиян меняли специальность | hh.ru/SuperJob; медианы |
-| S-32 | ISCO-08 (структура) | [ILO ISCO](https://www.ilo.org/public/english/bureau/stat/isco/isco08/index.htm), [Wikipedia](https://en.wikipedia.org/wiki/International_Standard_Classification_of_Occupations) | 2026-11-13 | РС/справочно | группы 721 (сварщики/металл), 753 (одежда), 731 (ремесленники), 815 (текстильные машины) | официальная страница ILO может требовать JS; сверить коды |
-| S-33 | WorldSkills «Сварочные технологии» | [worldskills.ru](https://worldskills.ru/) | 2026-11-13 | стандарт | компетенции сварки, типы, безопасность; техническое описание | PDF не скачался; проверить официальный документ |
-| S-34 | Коммерсантъ / PurpleSchool, опасения IT-специалистов | [kommersant.ru](https://www.kommersant.ru/doc/8443815) | 2026-02-20 | ТО | 26% опасаются сокращений, 34% в активном поиске, 29% считают конкуренцию критической; 22% видели увольнения в 2025, 3% — в 2026; 18% временно без дохода | опрос, самоотчёт; не абсолютные увольнения |
-| S-35 | CNews / hh.ru, найм с обучением | [cnews.ru](https://biz.cnews.ru/news/top/2026-02-04_kompanii_v_rossii_stali_chashche) | 2026-02-04 | ТО | 2025: 505 тыс. IT-вакансий; 202 тыс. с обучением/минимальным опытом (2024 — 129 тыс.); 78 тыс. без опыта; обучение для программистов (13,5 тыс.), поддержки (9,8 тыс.), аналитиков, QA, ИБ, системных аналитиков, product-менеджеров | hh.ru/Мобиус; не весь рынок |
-| S-36 | Layoffs.fyi / News18 | [layoffs.fyi](https://layoffs.fyi/press/), [news18](https://www.news18.com/business/markets/tech-layoffs-more-than-123300-jobs-cut-in-2026-so-far-surpassing-122606-in-full-year-2025-10305590.html) | 2026-11 | ТО | 4 400+ событий, 2 900+ компаний; 2026 — >123,3 тыс. увольнений, 2025 — 122,6 тыс. | глобальный tech; не РФ; News18 недоступен, цифра из заголовка |
-| S-37 | Computerra / прогноз переподготовки | [computerra.ru](https://www.computerra.ru/331536/k-2030-godu-80-razrabotchikov-potrebuetsya-perepodgotovka-v-oblasti-generativnogo-ii/) | 2025 | ТО | к 2030 80% разработчиков потребуется переподготовка в GenAI | прогноз, не факт |
-| S-38 | Renub Research / GII, Europe online education | [giiresearch.com](https://www.giiresearch.com/report/ren2138364-europe-online-education-market-e-learning-trends.html) | 2026-09-01 | ТО (платный отчёт) | Europe online education: $103,9 млрд (2025) → $253,95 млрд (2034), CAGR 10,44% | рынок Европы, не СНГ; отчёт платный, цифры из описания |
-| S-39 | Cedefop / Eurostat, adult learning | [cedefop.europa.eu](https://www.cedefop.europa.eu/files/data_insights_web_article-adult_learning_1.pdf) | 2025 | ТО | EU-27 adult learning 39,5% (2022); цели 47% к 2025 и 60% к 2030 | ЕС, не СНГ; самоотчёт |
-| S-40 | Skillbox Media / Lerna CIS / Smart Ranking | [skillbox.ru](https://skillbox.ru/media/edtech/kakovy-realnye-perspektivy-rossiyskogo-edtech-na-rynkah-stran-sng/) | 2025-07-22 | ТО | Казахстан и Узбекистан: растёт взрослое онлайн-ДПО, цифровые профессии (программирование, маркетинг, дизайн); Узбекистан — самый быстрый рост, десятки % в год | качественная оценка, не точный размер рынка |
-| S-41 | BelTA / News.by, Belarus HTP | [belta.by](https://eng.belta.by/society/view/over-third-of-belarus-htp-residents-revenue-in-2025-comes-from-domestic-market-179348-2026/), [news.by](https://news.by/eng/news/ekonomika/htp-results-2025-revenue-of-3-billion-and-export-growth-of-12) | 2026-04-15 | ТО | HTP: выручка $3 млрд, экспорт +12%, 61 тыс. сотрудников; внутренний рынок растёт | Беларусь; HTP — возможная площадка запуска |
-| S-42 | Paddle, supported countries / MoR | [developer.paddle.com](https://developer.paddle.com/api-reference/countries/list-countries/), [MoR Finder](https://www.merchantofrecordfinder.com/providers) | 2026-11-13 | ТО/справочно | Paddle — MoR, 225 стран, 5% + $0,50; Казахстан supported, Беларусь/Россия unsupported; eligibility основателя проверить | не юрзаключение; правила меняются |
-| S-43 | RAEM, Kazakhstan payment gateways | [raem.kz](https://raem.kz/en/kazakhstan-payment-gateways-internet-acquiring-guide-ecommerce-it/) | 2026-08-20 | ТО | Kaspi Pay QR 0,95%; Freedom Pay — domestic + foreign cards; ioka — подписки/Apple/Google Pay; Wooppay | локальный рынок; условия у провайдера |
-| S-44 | Stripe Atlas | [docs.stripe.com](https://docs.stripe.com/atlas?locale=en-US) | 2026-11-13 | ТО | US LLC из любой страны; не гарантирует платёжный аккаунт для основателя из РФ/Беларуси | проверить eligibility |
-| S-45 | MoR providers / fees | [merchantofrecordfinder.com](https://www.merchantofrecordfinder.com/providers) | 2026-11-13 | ТО | Paddle 5%+$0,50; FastSpring/2Checkout on request; Lemon Squeezy закрывается 31.03.2027; комиссии 3,5–10% | обзор, не договор |
+- [WEF, Future of Jobs 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/digest/)
+- [Employer Skills Survey, Великобритания](https://explore-education-statistics.service.gov.uk/find-statistics/employer-skills-survey/2024)
+- [Eurostat, 2024](https://ec.europa.eu/eurostat/web/interactive-publications/digitalisation-2025)
+- [Coursera FY2025](https://investor.coursera.com/news/news-details/2026/Coursera-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx)
+- [британском отчёте](https://assets.publishing.service.gov.uk/media/6a1eef8d050971fbebf3bd92/Employer_Skills_Survey_2024_UK_report.pdf#page=134)
+- [Таблица BLS по профессиям](https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm)
+- [Веб и интерфейсы](https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm)
+- [Логисты](https://www.bls.gov/ooh/business-and-financial/logisticians.htm)
+- [Механики сельхозтехники](https://www.bls.gov/ooh/installation-maintenance-and-repair/heavy-vehicle-and-mobile-equipment-service-technicians.htm)
+- [Ремонт и монтаж промышленных машин](https://www.bls.gov/ooh/installation-maintenance-and-repair/industrial-machinery-mechanics-and-maintenance-workers-and-millwrights.htm)
+- [Специалисты по обучению](https://www.bls.gov/ooh/business-and-financial/training-and-development-specialists.htm)
+- [Графические дизайнеры](https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm)
+- [Cedefop, оценка 2023 года](https://www.cedefop.europa.eu/en/data-insights/metal-machinery-and-related-trades-workers-skills-opportunities-and-challenges-2023-update)
+- [10,45 млн специалистов ИКТ в ЕС в 2025 году](https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20260527-2)
+- [Бюро национальной статистики](https://stat.gov.kz/ru/industries/business-statistics/stat-struct/publications/346966/)
+- [hh.kz за 2025 год](https://hh.kz/article/34172)
+- [отдельной выборке IT](https://hh.kz/article/34221)
+- [Kolesa Group](https://kolesa.taphr.kz/vacancy/6447)
+- [John Deere TECH](https://www-cm-us.deere.com/en-us/our-company/careers/dealership-careers/dealership-mechanics/first-year-mechanics/jd-tech-map)
+- [AGCO Academy, Жундиаи, Бразилия](https://news.agcocorp.com/2025-02-10-AGCO-Announces-Expansions-in-Jundiai-SP-with-a-Focus-on-Sustainability-and-Workforce-Development)
+- [Intersnack и AG5](https://www.ag5.com/case-studies/intersnack/)
+- [Skills Base](https://www.skills-base.com/pricing)
+- [MuchSkills](https://www.muchskills.com/pricing)
+- [AG5](https://www.ag5.com/pricing/)
+- [SkillsTeam](https://skillsteam.ru/designer)
+- [консалтинг по грейдам](https://skillsteam.ru/consulting)
+- [Uxcel](https://uxcel.com/pricing-teams)
+- [roadmap.sh](https://roadmap.sh/teams)
+- [отдельный путь UX](https://roadmap.sh/ux-design)
+- [360Learning](https://website.360learning.com/solution/team-plan/)
+- [Coursera for Teams](https://www.coursera.org/business/teams)
+- [Leapsome](https://www.leapsome.com/pricing)
+- [Connecteam](https://connecteam.com/pricing/?hub=operations)
+- [AGCO Academy](https://news.agcocorp.com/2025-02-10-AGCO-Announces-Expansions-in-Jundiai-SP-with-a-Focus-on-Sustainability-and-Workforce-Development)
 
-## Что не подтверждено
+## Библиография смежных исследований
 
-- Абсолютное число дизайнеров, готовых платить за карьерный продукт.
-- Средний чек карьерных консультаций для дизайнеров (есть общий рынок, не сегмент).
-- CAC/CPL в Telegram/VK/Яндекс Директ для этой аудитории.
-- Конверсия лендинга и подписки — только после live-тестов.
-- Цены 16Personalities/Truity premium — не удалось получить из-за anti-bot; проверить вручную.
+Ссылки для повторной проверки. Для расчёта рынка и тарифов использовать только раздел выше.
+
+S-01 • [asi.ru](https://asi.ru/library/creative/204411/) / [PDF](https://s3.asi.ru/asi-site-bitrix/files-asi-ice/iblock/7cc/7cc5743988a4f4075592aa2fea3abbac/Dizayn.pdf)
+
+S-02 • [kommersant.ru](https://www.kommersant.ru/doc/8398823)
+
+S-03 • [rg.ru](https://rg.ru/2026/02/04/edtech-otrasl-v-2025-godu-sinergiia-rastet-platformy-dlia-infobiznesa-padaiut.html)
+
+S-04 • [rb.ru](https://rb.ru/news/kursy-po-dizajnu-stali-samymi-populyarnymi-v-onlajn-obrazovanii-v-2025-m-it-i-smm-teryayut-pozicii-vtoroj-god-podryad/)
+
+S-05 • [getcourse.ru](https://getcourse.ru/magazine/top5-vostrebovannyh-professiy-kotoriye-rossiyane-osvaivayut-online-2025)
+
+S-06 • [kommersant.ru](https://www.kommersant.ru/doc/8571550)
+
+S-07 • [kod.ru](https://kod.ru/pochemu-naem-dizajnerov-slomalsya)
+
+S-08 • [russiatoday.ru](https://russiatoday.ru/russia/news/1498796-issledovanie-rabota-zarplata)
+
+S-09 • [hrtime.ru](https://hrtime.ru/material/karernyy-konsultant-kouch-i-proforientolog-v-rossii-portret-profess-165270/)
+
+S-10 • [h.careers](https://h.careers/)
+
+S-11 • [kursograf.ru](https://kursograf.ru/vse-kursy/dizajn-klass/professiya-ux-ui-dizajner)
+
+S-12 • [kursograf.ru](https://kursograf.ru/vse-kursy/dizajn-klass/professiya-2d-animacziya)
+
+S-13 • [skillbox.ru](https://skillbox.ru/course/profession-graphdesigner/)
+
+S-14 • [profilum.ru](https://profilum.ru/)
+
+S-15 • [testgorilla.com](https://www.testgorilla.com/pricing-gen4/)
+
+S-16 • [adplist.org](https://adplist.org/)
+
+S-17 • [truity.com](https://www.truity.com/)
+
+S-18 • [unbounce.com](https://unbounce.com/landing-pages/whats-a-good-conversion-rate/)
+
+S-19 • [marketing.rbc.ru](https://marketing.rbc.ru/research/53584/)
+
+S-20 • `docs/08-business-plan/Market-Research-Report.pdf`
+
+S-21 • локально
+
+S-22 • [weforum.org](https://www.weforum.org/publications/the-future-of-jobs-report-2025/), [summary](https://etradeforall.org/fr/node/12999)
+
+S-23 • [cnbc.com](https://www.cnbc.com/2026/01/07/the-fastest-growing-jobs-in-the-us-and-where-theyre-hiring-the-most-according-to-linkedin.html)
+
+S-24 • [cnews.ru](https://zoom.cnews.ru/news/item/649908)
+
+S-25 • [kommersant.ru](https://www.kommersant.ru/doc/8340958)
+
+S-26 • [Open edX](https://openedx.org/), [Moodle](https://moodle.org/), [H5P](https://h5p.org/), [FSRS](https://github.com/open-spaced-repetition/free-spaced-repetition-scheduler), [Oppia](https://github.com/oppia/oppia), [Kolibri](https://github.com/learningequality/kolibri)
+
+S-27 • [Roediger & Karpicke 2006](https://doi.org/10.1111/j.1467-9280.2006.01693.x), [Cepeda et al. 2006](https://doi.org/10.1037/0033-2909.132.3.354), [Kulik et al. 1990](https://doi.org/10.3102/00346543060002265), [Ericsson et al. 1993](https://doi.org/10.1037/0033-295X.100.3.363)
+
+S-28 • [kommersant.ru](https://www.kommersant.ru/doc/8248229)
+
+S-29 • [adsknews.autodesk.com](https://adsknews.autodesk.com/en/news/ai-jobs-report/)
+
+S-30 • [rambler.ru](https://news.rambler.ua/love/54359784-shite-i-vyazanie-stali-samymi-rasprostranennymi-sredi-rossiyan-vidami-hobbi/), [novostiitkanala.ru](https://www.novostiitkanala.ru/news/detail.php?ID=183416)
+
+S-31 • [kommersant.ru](https://www.kommersant.ru/doc/8341690), [mn.ru](https://www.mn.ru/smart/svarshhik-ili-stolyar-komu-platyat-bolshe-vsego)
+
+S-32 • [ILO ISCO](https://www.ilo.org/public/english/bureau/stat/isco/isco08/index.htm), [Wikipedia](https://en.wikipedia.org/wiki/International_Standard_Classification_of_Occupations)
+
+S-33 • [worldskills.ru](https://worldskills.ru/)
+
+S-34 • [kommersant.ru](https://www.kommersant.ru/doc/8443815)
+
+S-35 • [cnews.ru](https://biz.cnews.ru/news/top/2026-02-04_kompanii_v_rossii_stali_chashche)
+
+S-36 • [layoffs.fyi](https://layoffs.fyi/press/), [news18](https://www.news18.com/business/markets/tech-layoffs-more-than-123300-jobs-cut-in-2026-so-far-surpassing-122606-in-full-year-2025-10305590.html)
+
+S-37 • [computerra.ru](https://www.computerra.ru/331536/k-2030-godu-80-razrabotchikov-potrebuetsya-perepodgotovka-v-oblasti-generativnogo-ii/)
+
+S-38 • [giiresearch.com](https://www.giiresearch.com/report/ren2138364-europe-online-education-market-e-learning-trends.html)
+
+S-39 • [cedefop.europa.eu](https://www.cedefop.europa.eu/files/data_insights_web_article-adult_learning_1.pdf)
+
+S-40 • [skillbox.ru](https://skillbox.ru/media/edtech/kakovy-realnye-perspektivy-rossiyskogo-edtech-na-rynkah-stran-sng/)
+
+S-41 • [belta.by](https://eng.belta.by/society/view/over-third-of-belarus-htp-residents-revenue-in-2025-comes-from-domestic-market-179348-2026/), [news.by](https://news.by/eng/news/ekonomika/htp-results-2025-revenue-of-3-billion-and-export-growth-of-12)
+
+S-42 • [developer.paddle.com](https://developer.paddle.com/api-reference/countries/list-countries/), [MoR Finder](https://www.merchantofrecordfinder.com/providers)
+
+S-43 • [raem.kz](https://raem.kz/en/kazakhstan-payment-gateways-internet-acquiring-guide-ecommerce-it/)
+
+S-44 • [docs.stripe.com](https://docs.stripe.com/atlas?locale=en-US)
+
+S-45 • [merchantofrecordfinder.com](https://www.merchantofrecordfinder.com/providers)

@@ -71,7 +71,17 @@ export function sameOriginValues(
     }
   }
   try {
-    return origin === new URL(requestUrl).origin;
+    const originUrl = new URL(origin);
+    const request = new URL(requestUrl);
+    if (originUrl.origin === request.origin) return true;
+    // Локальный стенд: 127.0.0.1 и localhost — одна машина, но Origin и Host
+    // могут расходиться. В production правило не срабатывает.
+    const local = new Set(["localhost", "127.0.0.1", "::1"]);
+    return (
+      local.has(originUrl.hostname) &&
+      local.has(request.hostname) &&
+      originUrl.port === request.port
+    );
   } catch {
     return false;
   }

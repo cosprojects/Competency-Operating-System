@@ -76,14 +76,12 @@ export const reviewPolicySchema = z.object({
       minRelevance: z.number().min(0).max(1).default(0.6),
       requireKnownDomain: z.boolean().default(true),
       requireOpenAccess: z.boolean().default(true),
-      maxAgeDays: z.number().int().positive().default(365),
     })
     .default({
       minConfidence: 0.85,
       minRelevance: 0.6,
       requireKnownDomain: true,
       requireOpenAccess: true,
-      maxAgeDays: 365,
     }),
   badge: z
     .object({ minConfidence: z.number().min(0).max(1).default(0.6) })
@@ -157,9 +155,6 @@ function decide(signal: ReviewSignal, policy: ReviewPolicy): { outcome: ReviewOu
   }
   if (signal.competency.conflictingAccepted) {
     return { outcome: "badge", reason: "conflict_with_accepted", publish: true };
-  }
-  if (signal.ageDays !== undefined && signal.ageDays > policy.autoAccept.maxAgeDays) {
-    return { outcome: "badge", reason: "stale_source", publish: true };
   }
   if (signal.competency.acceptedInFormat >= signal.competency.maxPerFormat) {
     return { outcome: "badge", reason: "format_limit", publish: true };

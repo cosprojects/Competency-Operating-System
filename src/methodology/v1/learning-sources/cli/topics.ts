@@ -1,6 +1,6 @@
 import path from "node:path";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import type { LearningSourceRecord, LearningSourceRegistry } from "../types.ts";
+import type { LearningSourceRegistry } from "../types.ts";
 import { checkRobots, USER_AGENT } from "../robots.ts";
 import { extractTopicCandidates } from "../topics.ts";
 

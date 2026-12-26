@@ -44,12 +44,13 @@ export function readMatrixDraft(): MatrixDraft | null {
   }
 }
 
-export function writeMatrixDraft(draft: MatrixDraft): void {
-  if (typeof window === "undefined") return;
+export function writeMatrixDraft(draft: MatrixDraft): boolean {
+  if (typeof window === "undefined") return false;
   try {
     window.localStorage.setItem(MATRIX_DRAFT_KEY, JSON.stringify(draft));
+    return true;
   } catch {
-    // Приватный режим или переполненное хранилище не должны ломать самооценку.
+    return false;
   }
 }
 

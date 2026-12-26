@@ -1,5 +1,6 @@
 "use client";
 
+import { NodeCaption } from "./Demand";
 import {
   forwardRef,
   memo,
@@ -175,10 +176,10 @@ const GraphNodeButton = memo(function GraphNodeButton({
         <span className="num-badge">{node.order}</span>
       </span>
       <span className="node-title">{node.title}</span>
-      <span className="node-meta">
+      <NodeCaption id={node.id}><span className="node-meta">
         {countLabel(node.knowledge, ["знание", "знания", "знаний"])} ·{" "}
         {countLabel(node.skills, ["навык", "навыка", "навыков"])}
-      </span>
+      </span></NodeCaption>
     </button>
   );
 });

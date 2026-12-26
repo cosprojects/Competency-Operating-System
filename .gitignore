@@ -23,6 +23,14 @@ data/learning-sources/
 data/reviews/
 data/aggregation/
 data/descriptions/
+data/market/*
+!data/market/.gitkeep
+data/market/raw/*
+!data/market/raw/.gitkeep
+data/market/mapped/*
+!data/market/mapped/.gitkeep
+data/market/reports/*
+!data/market/reports/.gitkeep
 
 # Beta web app
 apps/web/.next/
@@ -76,6 +84,9 @@ release/publications/
 # Журнал запусков Agent Console: рабочее состояние, не контент
 .agent-console/
 
+# Code Doctor: итерации, отчёты и бэкапы правок — рабочее состояние
+.agent-doctor/
+
 # Сборка OG-картинки: HTML и профиль Chrome — рабочее состояние, ассет лежит в public
 .og-build/
 
@@ -101,3 +112,7 @@ scripts/web/figma-parity/compare/
 
 # Скриншоты сверки — генерируемые артефакты (figma:compare), в git не храним
 docs/design/screens/
+
+# Данные пользовательского тестирования: контакты, согласия, записи, заметки.
+# Шаблоны и отчёт лежат в docs/09-research/testing и docs/09-research/reports.
+.research/

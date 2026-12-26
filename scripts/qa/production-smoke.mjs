@@ -127,17 +127,18 @@ async function postApi(path, { body = "{}", headers = JSON_HEADERS } = {}) {
 // A. Публичная доступность
 // ─────────────────────────────────────────────────────────────────────────────
 await check("Доступность", "QA-01", "GET /", "200, HTML, маркер «Профессии»", page("/", { marker: "Профессии" }));
-await check("Доступность", "QA-02", "GET /professions", "200, маркер «Профессии»", page("/professions", { marker: "Профессии" }));
+await check("Доступность", "QA-02", "GET /professions", "200, маркер «Направления»", page("/professions", { marker: "Направления" }));
 await check("Доступность", "QA-03", "GET /professions/uxui", "200, страница профессии", page("/professions/uxui", { title: "UX" }));
-await check("Доступность", "QA-04", "GET /competencies/ux-design-thinking", "307 на профессию с ?competency=", async () => {
+await check("Доступность", "QA-04", "GET /competencies/ux-design-thinking", "308 на каноническую страницу профессии", async () => {
   const result = await request("/competencies/ux-design-thinking");
   if (result.error) throw new Error(result.error.message);
   const status = result.response.status;
   const location = result.response.headers.get("location") ?? "";
-  if (status !== 307 || !location.includes("?competency=ux-design-thinking")) {
+  const canonical = /^\/professions\/[a-z0-9-]+\/ux-design-thinking$/.test(location);
+  if (status !== 308 || !canonical) {
     return { status: "FAIL", detail: `HTTP ${status} → ${location || "—"}`, ms: result.ms };
   }
-  return { status: "PASS", detail: `307 → ${location}`, ms: result.ms };
+  return { status: "PASS", detail: `308 → ${location}`, ms: result.ms };
 });
 await check("Доступность", "QA-05", "GET /canvas", "307 на /professions", async () => {
   const result = await request("/canvas");

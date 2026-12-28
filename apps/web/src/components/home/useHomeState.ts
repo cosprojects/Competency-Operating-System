@@ -14,7 +14,7 @@ import {
   type ProgressEntry,
 } from "@/lib/home-dashboard";
 import { orderAssessmentRows } from "@/lib/assessment-order";
-import { readMatrixDraftFor, type MatrixDraft } from "@/lib/matrix-draft";
+import { listMatrixDrafts, readMatrixDraftFor, type MatrixDraft } from "@/lib/matrix-draft";
 import type { DashboardData, DashboardGrade } from "@/lib/home-server";
 
 export interface HomeState {
@@ -32,6 +32,10 @@ export interface HomeState {
   isGuest: boolean;
   source: "progress" | "matrix" | "draft" | "none";
   stale: boolean;
+  /** localStorage прочитан для текущего пользователя/роли — до этого экран не выбираем. */
+  restored: boolean;
+  /** Все гостевые оценки в браузере, включая другие профессии. */
+  allDrafts: MatrixDraft[];
 }
 
 function readOwnProgress(userId: string | null, data: DashboardData): ProgressEntry[] {
@@ -60,11 +64,20 @@ function readOwnProgress(userId: string | null, data: DashboardData): ProgressEn
 export function useHomeState(data: DashboardData): HomeState {
   const [interrupted, setInterrupted] = useState<InterruptedAssessment | null>(null);
   const [guestDraft, setGuestDraft] = useState<MatrixDraft | null>(null);
+  const [allDrafts, setAllDrafts] = useState<MatrixDraft[]>([]);
+  const [restoredScope, setRestoredScope] = useState<string | null>(null);
 
   const explicitGrade = data.focus.gradeCode ?? null;
+  const scope = `${data.userId ?? "guest"}:${data.profession.slug}:${explicitGrade ?? ""}:${data.activeGradeCode ?? ""}`;
 
   useEffect(() => {
+    let drafts: MatrixDraft[] = [];
     if (!data.userId) {
+      try {
+        drafts = listMatrixDrafts();
+      } catch {
+        drafts = [];
+      }
       // Явно выбранный грейд не подменяем черновиком другого грейда.
       setGuestDraft(
         readMatrixDraftFor(
@@ -75,6 +88,7 @@ export function useHomeState(data: DashboardData): HomeState {
     } else {
       setGuestDraft(null);
     }
+    setAllDrafts(drafts);
     const entries = readOwnProgress(data.userId, data).filter(
       (entry) => explicitGrade === null || entry.parts.grade === explicitGrade,
     );
@@ -89,7 +103,8 @@ export function useHomeState(data: DashboardData): HomeState {
       preferredGrade: explicitGrade ?? data.activeGradeCode,
     });
     setInterrupted(selected);
-  }, [data, explicitGrade]);
+    setRestoredScope(scope);
+  }, [data, explicitGrade, scope]);
 
   const matrix = data.matrix;
   const gradeCode =
@@ -161,5 +176,7 @@ export function useHomeState(data: DashboardData): HomeState {
     isGuest: data.userId === null,
     source,
     stale,
+    restored: restoredScope === scope,
+    allDrafts,
   };
 }

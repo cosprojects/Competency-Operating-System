@@ -1,4 +1,5 @@
 import { libraryActivity } from "./home-activity-server";
+import { buildHomeDiscovery, type HomeDiscoveryHero } from "./home-discovery";
 import { activityDate, type ActivityItem } from "./home-activity";
 import { getProfession, getProfessions, professionSphere } from "./content";
 import type { FocusState } from "./focus-state";
@@ -9,6 +10,7 @@ import {
   matrixContentVersion,
 } from "./matrix";
 import { getLatestMatrix, listMatrixRuns } from "./matrix-server";
+import { buildProfessionPreview } from "./onboarding";
 import {
   getProfessionMarketBlock,
   getProfessionMarketLookup,
@@ -79,6 +81,7 @@ export interface DashboardData {
     slug: string;
     title: string;
     description: string;
+    previewDescription: string;
     sphereTitle: string;
     sphereColor: string;
   };
@@ -91,6 +94,8 @@ export interface DashboardData {
   marketDemo: boolean;
   contentVersion: string;
   chooser: DashboardChooserProfession[];
+  /** Первый экран до оценки: подтверждённый пример или реальная схема. */
+  discovery: HomeDiscoveryHero;
   /** Названия грейдов по всем профессиям — для гостевой истории в браузере. */
   gradeTitles: Record<string, string>;
 }
@@ -156,6 +161,7 @@ export async function loadDashboard(
     activity.push({
       key: "run:" + run.id, category: "assessment", timestamp, date: activityDate(timestamp),
       label: "Самооценка · " + run.grade.title, title: run.profession.title,
+      professionSlug: run.profession.slug,
       href: "/plan/result?run=" + encodeURIComponent(run.id),
       detail: run.stale ? "Требования изменились" : run.comparison ? undefined : "На уровне цели " + run.met + " из " + run.total,
       comparison: run.comparison,
@@ -189,6 +195,8 @@ export async function loadDashboard(
     : null;
 
   const sphere = professionSphere(profession);
+  const preview = buildProfessionPreview(profession);
+  const discovery = buildHomeDiscovery(profession, preview.graph);
   const gradeTitles: Record<string, string> = {};
   for (const item of getProfessions()) {
     for (const grade of getMatrixGrades(item.slug)) {
@@ -204,6 +212,7 @@ export async function loadDashboard(
       slug: profession.slug,
       title: profession.title,
       description: profession.description,
+      previewDescription: preview.previewDescription,
       sphereTitle: sphere.title,
       sphereColor: sphere.color,
     },
@@ -231,6 +240,7 @@ export async function loadDashboard(
     marketDemo: isMarketDemo(),
     contentVersion: matrixContentVersion,
     chooser: chooserList(),
+    discovery,
     gradeTitles,
   };
 }

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { IconAcademicCapOutline, IconArrowRight, IconPlan } from "@/components/icons";
 import { SelectMenu } from "./SelectMenu";
-import { useHomeState } from "./useHomeState";
+import type { HomeState } from "./useHomeState";
 import type { DashboardData } from "@/lib/home-server";
 import { assessmentHref } from "@/lib/assessment-links";
 
@@ -36,12 +36,13 @@ function formatShortDate(value: string | null): string | null {
 export function HomeNextStep({
   data,
   definitions,
+  state,
 }: {
   data: DashboardData;
   definitions: Record<string, string>;
+  state: HomeState;
 }) {
   const router = useRouter();
-  const state = useHomeState(data);
   const [gradeBusy, setGradeBusy] = useState(false);
   const [gradeError, setGradeError] = useState<string | null>(null);
 

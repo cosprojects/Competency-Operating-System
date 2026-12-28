@@ -1,19 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { assessmentHref } from "@/lib/assessment-links";
-import {
-  isMatrixDraftCompatible,
-  listMatrixDrafts,
-  type MatrixDraft,
-} from "@/lib/matrix-draft";
+import { isMatrixDraftCompatible } from "@/lib/matrix-draft";
 import { orderRows } from "@/lib/result-order";
-import { useHomeState } from "./useHomeState";
+import type { HomeState } from "./useHomeState";
 import type { DashboardData } from "@/lib/home-server";
 
 import { ActivityFeed } from "./ActivityFeed";
-import { activityDate, compareAssessments } from "@/lib/home-activity";
+import { activityDate, compareAssessments, type ActivityItem } from "@/lib/home-activity";
 
 function metFromRows(
   rows: Array<{ id: string; targetLevel: number }>,
@@ -28,22 +23,8 @@ function metFromRows(
   };
 }
 
-/**
- * «Мои действия» и «Что изучить»: реальные события по всем ролям и две
- * доступные компетенции ниже цели. Главный шаг не повторяется.
- */
-export function MyActions({ data }: { data: DashboardData }) {
-  const state = useHomeState(data);
-  const [drafts, setDrafts] = useState<MatrixDraft[] | null>(null);
-
-  useEffect(() => {
-    if (data.userId) {
-      setDrafts(null);
-      return;
-    }
-    setDrafts(listMatrixDrafts());
-  }, [data.userId]);
-
+/** Реальные события главной: серверные действия и локальные черновики. */
+export function buildHomeActivityItems(data: DashboardData, state: HomeState): ActivityItem[] {
   const professionTitles = new Map(data.chooser.map((item) => [item.slug, item.title]));
   const items = [...data.activity];
   if (state.interrupted) {
@@ -52,12 +33,12 @@ export function MyActions({ data }: { data: DashboardData }) {
     items.push({
       key: "progress:" + gradeCode, timestamp: savedAt, date: activityDate(savedAt),
       category: "assessment", label: "Черновик · " + (state.grade?.title ?? gradeCode),
-      title: data.profession.title,
+      title: data.profession.title, professionSlug: data.profession.slug,
       detail: "Оценено " + answered + " из " + total + " · " + (done ? "Завершить" : "Продолжить"),
       href: assessmentHref(data.profession.slug, gradeCode, { resume: true }),
     });
   }
-  if (!data.userId) for (const draft of drafts ?? []) {
+  if (!data.userId) for (const draft of state.allDrafts) {
     const pair = draft.professionSlug + "|" + draft.gradeCode;
     const title = professionTitles.get(draft.professionSlug);
     const gradeTitle = data.gradeTitles[pair];
@@ -70,6 +51,7 @@ export function MyActions({ data }: { data: DashboardData }) {
     items.push({
       key: "guest:" + pair, timestamp, date: activityDate(timestamp),
       category: "assessment", label: "Самооценка · " + gradeTitle, title,
+      professionSlug: draft.professionSlug,
       href: "/plan/result?" + new URLSearchParams({ profession: draft.professionSlug, grade: draft.gradeCode }),
       detail: stale ? "Требования изменились" : !comparison && grade
         ? "На уровне цели " + metFromRows(grade.rows, draft.levels).met + " из " + grade.rows.length : undefined,
@@ -77,6 +59,26 @@ export function MyActions({ data }: { data: DashboardData }) {
     });
   }
   items.sort((a,b) => b.timestamp - a.timestamp);
+  return items;
+}
+
+/**
+ * «Мои действия» и «Что изучить» для прежних состояний, а для первого
+ * экрана — только реальная история без пустых фильтров и случайных тем.
+ */
+export function MyActions({
+  data,
+  state,
+  variant = "default",
+  items: providedItems,
+}: {
+  data: DashboardData;
+  state: HomeState;
+  variant?: "default" | "discovery";
+  items?: ActivityItem[];
+}) {
+  const items = providedItems ?? buildHomeActivityItems(data, state);
+  if (variant === "discovery" && items.length === 0) return null;
 
   const available = new Set(data.market.available);
   const titleById = new Map<string, string>();
@@ -124,10 +126,15 @@ export function MyActions({ data }: { data: DashboardData }) {
   }
 
   return (
-    <div>
-      <ActivityFeed items={items} guest={!data.userId} emptyHref={`/professions/${data.profession.slug}`} />
+    <div className={variant === "discovery" ? "hp-discovery-history" : undefined}>
+      <ActivityFeed
+        items={items}
+        guest={!data.userId}
+        emptyHref={`/professions/${data.profession.slug}`}
+        activeProfessionSlug={variant === "discovery" ? data.profession.slug : undefined}
+      />
 
-      {study.length > 0 ? (
+      {variant === "default" && study.length > 0 ? (
         <section className="hp-study" aria-labelledby="hp-study-title">
           <h2 className="hp-study-title" id="hp-study-title">
             Что изучить

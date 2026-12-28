@@ -7,6 +7,8 @@ export interface ActivityItem {
   category: "study" | "saved" | "assessment";
   label: string;
   title: string;
+  /** Профессия события: нужна, чтобы не смешивать чужие роли на главной. */
+  professionSlug?: string;
   detail?: string;
   href: string;
   comparison?: {

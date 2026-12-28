@@ -14,7 +14,7 @@ export async function libraryActivity(userId: string, activeSlug: string): Promi
     db.sourceView.findMany({ where, orderBy: { lastViewedAt: "desc" }, take: 30 }),
   ]);
   if (!(marks.length || statuses.length || favorites.length || views.length)) return [];
-  type Target = { title: string; href: string; detail?: string };
+  type Target = { title: string; href: string; detail?: string; professionSlug: string };
   const targets = new Map<string, Target>();
   const needed = new Set([
     ...marks.map(m => m.targetType + ":" + m.targetId),
@@ -25,19 +25,19 @@ export async function libraryActivity(userId: string, activeSlug: string): Promi
   // Общие компетенции открываем в контексте выбранной профессии, если возможно.
   for (const p of [...getProfessions()].sort((a,b) => Number(a.slug === activeSlug) - Number(b.slug === activeSlug))) {
     const path = "/professions/" + p.slug;
-    targets.set("PROFESSION:" + p.slug, { title: p.title, href: path });
+    targets.set("PROFESSION:" + p.slug, { title: p.title, href: path, professionSlug: p.slug });
     for (const section of p.sections) for (const c of section.competencies) {
       const href = path + "/" + c.id;
-      targets.set("COMPETENCY:" + c.id, { title: c.title, href });
+      targets.set("COMPETENCY:" + c.id, { title: c.title, href, professionSlug: p.slug });
       for (const [type, items] of [["KNOWLEDGE", c.knowledge], ["SKILL", c.skills]] as const) {
         for (const item of items) {
           const key = type + ":" + item.id;
-          if (needed.has(key)) targets.set(key, { title: item.title, href, detail: c.title });
+          if (needed.has(key)) targets.set(key, { title: item.title, href, detail: c.title, professionSlug: p.slug });
         }
       }
       for (const s of c.sources) {
         if (needed.has("SOURCE:" + s.id) && s.reviewStatus !== "blocked" && /^https?:\/\//i.test(s.url))
-          targets.set("SOURCE:" + s.id, { title: s.title, detail: c.title, href: s.url });
+          targets.set("SOURCE:" + s.id, { title: s.title, detail: c.title, href: s.url, professionSlug: p.slug });
       }
     }
   }

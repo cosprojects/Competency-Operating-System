@@ -50,7 +50,7 @@ function hideBackground(backdrop: HTMLElement): () => void {
  * Ждём, пока новая активная профессия появится в DOM, и переводим фокус
  * на заголовок страницы. Отменённый выбор сюда не попадает.
  */
-function focusDashboardAfterProfessionChange(
+export function focusDashboardAfterProfessionChange(
   slug: string,
   opener: HTMLElement | null,
 ): void {
@@ -69,12 +69,22 @@ function focusDashboardAfterProfessionChange(
       active === opener;
     if (!focusIsFree) return;
     if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+    // В новом первом экране активная роль не дублируется плашкой: ждём
+    // заголовок именно выбранной профессии. В прежних состояниях H1 остаётся
+    // «Мой прогресс», поэтому ждём появления активной роли в ряду.
+    const discoveryHeading = document.querySelector<HTMLElement>(
+      `[data-home-heading="${slug}"]`,
+    );
+    if (discoveryHeading) {
+      discoveryHeading.focus({ preventScroll: true });
+      return;
+    }
     const activeRole = document.querySelector<HTMLElement>(
       `.hp-role[data-profession-slug="${slug}"][aria-pressed="true"]`,
     );
-    const heading = document.querySelector<HTMLElement>(".hp-head h1");
-    if (activeRole && heading) {
-      heading.focus({ preventScroll: true });
+    const oldHeading = document.querySelector<HTMLElement>(".hp-head h1");
+    if (activeRole && oldHeading) {
+      oldHeading.focus({ preventScroll: true });
       return;
     }
     if (Date.now() - started < timeout) window.setTimeout(tick, 50);
@@ -101,7 +111,7 @@ export function ProfessionChooser({
 }: {
   professions: ChooserProfession[];
   currentSlug?: string;
-  triggerLabel?: string;
+  triggerLabel?: ReactNode;
   triggerClassName?: string;
   triggerIcon?: ReactNode;
   triggerAriaLabel?: string;

@@ -20265,6 +20265,10 @@ a.hp-market-name:focus-visible {
 }
 
 @media (max-width: 900px) {
+  .hp-page {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
   .hp-frame {
     width: auto;
     max-width: none;

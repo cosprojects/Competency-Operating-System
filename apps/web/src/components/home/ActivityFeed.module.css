@@ -461,3 +461,11 @@
     margin-left: 0;
   }
 }
+
+.groupTitle {
+  margin: 14px 0 2px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 18px;
+}

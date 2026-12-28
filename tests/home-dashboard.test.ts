@@ -216,7 +216,8 @@ describe("следующий шаг после матрицы", () => {
     assert.equal(step.gap, 2);
     assert.equal(step.onlyGap, false);
     assert.equal(step.tied, 0);
-    assert.match(step.reason, /сейчас 0, цель 2, разрыв — 2/);
+    assert.match(step.reason, /Самый большой разрыв/);
+    assert.doesNotMatch(step.reason, /сейчас 0, цель 2, разрыв — 2/);
     assert.match(step.reason, /Самый большой разрыв/);
     assert.equal(step.targetDescriptor, "уровень 2");
     assert.equal(step.cta.label, "Открыть компетенцию");
@@ -382,7 +383,7 @@ describe("следующий шаг после матрицы", () => {
     assert.equal(step.tied, 0);
     assert.match(step.reason, /Единственный разрыв/);
     assert.doesNotMatch(step.reason, /Самый большой разрыв/);
-    assert.match(step.reason, /сейчас 2, цель 3/);
+    assert.doesNotMatch(step.reason, /сейчас 2, цель 3, разрыв — 1/);
     assert.equal(step.targetDescriptor, "Строит типографическую систему (1+ пример)");
     assert.equal(step.cta.label, "Открыть компетенцию");
     assert.equal(step.cta.href, "/professions/uxui/ui-typography");

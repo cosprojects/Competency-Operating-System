@@ -5,13 +5,22 @@
 
 .row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.row::-webkit-scrollbar {
+  display: none;
 }
 
 .roleGroup {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 6px;
   min-height: 42px;
@@ -169,6 +178,50 @@
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   line-height: 1;
+}
+
+.compactLabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compactWide .compactTrigger {
+  width: 100%;
+}
+
+.addButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px dashed #c7cdea;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--accent-dark);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.addButton:hover,
+.addButton:focus-visible {
+  border-color: #a5b4fc;
+  background: #eef2ff;
+}
+
+.addButton svg {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
 }
 
 .compactPanel {

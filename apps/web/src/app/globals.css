@@ -3237,7 +3237,8 @@ html[data-consent="pending"] .canvas-toolbar {
   .page-screen,
   .canvas-screen,
   .canvas-screen.has-detail {
-    padding: 20px var(--shell-right) 104px var(--shell-left);
+    padding: 20px var(--shell-right) calc(104px + env(safe-area-inset-bottom, 0px))
+      var(--shell-left);
   }
 
   .workspace {
@@ -7195,8 +7196,8 @@ body:has([data-welcome-page]) .mobile-nav {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    height: 64px;
-    padding: 10px 16px;
+    min-height: 64px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
     border-radius: 20px 20px 0 0;
     background: var(--surface);
     box-shadow: 0 -8px 24px rgba(19, 34, 56, 0.08);
@@ -10168,9 +10169,9 @@ body:has(.studying-page) .paper-layer {
 
 /* Мобильная версия */
 @media (max-width: 900px) {
-  /* Cookie-баннер выше мобильной навигации */
+  /* Cookie-баннер выше мобильной навигации и её безопасной зоны */
   .consent-banner {
-    bottom: 84px;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     z-index: 120;
   }
 
@@ -17529,7 +17530,9 @@ button,
   /* 3) Подвал: крупный логотип не должен прятаться под фиксированной
         нижней панелью навигации. */
   .site-footer {
-    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(
+      72px + env(safe-area-inset-bottom, 0px) + var(--consent-offset, 0px)
+    );
   }
 
   /* 4) Аккаунт: две колонки на телефоне складываются в одну, иначе
@@ -18196,8 +18199,8 @@ button,
 
 .assessment-bar {
   position: sticky;
-  top: 8px;
-  border-radius: 14px;
+  top: 0;
+  border-radius: 0 0 14px 14px;
   overflow: hidden;
   z-index: 30;
   background: #ffffff;
@@ -20370,18 +20373,18 @@ a.hp-market-name:focus-visible {
 
   .hp-panel {
     grid-template-columns: minmax(0, 1fr);
-    padding: 20px 16px;
+    padding: 14px 16px;
   }
 
   .hp-panel-left {
     padding-right: 0;
-    padding-bottom: 18px;
+    padding-bottom: 14px;
     border-right: 0;
     border-bottom: 1px solid #e1e4ee;
   }
 
   .hp-panel-right {
-    padding-top: 18px;
+    padding-top: 14px;
     padding-left: 0;
   }
 }
@@ -20395,7 +20398,15 @@ a.hp-market-name:focus-visible {
     width: auto;
     max-width: none;
     margin: 0;
-    padding: 32px 16px 96px;
+    padding: 24px 16px 96px;
+  }
+
+  .hp-head {
+    margin-bottom: 12px;
+  }
+
+  .hp-roles-wrap {
+    margin-bottom: 12px;
   }
 
   .hp-head h1 {
@@ -20430,55 +20441,10 @@ a.hp-market-name:focus-visible {
 }
 
 @media (max-width: 700px) {
-  /* Компактные строки ролей вместо горизонтального скролла. */
-  .hp-roles {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-    overflow-x: visible;
-    padding: 0;
-  }
-
-  .hp-rolegroup {
-    width: 100%;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 4px 8px 4px 10px;
-    border-color: #edf0f6;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.7);
-  }
-
-  .hp-rolegroup.is-active {
-    border-color: #d9dffb;
-    background: #eef2ff;
-  }
-
-  .hp-role {
-    flex: 1 1 auto;
-    min-width: 0;
-    white-space: normal;
-    text-align: left;
-  }
-
-  .hp-role-name {
-    white-space: normal;
-    overflow-wrap: normal;
-    word-break: normal;
-    hyphens: none;
-  }
-
-  .hp-role-schema,
-  .hp-role-hide {
-    flex: 0 0 auto;
-  }
-
-  .hp-role-add {
-    align-self: flex-start;
-    min-height: 36px;
-    margin-top: 2px;
-    padding: 6px 10px;
-    font-size: 13px;
+  /* На телефоне ряд заменён компактным переключателем, чтобы много ролей
+     не вытесняло основной шаг. */
+  .hp-roles-wrap > .hp-roles {
+    display: none;
   }
 
   /* Подсказка по тапу — по центру экрана поверх нижнего меню. */
@@ -20509,5 +20475,13 @@ a.hp-market-name:focus-visible {
 
   .hp-action {
     gap: 10px;
+  }
+}
+
+/* Cookie-баннер не должен перекрывать нижние пункты рейла на планшете
+   и десктопе: рейл поднимается над баннером, оба остаются доступны. */
+@media (min-width: 901px) {
+  html[data-consent="pending"] .nav-rail {
+    bottom: max(var(--rail-bottom-offset, 40px), var(--consent-offset, 0px));
   }
 }

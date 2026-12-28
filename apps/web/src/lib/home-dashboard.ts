@@ -389,16 +389,16 @@ export function pickNextStep(input: NextStepInput): NextStep {
     ? ` В ${demand.demo ? "демо-выборке" : "вакансиях HH"} компетенцию упоминают в ${demand.mentions} из ${demand.sample} вакансий.`
     : "";
   const gapLabel = onlyGap
-    ? "Единственный разрыв"
+    ? "Единственный разрыв до цели грейда"
     : tied > 0
-      ? "Один из равных разрывов"
-      : "Самый большой разрыв";
+      ? "Один из равных разрывов до цели грейда"
+      : "Самый большой разрыв до цели грейда";
 
   return {
     kind: "gap",
     eyebrow: "Следующий шаг",
     title: next.title,
-    reason: `${gapLabel}: сейчас ${next.current}, цель ${next.targetLevel}, разрыв — ${next.gap}.${marketFact}`,
+    reason: `${gapLabel}.${marketFact}`,
     cta: { label: "Открыть компетенцию", href: `/professions/${professionSlug}/${next.id}` },
     secondary: { label: "Вся матрица", href: resultHref },
     competencyId: next.id,

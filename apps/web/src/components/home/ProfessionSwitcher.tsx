@@ -134,10 +134,37 @@ export function useProfessionSwitcher(data: DashboardData): ProfessionSwitcherCo
 export function ProfessionSwitcher({ data }: { data: DashboardData }) {
   const { visible, busy, error, switchTo, hideFromRow } = useProfessionSwitcher(data);
   const activeRef = useRef<HTMLDivElement>(null);
+  const compactRef = useRef<HTMLDivElement>(null);
+  const compactTriggerRef = useRef<HTMLButtonElement>(null);
+  const [compactOpen, setCompactOpen] = useState(false);
+  const compactPanelId = useId().replaceAll(":", "");
 
   useEffect(() => {
-    activeRef.current?.scrollIntoView({ block: "nearest", inline: "center" });
+    const active = activeRef.current;
+    if (active && active.offsetParent !== null) {
+      active.scrollIntoView({ block: "nearest", inline: "center" });
+    }
   }, [visible, data.profession.slug]);
+
+  useEffect(() => {
+    if (!compactOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setCompactOpen(false);
+      compactTriggerRef.current?.focus({ preventScroll: true });
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (compactRef.current?.contains(event.target as Node)) return;
+      setCompactOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [compactOpen]);
 
   return (
     <div className="hp-roles-wrap">
@@ -200,6 +227,56 @@ export function ProfessionSwitcher({ data }: { data: DashboardData }) {
           hideLead
         />
       </div>
+      <div className={`${styles.compact} ${styles.compactWide}`} ref={compactRef}>
+        <button
+          className={styles.compactTrigger}
+          type="button"
+          ref={compactTriggerRef}
+          aria-expanded={compactOpen}
+          aria-controls={compactPanelId}
+          aria-label={`Профессии: ${visible.length}. Открыть переключатель`}
+          onClick={() => setCompactOpen((value) => !value)}
+        >
+          <span className={styles.compactLabel}>{data.profession.title}</span>
+          {visible.length > 1 ? (
+            <span className={styles.compactCount} aria-hidden="true">
+              {visible.length}
+            </span>
+          ) : null}
+          <IconChevronDown />
+        </button>
+        {compactOpen ? (
+          <div
+            className={styles.compactPanel}
+            id={compactPanelId}
+            role="group"
+            aria-label="Профессии на главной"
+          >
+            {visible.map((slug) => (
+              <RoleControls
+                key={slug}
+                data={data}
+                slug={slug}
+                busy={busy}
+                switchTo={switchTo}
+                hideFromRow={hideFromRow}
+                variant="panel"
+                onAfter={() => setCompactOpen(false)}
+              />
+            ))}
+            <ProfessionChooser
+              professions={data.chooser}
+              currentSlug={data.profession.slug}
+              triggerLabel="Добавить профессию"
+              triggerIcon={<IconAddSquare />}
+              triggerAriaLabel="Добавить профессию"
+              triggerClassName={styles.addButton}
+              dialogTitle="Добавить профессию"
+              hideLead
+            />
+          </div>
+        ) : null}
+      </div>
       {error ? (
         <p className="hp-roles-error" role="alert">
           {error}
@@ -246,7 +323,10 @@ function RoleControls({
         aria-pressed={active}
         disabled={busy !== null}
         onClick={() => {
-          if (active) return;
+          if (active) {
+            onAfter?.();
+            return;
+          }
           onAfter?.();
           void switchTo(slug);
         }}
@@ -296,8 +376,22 @@ export function DiscoveryProfessionBar({
   const { visible, busy, ready, switchTo, hideFromRow } = controller;
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelId = useId().replaceAll(":", "");
+
+  useEffect(() => {
+    const row = rowRef.current;
+    const active = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!row || !active || row.offsetParent === null) return;
+    const activeRect = active.getBoundingClientRect();
+    const rowRect = row.getBoundingClientRect();
+    if (activeRect.left < rowRect.left) {
+      row.scrollLeft -= rowRect.left - activeRect.left + 12;
+    } else if (activeRect.right > rowRect.right) {
+      row.scrollLeft += activeRect.right - rowRect.right + 12;
+    }
+  }, [visible, data.profession.slug]);
 
   useEffect(() => {
     if (!open) return;
@@ -323,7 +417,12 @@ export function DiscoveryProfessionBar({
 
   return (
     <div className={styles.bar} ref={rootRef}>
-      <div className={styles.row} role="group" aria-label="Профессии на главной">
+      <div
+        className={styles.row}
+        role="group"
+        aria-label="Профессии на главной"
+        ref={rowRef}
+      >
         {visible.map((slug) => (
           <RoleControls
             key={slug}

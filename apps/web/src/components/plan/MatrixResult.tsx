@@ -11,6 +11,7 @@ export interface MatrixResultData {
   rows: MatrixRow[];
   levels: Record<string, MatrixLevel>;
   stale: boolean;
+  createdAt?: Date | string;
 }
 
 export function MatrixResult({
@@ -32,6 +33,11 @@ export function MatrixResult({
   anonymous?: boolean;
 }) {
   const reassessHref = `/plan/assess?profession=${latest.profession.slug}&grade=${latest.grade.code}`;
+  const created = latest.createdAt ? new Date(latest.createdAt) : null;
+  const createdLabel =
+    created && !Number.isNaN(created.getTime())
+      ? created.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })
+      : null;
 
   return (
     <div className="plan-result">
@@ -40,6 +46,7 @@ export function MatrixResult({
           <div>
             <p className="mx-role">{latest.profession.title} · Грейд «{latest.grade.title}»</p>
             <h1>Твоя матрица</h1>
+            {createdLabel ? <p className="mx-date">Оценка от {createdLabel}</p> : null}
           </div>
           <Link className="button secondary small" href={reassessHref}>Переоценить</Link>
         </div>

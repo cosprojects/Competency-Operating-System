@@ -6,6 +6,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { PlanStepper } from "@/components/plan/PlanStepper";
 import { getCurrentUser } from "@/lib/auth";
+import { readFocus } from "@/lib/focus-server";
 import { getLatestMatrix } from "@/lib/matrix-server";
 import { getMatrixRows, getGradeHighlightRows, getMatrixGrades, getMatrixProfession } from "@/lib/matrix";
 import { NOINDEX_NOFOLLOW } from "@/lib/seo";
@@ -29,9 +30,11 @@ export default async function PlanGradePage({
   const grades = getMatrixGrades(profession.slug);
   // Грейд из последней матрицы подставляем только своему аккаунту; без входа — просто выбор.
   const user = await getCurrentUser();
-  const latest = user ? await getLatestMatrix(user.id) : null;
-  const fallbackGrade =
-    latest && latest.profession.slug === profession.slug ? latest.grade.code : undefined;
+  const focusState = await readFocus(user);
+  const latest = user ? await getLatestMatrix(user.id, { professionSlug: profession.slug }) : null;
+  const focusGrade =
+    focusState?.professionSlug === profession.slug ? focusState.gradeCode : undefined;
+  const fallbackGrade = latest?.grade.code ?? focusGrade;
   const selectedCode = requestedGrade && grades.some((grade) => grade.code === requestedGrade)
     ? requestedGrade
     : fallbackGrade;

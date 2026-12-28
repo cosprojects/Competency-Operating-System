@@ -12,6 +12,7 @@ import {
   IconGraduation,
   IconGraphUp,
   IconHomeAdd,
+  IconInfo,
   IconPlaster,
   IconQuestion,
   IconStructure,
@@ -43,6 +44,12 @@ const ITEMS = [
     label: "План",
     icon: IconGraphUp,
     match: (pathname: string) => pathname === "/plan" || pathname.startsWith("/plan/"),
+  },
+  {
+    href: "/about",
+    label: "Об AXIONA",
+    icon: IconInfo,
+    match: (pathname: string) => pathname === "/about",
   },
 ];
 

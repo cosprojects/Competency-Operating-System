@@ -5,6 +5,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { MatrixForm } from "@/components/plan/MatrixForm";
 import { PlanStepper } from "@/components/plan/PlanStepper";
+import { RememberFocus } from "@/components/home/RememberFocus";
 import { ViewEvent } from "@/components/ViewEvent";
 import { getCurrentUser } from "@/lib/auth";
 import { getLatestMatrix } from "@/lib/matrix-server";
@@ -36,7 +37,9 @@ export default async function PlanAssessPage({
   );
   const focusQuery = focusedId ? "&focus=" + encodeURIComponent(focusedId) : "";
 
-  const latest = user ? await getLatestMatrix(user.id) : null;
+  const latest = user
+    ? await getLatestMatrix(user.id, { professionSlug, gradeCode })
+    : null;
   const saved = latest && !latest.stale && latest.profession.slug === professionSlug &&
     latest.grade.code === gradeCode ? latest : null;
   const storageKey = progressKey(user?.id ?? null, professionSlug, gradeCode, matrixContentVersion);
@@ -44,6 +47,7 @@ export default async function PlanAssessPage({
   return (
     <div className="plan-page">
       <ViewEvent name="matrix_start" props={{ profession_slug: professionSlug, grade_code: gradeCode }} />
+      <RememberFocus professionSlug={professionSlug} gradeCode={gradeCode} />
       <PlanStepper
         current="assess"
         links={{
@@ -62,6 +66,7 @@ export default async function PlanAssessPage({
         rows={rows}
         key={storageKey}
         storageKey={storageKey}
+        contentVersion={matrixContentVersion}
         baseline={saved?.createdAt.getTime() ?? 0}
         initialLevels={saved?.levels ?? {}}
         isAuthed={Boolean(user)}

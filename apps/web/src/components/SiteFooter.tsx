@@ -52,6 +52,7 @@ export function SiteFooter() {
           <div className="footer2-nav">
             <Link href="/">Главная</Link>
             <Link href="/professions">Направления</Link>
+            <Link href="/about">Об AXIONA</Link>
             <FeedbackTrigger>Ваш фидбек</FeedbackTrigger>
             {authed ? <Link href="/account">Аккаунт</Link> : <Link href="/login">Войти</Link>}
           </div>

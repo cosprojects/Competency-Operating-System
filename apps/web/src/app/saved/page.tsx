@@ -9,6 +9,7 @@ import { ProfessionTile } from "@/components/ProfessionTile";
 import type { SearchProfession } from "@/components/ProfessionTile";
 import { WelcomeNotice } from "@/components/account/WelcomeNotice";
 import { getCurrentUser } from "@/lib/auth";
+import { readFocus } from "@/lib/focus-server";
 import {
   findCompetencies,
   getProfessionGroups,
@@ -126,12 +127,15 @@ export default async function SavedPage({
     }
   }
 
-  const planContext = await loadPlanContext(user.id, [
-    ...new Set([...active, ...learned].map((card) => card.competencyId)),
-  ]);
+  const focus = await readFocus(user);
+  const planContext = await loadPlanContext(
+    user.id,
+    [...new Set([...active, ...learned].map((card) => card.competencyId))],
+    focus?.professionSlug,
+  );
   for (const card of [...active, ...learned]) {
     const plan = planContext[card.competencyId];
-    if (plan) {
+    if (plan && plan.professionSlug === card.professionSlug) {
       card.plan = {
         professionSlug: plan.professionSlug,
         professionTitle: plan.professionTitle,

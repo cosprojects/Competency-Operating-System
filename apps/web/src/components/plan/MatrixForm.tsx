@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SkillLevel } from "@/components/ui/SkillLevel";
 import { readMatrixDraft, writeMatrixDraft } from "@/lib/matrix-draft";
+import { rememberFocus } from "@/lib/focus-client";
 import type { MatrixRow } from "@/lib/matrix";
 
 const LEVELS = [0, 1, 2, 3, 4] as const;
@@ -34,6 +35,7 @@ export function MatrixForm({
   focusedId,
   initialLevels,
   storageKey,
+  contentVersion,
   baseline,
   isAuthed,
 }: {
@@ -45,6 +47,7 @@ export function MatrixForm({
   rows: MatrixRow[];
   focusedId?: string;
   storageKey: string;
+  contentVersion: string;
   baseline: number;
   initialLevels: Record<string, number>;
   /** false — оценка без аккаунта: уровни остаются в браузере, в БД не пишутся. */
@@ -92,14 +95,18 @@ export function MatrixForm({
       const payload = Object.fromEntries(rows.map((row) => [row.id, levels[row.id] ?? 0]));
       if (!isAuthed) {
         const saved = writeMatrixDraft({
+          contentVersion,
           professionSlug,
           gradeCode,
           levels: payload,
           savedAt: new Date().toISOString(),
         });
         if (!saved) throw new Error("Браузер не сохранил матрицу. Проверь свободное место и разреши хранение данных. Ответы остались на экране.");
+        await rememberFocus(professionSlug, gradeCode);
         clearProgress();
-        router.push("/plan/result");
+        router.push(
+          `/plan/result?profession=${encodeURIComponent(professionSlug)}&grade=${encodeURIComponent(gradeCode)}`,
+        );
         return;
       }
       const response = await fetch("/api/matrix", {
@@ -112,7 +119,9 @@ export function MatrixForm({
         throw new Error(data?.error ?? "Матрица не сохранилась");
       }
       clearProgress();
-      router.push("/plan/result");
+      router.push(
+        `/plan/result?profession=${encodeURIComponent(professionSlug)}&grade=${encodeURIComponent(gradeCode)}`,
+      );
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Матрица не сохранилась. Попробуй ещё раз — отметки остались на экране.");
     } finally {

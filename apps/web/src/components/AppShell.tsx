@@ -23,7 +23,7 @@ export function AppShell({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isHome = pathname === "/" || pathname === "/about";
   const isSearch = pathname === "/professions";
   const isCanvas = isCanvasPath(pathname);
   const isPlain =

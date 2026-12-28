@@ -1,7 +1,7 @@
 "use client";
 
 import { personalLayer, type Grade, type Snapshot } from "@/lib/personal-layer";
-import { readMatrixDraft } from "@/lib/matrix-draft";
+import { readMatrixDraftFor } from "@/lib/matrix-draft";
 import { PersonalList, PersonalContext, PersonalDetail } from "./PersonalLayer";
 import { DemandContext, DemandDetail, DemandList } from "./Demand";
 import Link from "next/link";
@@ -389,7 +389,7 @@ export function ProfessionCanvas({
     window.addEventListener("pageshow", restore);
     const params = new URLSearchParams(location.search);
     setMode(params.get("priority") === "market" ? "market" : "gap");
-    if (!viewer) setGuest(readMatrixDraft());
+    if (!viewer) setGuest(readMatrixDraftFor(profession.slug));
     return () => {
       window.removeEventListener("popstate", restore);
       window.removeEventListener("pageshow", restore);

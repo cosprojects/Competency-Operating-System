@@ -64,6 +64,9 @@ model User {
   createdAt  DateTime  @default(now())
   lastSeenAt DateTime?
   deletedAt  DateTime?
+  /// Явно выбранная профессия и грейд — фокус персональной главной.
+  focusProfessionSlug String?
+  focusGradeCode      String?
 
   sessions          Session[]
   favorites         Favorite[]

@@ -9,6 +9,7 @@ import {
   matrixContentVersion,
 } from "@/lib/matrix";
 import { matrixSchema } from "@/lib/validation";
+import { setFocusCookie } from "@/lib/focus-server";
 
 /** MVP «План»: сохранить снимок самооценки матрицы. */
 export async function POST(request: Request) {
@@ -60,6 +61,22 @@ export async function POST(request: Request) {
       contentVersion: matrixContentVersion,
     },
   });
+
+  // Сохранённая оценка делает пару «профессия + грейд» текущим фокусом.
+  // Старые снимки не удаляем: история оценок остаётся в MatrixRun.
+  try {
+    await db.user.update({
+      where: { id: user.id },
+      data: { focusProfessionSlug: professionSlug, focusGradeCode: gradeCode },
+    });
+  } catch {
+    // Матрица уже сохранена; выбор в cookie не даст главной потерять контекст.
+  }
+  try {
+    await setFocusCookie({ professionSlug, gradeCode });
+  } catch {
+    // В аккаунте фокус уже сохранён в профиле; cookie — только ускоритель чтения.
+  }
 
   await trackServerEvent({
     name: "matrix_saved",

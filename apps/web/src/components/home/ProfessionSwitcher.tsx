@@ -130,6 +130,7 @@ export function ProfessionSwitcher({ data }: { data: DashboardData }) {
               <button
                 className="hp-role"
                 type="button"
+                data-profession-slug={slug}
                 aria-pressed={active}
                 disabled={busy !== null}
                 onClick={() => void switchTo(slug)}

@@ -32,7 +32,7 @@ export function HomeDashboard({ data }: { data: DashboardData }) {
     <div className="hp-page">
       <div className="hp-frame">
         <header className="hp-head">
-          <h1>Мой прогресс</h1>
+          <h1 tabIndex={-1}>Мой прогресс</h1>
           <Link className="hp-saved" href="/saved">
             <span>Изучаю</span>
             <IconSquareArrowUpRight />

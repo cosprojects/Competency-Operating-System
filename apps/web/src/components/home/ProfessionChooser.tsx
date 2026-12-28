@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { IconArrowRight, IconCloseCircle, IconSearch } from "@/components/icons";
+import { getFocusableElements, resolveFocusTrapTarget } from "@/lib/dialog-focus";
 
 export interface ChooserProfession {
   slug: string;
@@ -13,6 +14,72 @@ export interface ChooserProfession {
 
 function normalize(value: string): string {
   return value.trim().toLowerCase().replaceAll("ё", "е");
+}
+
+interface BackgroundAttribute {
+  element: HTMLElement;
+  inert: boolean;
+  ariaHidden: string | null;
+}
+
+/** Фон под модальным окном не получает ни фокус, ни клики. */
+function hideBackground(backdrop: HTMLElement): () => void {
+  const changed: BackgroundAttribute[] = [];
+  for (const child of Array.from(document.body.children)) {
+    if (!(child instanceof HTMLElement) || child === backdrop) continue;
+    changed.push({
+      element: child,
+      inert: child.hasAttribute("inert"),
+      ariaHidden: child.getAttribute("aria-hidden"),
+    });
+    child.setAttribute("inert", "");
+    child.setAttribute("aria-hidden", "true");
+  }
+  return () => {
+    for (const item of changed) {
+      if (item.inert) item.element.setAttribute("inert", "");
+      else item.element.removeAttribute("inert");
+      if (item.ariaHidden === null) item.element.removeAttribute("aria-hidden");
+      else item.element.setAttribute("aria-hidden", item.ariaHidden);
+    }
+  };
+}
+
+/**
+ * После успешного выбора главная может обновиться клиентским переходом.
+ * Ждём, пока новая активная профессия появится в DOM, и переводим фокус
+ * на заголовок страницы. Отменённый выбор сюда не попадает.
+ */
+function focusDashboardAfterProfessionChange(
+  slug: string,
+  opener: HTMLElement | null,
+): void {
+  const started = Date.now();
+  const timeout = 15_000;
+  const tick = () => {
+    if (document.querySelector(".focus-dialog")) {
+      if (Date.now() - started < timeout) window.setTimeout(tick, 50);
+      return;
+    }
+    const active = document.activeElement;
+    const focusIsFree =
+      !(active instanceof HTMLElement) ||
+      active === document.body ||
+      active === document.documentElement ||
+      active === opener;
+    if (!focusIsFree) return;
+    if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+    const activeRole = document.querySelector<HTMLElement>(
+      `.hp-role[data-profession-slug="${slug}"][aria-pressed="true"]`,
+    );
+    const heading = document.querySelector<HTMLElement>(".hp-head h1");
+    if (activeRole && heading) {
+      heading.focus({ preventScroll: true });
+      return;
+    }
+    if (Date.now() - started < timeout) window.setTimeout(tick, 50);
+  };
+  window.requestAnimationFrame(tick);
 }
 
 /**
@@ -43,35 +110,133 @@ export function ProfessionChooser({
 }) {
   const router = useRouter();
   const titleId = useId();
+  const dialogId = useId();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const restoreFocusRef = useRef(false);
+
+  const closeDialog = useCallback(() => {
+    restoreFocusRef.current = true;
+    setOpen(false);
+  }, []);
+
+  function openDialog(): void {
+    restoreFocusRef.current = true;
+    const active = document.activeElement;
+    openerRef.current =
+      active instanceof HTMLElement &&
+      active !== document.body &&
+      active !== document.documentElement
+        ? active
+        : triggerRef.current;
+    setOpen(true);
+  }
 
   useEffect(() => {
     if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
+    const backdrop = backdropRef.current;
+    const dialog = dialogRef.current;
+    if (!backdrop || !dialog) return;
     const previous = document.body.style.overflow;
+    const previousScroll = { x: window.scrollX, y: window.scrollY };
     document.body.style.overflow = "hidden";
     setQuery("");
     setError(null);
-    const timer = window.setTimeout(() => searchRef.current?.focus(), 30);
-    return () => {
-      window.clearTimeout(timer);
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previous;
+    let disposed = false;
+    const focusInitial = () => {
+      if (disposed) return;
+      (searchRef.current ?? dialog).focus({ preventScroll: true });
     };
-  }, [open]);
+    // Сначала уводим фокус из фона, затем делаем фон inert/aria-hidden:
+    // иначе браузер может отклонить скрытие контейнера с активным потомком.
+    focusInitial();
+    const restoreBackground = hideBackground(backdrop);
+    const frame = window.requestAnimationFrame(focusInitial);
 
-  function close() {
-    setOpen(false);
-    window.setTimeout(() => triggerRef.current?.focus(), 0);
-  }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        closeDialog();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const elements = getFocusableElements(dialog);
+      if (elements.length === 0) {
+        event.preventDefault();
+        dialog.focus({ preventScroll: true });
+        return;
+      }
+      const active = document.activeElement;
+      const activeIndex = active instanceof HTMLElement ? elements.indexOf(active) : -1;
+      const target = resolveFocusTrapTarget({
+        activeIndex,
+        count: elements.length,
+        shiftKey: event.shiftKey,
+      });
+      if (!target) return;
+      event.preventDefault();
+      const element = target === "first" ? elements[0] : elements[elements.length - 1];
+      element?.focus({ preventScroll: true });
+    };
+
+    const onFocusIn = (event: FocusEvent): void => {
+      const target = event.target;
+      if (target instanceof Node && dialog.contains(target)) return;
+      focusInitial();
+    };
+
+    document.addEventListener("keydown", onKeyDown, true);
+    document.addEventListener("focusin", onFocusIn);
+    return () => {
+      disposed = true;
+      window.cancelAnimationFrame(frame);
+      document.removeEventListener("keydown", onKeyDown, true);
+      document.removeEventListener("focusin", onFocusIn);
+      restoreBackground();
+      document.body.style.overflow = previous;
+      if (restoreFocusRef.current) {
+        window.scrollTo(previousScroll.x, previousScroll.y);
+      }
+    };
+  }, [closeDialog, open]);
+
+  // Если фильтр или состояние загрузки убрали активный элемент из списка,
+  // фокус не должен остаться на body.
+  useEffect(() => {
+    if (!open) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const active = document.activeElement;
+    if (
+      active instanceof HTMLElement &&
+      dialog.contains(active) &&
+      !active.matches(":disabled") &&
+      active.getClientRects().length > 0
+    ) {
+      return;
+    }
+    (searchRef.current ?? dialog).focus({ preventScroll: true });
+  }, [busy, open, query]);
+
+  // Возвращаем фокус только после отмены. Успешный выбор уводит на главную,
+  // поэтому там фокус ставится на заголовок нового экрана.
+  useEffect(() => {
+    if (open || !restoreFocusRef.current) return;
+    restoreFocusRef.current = false;
+    const opener = openerRef.current;
+    if (!opener || !opener.isConnected) return;
+    if (opener.closest("[inert]") || opener.matches(":disabled")) return;
+    opener.focus({ preventScroll: true });
+  }, [open]);
 
   async function choose(slug: string): Promise<void> {
     if (busy) return;
@@ -87,12 +252,16 @@ export function ProfessionChooser({
         const data = (await response.json().catch(() => null)) as { error?: string } | null;
         throw new Error(data?.error ?? "Профессия не выбралась");
       }
+      restoreFocusRef.current = false;
       setOpen(false);
       router.push("/");
       router.refresh();
+      focusDashboardAfterProfessionChange(slug, openerRef.current);
     } catch (cause) {
+      const technical =
+        cause instanceof Error ? /failed to fetch|networkerror|load failed/i.test(cause.message) : true;
       setError(
-        cause instanceof Error
+        cause instanceof Error && !technical
           ? cause.message
           : "Профессия не выбралась. Проверь соединение и попробуй ещё раз.",
       );
@@ -116,8 +285,10 @@ export function ProfessionChooser({
         className={triggerClassName}
         type="button"
         ref={triggerRef}
-        onClick={() => setOpen(true)}
+        onClick={openDialog}
         aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls={open ? dialogId : undefined}
         aria-label={triggerAriaLabel}
       >
         {triggerIcon}
@@ -128,15 +299,20 @@ export function ProfessionChooser({
             <div
               className="modal-backdrop"
               role="presentation"
+              ref={backdropRef}
               onMouseDown={(event) => {
-                if (event.target === event.currentTarget) close();
+                if (event.target === event.currentTarget) closeDialog();
               }}
             >
               <section
                 className="focus-dialog"
+                id={dialogId}
+                ref={dialogRef}
+                tabIndex={-1}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby={titleId}
+                aria-busy={busy !== null}
               >
                 <div className="focus-dialog-head">
                   <div>
@@ -151,7 +327,7 @@ export function ProfessionChooser({
                   <button
                     className="account-close"
                     type="button"
-                    onClick={close}
+                    onClick={closeDialog}
                     aria-label="Закрыть"
                   >
                     <IconCloseCircle />

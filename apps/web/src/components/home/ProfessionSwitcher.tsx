@@ -39,6 +39,10 @@ function store(userId: string | null, slugs: string[]): void {
   }
 }
 
+function hasOpenModal(): boolean {
+  return document.querySelector('[role="dialog"][aria-modal="true"]') !== null;
+}
+
 export interface ProfessionSwitcherController {
   visible: string[];
   busy: string | null;
@@ -149,13 +153,13 @@ export function ProfessionSwitcher({ data }: { data: DashboardData }) {
   useEffect(() => {
     if (!compactOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.defaultPrevented || hasOpenModal()) return;
       event.preventDefault();
       setCompactOpen(false);
       compactTriggerRef.current?.focus({ preventScroll: true });
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (compactRef.current?.contains(event.target as Node)) return;
+      if (compactRef.current?.contains(event.target as Node) || hasOpenModal()) return;
       setCompactOpen(false);
     };
     document.addEventListener("keydown", onKeyDown);
@@ -396,13 +400,13 @@ export function DiscoveryProfessionBar({
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.defaultPrevented || hasOpenModal()) return;
       event.preventDefault();
       setOpen(false);
       triggerRef.current?.focus({ preventScroll: true });
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (rootRef.current?.contains(event.target as Node)) return;
+      if (rootRef.current?.contains(event.target as Node) || hasOpenModal()) return;
       setOpen(false);
     };
     document.addEventListener("keydown", onKeyDown);

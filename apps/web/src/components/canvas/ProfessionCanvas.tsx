@@ -453,7 +453,7 @@ export function ProfessionCanvas({
   const selectedState = selectedId ? states[selectedId] : undefined;
 
   const comparison = selected && personal ? <PersonalDetail item={personalItems?.get(selected.id)}
-    grade={personal.grade} resultHref={resultHref} /> : null;
+    grade={personal.grade} professionSlug={profession.slug} resultHref={resultHref} /> : null;
   return (
     <div className={`canvas-screen${selected ? " has-detail" : ""}${expanded ? " is-expanded" : ""}`}>
       {selected ? <div className="sheet-backdrop" role="presentation" onClick={closeDetail} /> : null}

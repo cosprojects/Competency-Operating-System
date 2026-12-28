@@ -9,6 +9,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { readFocus } from "@/lib/focus-server";
 import { getLatestMatrix } from "@/lib/matrix-server";
 import { getMatrixRows, getGradeHighlightRows, getMatrixGrades, getMatrixProfession } from "@/lib/matrix";
+import { assessmentHref } from "@/lib/assessment-links";
 import { NOINDEX_NOFOLLOW } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -39,7 +40,7 @@ export default async function PlanGradePage({
     ? requestedGrade
     : fallbackGrade;
   const selected = selectedCode ? grades.find((grade) => grade.code === selectedCode) : undefined;
-  const focused = profession.slug === "uxui" && typeof focus === "string"
+  const focused = typeof focus === "string"
     ? grades.flatMap(g => getMatrixRows(profession.slug, g.code)).find(row => row.id === focus)
     : undefined;
   const target = selected?.requirements.find(row => row.competencyId === focused?.id);
@@ -56,7 +57,7 @@ export default async function PlanGradePage({
           компании грейды могут называться иначе.
         </p>
         {focused && <p className="demand-focus">
-          <Link href={`/professions/uxui/${encodeURIComponent(focused.id)}?layer=demand`}>← {focused.title}</Link>
+          <Link href={`/professions/${profession.slug}/${encodeURIComponent(focused.id)}?layer=demand`}>← {focused.title}</Link>
           {selected && (target ? ` · Цель для этого грейда — ${target.targetLevel} из 4` : " · В требования этого грейда не входит")}
         </p>}
         <Link className="plan-back" href="/plan/start">
@@ -113,7 +114,11 @@ export default async function PlanGradePage({
               </div>
               <Link
                 className="learning-next-cta"
-                href={`/plan/assess?profession=${profession.slug}&grade=${selected.code}${target ? "&focus=" + encodeURIComponent(target.competencyId) : ""}`}
+                href={assessmentHref(
+                  profession.slug,
+                  selected.code,
+                  target ? { focus: target.competencyId } : {},
+                )}
               >
                 Далее
                 <IconArrowRight />

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { focusRows } from "@/lib/focus";
+import { resolveAssessmentEntry } from "@/lib/focus";
 import { progressKey } from "@/lib/assessment";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -22,9 +22,14 @@ export const metadata: Metadata = {
 export default async function PlanAssessPage({
   searchParams,
 }: {
-  searchParams: Promise<{ profession?: string; grade?: string; focus?: string }>;
+  searchParams: Promise<{ profession?: string; grade?: string; focus?: string; resume?: string }>;
 }) {
-  const { profession: requestedProfession, grade: requestedGrade, focus } = await searchParams;
+  const {
+    profession: requestedProfession,
+    grade: requestedGrade,
+    focus,
+    resume,
+  } = await searchParams;
   const professionSlug = requestedProfession ?? "uxui";
   const gradeCode = requestedGrade ?? "designer";
   const user = await getCurrentUser();
@@ -32,9 +37,11 @@ export default async function PlanAssessPage({
   if (!profession) redirect("/plan");
   const grade = getMatrixGrade(professionSlug, gradeCode);
   if (!grade) redirect(`/plan/grade?profession=${professionSlug}`);
-  const { rows, focusedId } = focusRows(
-    getMatrixRows(professionSlug, gradeCode), professionSlug === "uxui" ? focus : undefined,
-  );
+  const entry = resolveAssessmentEntry(getMatrixRows(professionSlug, gradeCode), {
+    focus,
+    resume: resume !== undefined,
+  });
+  const { rows, focusedId, resume: isResume } = entry;
   const focusQuery = focusedId ? "&focus=" + encodeURIComponent(focusedId) : "";
 
   const latest = user
@@ -71,6 +78,7 @@ export default async function PlanAssessPage({
         initialLevels={saved?.levels ?? {}}
         isAuthed={Boolean(user)}
         previousStale={Boolean(latest?.stale)}
+        resume={isResume}
       />
       <p className="small muted plan-form-foot">
         Хочешь другой грейд? <Link href={`/plan/grade?profession=${professionSlug}${focusQuery}`}>Вернуться к выбору</Link>.

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { assessmentHref } from "@/lib/assessment-links";
 import {
   isMatrixDraftCompatible,
   listMatrixDrafts,
@@ -13,12 +14,6 @@ import type { DashboardData } from "@/lib/home-server";
 
 import { ActivityFeed } from "./ActivityFeed";
 import { activityDate, compareAssessments } from "@/lib/home-activity";
-
-function assessmentHref(professionSlug: string, gradeCode: string, focus?: string): string {
-  const params = new URLSearchParams({ profession: professionSlug, grade: gradeCode });
-  if (focus) params.set("focus", focus);
-  return `/plan/assess?${params.toString()}`;
-}
 
 function metFromRows(
   rows: Array<{ id: string; targetLevel: number }>,
@@ -52,13 +47,14 @@ export function MyActions({ data }: { data: DashboardData }) {
   const professionTitles = new Map(data.chooser.map((item) => [item.slug, item.title]));
   const items = [...data.activity];
   if (state.interrupted) {
-    const { savedAt, gradeCode, firstMissing, answered, total } = state.interrupted;
+    const { savedAt, gradeCode, answered, total, skipped } = state.interrupted;
+    const done = skipped === 0;
     items.push({
       key: "progress:" + gradeCode, timestamp: savedAt, date: activityDate(savedAt),
       category: "assessment", label: "Черновик · " + (state.grade?.title ?? gradeCode),
       title: data.profession.title,
-      detail: "Оценено " + answered + " из " + total + " · Продолжить",
-      href: assessmentHref(data.profession.slug, gradeCode, firstMissing ?? undefined),
+      detail: "Оценено " + answered + " из " + total + " · " + (done ? "Завершить" : "Продолжить"),
+      href: assessmentHref(data.profession.slug, gradeCode, { resume: true }),
     });
   }
   if (!data.userId) for (const draft of drafts ?? []) {

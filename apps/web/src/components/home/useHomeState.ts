@@ -13,6 +13,7 @@ import {
   type NextStep,
   type ProgressEntry,
 } from "@/lib/home-dashboard";
+import { orderAssessmentRows } from "@/lib/assessment-order";
 import { readMatrixDraftFor, type MatrixDraft } from "@/lib/matrix-draft";
 import type { DashboardData, DashboardGrade } from "@/lib/home-server";
 
@@ -83,7 +84,7 @@ export function useHomeState(data: DashboardData): HomeState {
       version: data.contentVersion,
       grades: data.grades.map((grade) => ({
         code: grade.code,
-        requirementIds: grade.rows.map((row) => row.id),
+        requirementIds: orderAssessmentRows(grade.rows).map((row) => row.id),
       })),
       preferredGrade: explicitGrade ?? data.activeGradeCode,
     });

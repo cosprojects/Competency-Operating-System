@@ -21,6 +21,7 @@ export interface DashboardGradeRow {
   id: string;
   title: string;
   targetLevel: number;
+  group: string;
   descriptors: Record<"1" | "2" | "3" | "4", string>;
 }
 
@@ -122,6 +123,7 @@ export async function loadDashboard(
       id: row.id,
       title: row.title,
       targetLevel: row.targetLevel,
+      group: row.group,
       descriptors: row.descriptors,
     })),
   }));

@@ -2,6 +2,7 @@
 
 import { createContext } from "react";
 import { rankItems } from "@/lib/personal-layer";
+import { assessmentHref } from "@/lib/assessment-links";
 import type { Grade, Item, Personal } from "@/lib/personal-layer";
 
 export const PersonalContext = createContext<Map<string, Item> | null>(null);
@@ -108,10 +109,12 @@ export function PersonalCaption({ item }: { item?: Item }) {
 export function PersonalDetail({
   item,
   grade,
+  professionSlug,
   resultHref,
 }: {
   item?: Item;
   grade: Grade;
+  professionSlug: string;
   resultHref: string;
 }) {
   if (!item) {
@@ -124,9 +127,7 @@ export function PersonalDetail({
   }
 
   const reached = item.gap === 0;
-  const href = `/plan/assess?profession=uxui&grade=${encodeURIComponent(
-    grade.code,
-  )}&focus=${encodeURIComponent(item.id)}`;
+  const href = assessmentHref(professionSlug, grade.code, { focus: item.id });
 
   return (
     <div className="pm-detail">

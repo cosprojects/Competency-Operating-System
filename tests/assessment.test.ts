@@ -1,7 +1,12 @@
 // tests/assessment.test.ts
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { nextMissing, parseProgress, progressKey } from "../apps/web/src/lib/assessment.ts";
+import {
+  nextMissing,
+  parseProgress,
+  progressKey,
+  restoreAssessmentLevels,
+} from "../apps/web/src/lib/assessment.ts";
 
 
 test("progressKey: encodes parts collision-free", () => {
@@ -75,4 +80,21 @@ test('nextMissing all complete returns undefined', () => {
 test('nextMissing missing cursor and unknown cursor', () => {
   assert.equal(nextMissing(ids, {}, null), 'a');
   assert.equal(nextMissing(ids, {}, 'nope'), 'a');
+});
+
+test('restoreAssessmentLevels: новый прогресс не смешивается с прошлой матрицей', () => {
+  const previous = { a: 4, b: 4, c: 4 };
+  assert.deepEqual(restoreAssessmentLevels(ids, { a: 1, c: 0 }, previous), {
+    a: 1,
+    b: undefined,
+    c: 0,
+  });
+});
+
+test('restoreAssessmentLevels: без нового прогресса используется прошлая матрица', () => {
+  assert.deepEqual(restoreAssessmentLevels(ids, null, { a: 3, c: 0 }), {
+    a: 3,
+    b: undefined,
+    c: 0,
+  });
 });

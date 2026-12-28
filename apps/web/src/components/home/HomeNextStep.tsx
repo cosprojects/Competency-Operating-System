@@ -7,6 +7,7 @@ import { IconAcademicCapOutline, IconArrowRight, IconPlan } from "@/components/i
 import { SelectMenu } from "./SelectMenu";
 import { useHomeState } from "./useHomeState";
 import type { DashboardData } from "@/lib/home-server";
+import { assessmentHref } from "@/lib/assessment-links";
 
 function plural(count: number, forms: [string, string, string]): string {
   const mod10 = count % 10;
@@ -25,12 +26,6 @@ function formatShortDate(value: string | null): string | null {
     month: "2-digit",
     year: "numeric",
   });
-}
-
-function assessmentHref(professionSlug: string, gradeCode: string, focus?: string): string {
-  const params = new URLSearchParams({ profession: professionSlug, grade: gradeCode });
-  if (focus) params.set("focus", focus);
-  return `/plan/assess?${params.toString()}`;
 }
 
 /**
@@ -205,11 +200,7 @@ export function HomeNextStep({
         <div className="hp-panel-actions">
           <Link
             className="button hp-primary"
-            href={assessmentHref(
-              data.profession.slug,
-              state.grade!.code,
-              state.interrupted.firstMissing ?? undefined,
-            )}
+            href={assessmentHref(data.profession.slug, state.grade!.code, { resume: true })}
           >
             {done ? "Завершить оценку" : "Продолжить оценку"}
           </Link>

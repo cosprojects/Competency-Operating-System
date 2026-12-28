@@ -91,3 +91,19 @@ export function nextMissing(ids: string[], levels: Answers, after: string | null
 
   return undefined;
 }
+
+/**
+ * Собирает ответы формы из нового прогресса или из прошлой матрицы/черновика.
+ *
+ * Если новый прогресс уже есть, он является единственным источником ответов:
+ * отсутствующие в нём вопросы остаются пропущенными. Иначе прошлая матрица
+ * или завершённый черновик используются как стартовые значения переоценки.
+ */
+export function restoreAssessmentLevels(
+  ids: string[],
+  restored: Answers | null,
+  previous: Answers,
+): Answers {
+  const source = restored ?? previous;
+  return Object.fromEntries(ids.map((id) => [id, source[id]]));
+}

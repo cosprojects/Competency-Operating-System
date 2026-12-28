@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { progressKey } from "../apps/web/src/lib/assessment.ts";
+import { compareAssessments } from "../apps/web/src/lib/home-activity.ts";
 import {
+  isHomeAssessmentStale,
   parseProgressKey,
   parseProgressPayload,
   pickNextStep,
@@ -56,6 +58,30 @@ describe("счётчики самооценки", () => {
       skipped: 0,
       firstMissing: null,
     });
+  });
+});
+
+describe("свежесть сохранённой оценки на главной", () => {
+  it("гостевой черновик без версии или с чужой версией считается устаревшим", () => {
+    const freshness = (draftContentVersion?: string, matrixStale?: boolean) => ({
+      source: "draft" as const,
+      currentVersion: "v2",
+      ...(draftContentVersion !== undefined ? { draftContentVersion } : {}),
+      ...(matrixStale !== undefined ? { matrixStale } : {}),
+    });
+    assert.equal(isHomeAssessmentStale(freshness("v2")), false);
+    assert.equal(isHomeAssessmentStale(freshness("v1")), true);
+    assert.equal(isHomeAssessmentStale({ source: "draft", currentVersion: "v2" }), true);
+    assert.equal(
+      isHomeAssessmentStale({ source: "matrix", currentVersion: "v2", matrixStale: true }),
+      true,
+    );
+    assert.equal(
+      isHomeAssessmentStale({ source: "matrix", currentVersion: "v2", matrixStale: false }),
+      false,
+    );
+    assert.equal(isHomeAssessmentStale({ source: "progress", currentVersion: "v2" }), false);
+    assert.equal(isHomeAssessmentStale({ source: "none", currentVersion: "v2" }), false);
   });
 });
 
@@ -246,6 +272,41 @@ describe("следующий шаг после матрицы", () => {
     assert.equal(step.kind, "stale");
     assert.equal(step.cta.label, "Обновить оценку");
     assert.match(step.cta.href, /^\/plan\/assess\?/);
+  });
+
+  it("устаревшая гостевая матрица 17/17 не превращается в закрытые требования", () => {
+    const stale = isHomeAssessmentStale({
+      source: "draft",
+      currentVersion: "v2",
+      draftContentVersion: "test-old",
+    });
+    const step = pickNextStep({
+      ...base,
+      levels: { a: 4, b: 4, c: 4 },
+      stale,
+    });
+    assert.equal(stale, true);
+    assert.equal(step.kind, "stale");
+    assert.equal(step.title, "Требования изменились");
+    assert.notEqual(step.title, "Требования грейда закрыты");
+    assert.equal(step.met, undefined);
+    assert.equal(step.total, undefined);
+  });
+
+  it("несовместимая история не строит динамику даже при совпавшем числе требований", () => {
+    const first = {
+      professionSlug: "uxui",
+      gradeCode: "designer",
+      contentVersion: "v1",
+      savedAt: "2026-11-30T00:00:00.000Z",
+      levels: { a: 3, b: 2, c: 3 },
+    };
+    const changedTargets = {
+      ...first,
+      contentVersion: "v2",
+      savedAt: "2026-12-10T00:00:00.000Z",
+    };
+    assert.equal(compareAssessments(rows, changedTargets, first, "v2"), undefined);
   });
 
   it("не выдаёт следующий шаг при пропусках", () => {

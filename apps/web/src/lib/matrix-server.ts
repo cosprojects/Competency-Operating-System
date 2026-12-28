@@ -1,6 +1,7 @@
 import { compareAssessments, type ActivityItem } from "./home-activity";
 import { getDb } from "./db";
 import { findCompetency } from "./content";
+import { isMatrixContentVersionCompatible } from "./matrix-compat";
 import {
   getMatrixGrade,
   getMatrixProfession,
@@ -76,7 +77,7 @@ function toLatestMatrix(run: MatrixRunRecord): LatestMatrix | null {
     grade,
     rows: getMatrixRows(run.professionSlug, run.gradeCode),
     levels: parseLevels(run.levelsJson),
-    stale: run.contentVersion !== matrixContentVersion,
+    stale: !isMatrixContentVersionCompatible(run.contentVersion, matrixContentVersion),
   };
 }
 
@@ -150,7 +151,7 @@ export async function listMatrixRuns(userId: string, limit = 20, filter: MatrixF
       grade: { code: grade.code, title: grade.title },
       met,
       total: rows.length,
-      stale: run.contentVersion !== matrixContentVersion,
+      stale: !isMatrixContentVersionCompatible(run.contentVersion, matrixContentVersion),
     });
   }
   return result;

@@ -2,8 +2,12 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   draftPairKey,
+  isMatrixDraftCompatible,
+  MATRIX_DRAFT_KEY,
   pickDraftFromHistory,
+  readMatrixDraftFor,
   upsertDraftInHistory,
+  writeMatrixDraft,
   type MatrixDraft,
 } from "../apps/web/src/lib/matrix-draft.ts";
 
@@ -67,5 +71,89 @@ describe("история гостевых оценок", () => {
     const broken = draft("uxui", "designer", "not-a-date");
     const history = upsertDraftInHistory([], broken);
     assert.equal(pickDraftFromHistory(history, "uxui")?.gradeCode, "designer");
+  });
+});
+
+describe("совместимость гостевой матрицы с версией требований", () => {
+  it("совместима только запись с известной и точно совпадающей версией", () => {
+    const current: MatrixDraft = {
+      professionSlug: "uxui",
+      gradeCode: "designer",
+      levels: { a: 4 },
+      savedAt: "2026-12-28T10:00:00.000Z",
+      contentVersion: "v2",
+    };
+    assert.equal(isMatrixDraftCompatible(current, "v2"), true);
+    assert.equal(isMatrixDraftCompatible({ ...current, contentVersion: "v1" }, "v2"), false);
+    assert.equal(isMatrixDraftCompatible({ ...current, contentVersion: undefined }, "v2"), false);
+    assert.equal(isMatrixDraftCompatible({ ...current, contentVersion: "" }, "v2"), false);
+    assert.equal(isMatrixDraftCompatible(null, "v2"), false);
+  });
+
+  it("старая запись из localStorage без contentVersion не становится актуальной", () => {
+    const legacy = {
+      professionSlug: "uxui",
+      gradeCode: "designer",
+      levels: { a: 4 },
+      savedAt: "2026-12-28T10:00:00.000Z",
+    };
+    const map = new Map<string, string>([[MATRIX_DRAFT_KEY, JSON.stringify(legacy)]]);
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {
+        localStorage: {
+          setItem: (key: string, value: string) => map.set(key, value),
+          getItem: (key: string) => map.get(key) ?? null,
+          removeItem: (key: string) => void map.delete(key),
+        },
+      },
+    });
+    try {
+      const read = readMatrixDraftFor("uxui", "designer");
+      assert.equal(read?.levels.a, 4);
+      assert.equal(read?.contentVersion, undefined);
+      assert.equal(isMatrixDraftCompatible(read, "v2"), false);
+    } finally {
+      Reflect.deleteProperty(globalThis, "window");
+    }
+  });
+
+  it("новая версия сохраняет прошлый снимок, но не делает его совместимым", () => {
+    const map = new Map<string, string>();
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {
+        localStorage: {
+          setItem: (key: string, value: string) => map.set(key, value),
+          getItem: (key: string) => map.get(key) ?? null,
+          removeItem: (key: string) => void map.delete(key),
+        },
+      },
+    });
+    try {
+      writeMatrixDraft({
+        professionSlug: "uxui",
+        gradeCode: "designer",
+        contentVersion: "v1",
+        levels: { a: 1, b: 2 },
+        savedAt: "2026-12-20T10:00:00.000Z",
+      });
+      writeMatrixDraft({
+        professionSlug: "uxui",
+        gradeCode: "designer",
+        contentVersion: "v2",
+        levels: { a: 4, b: 4 },
+        savedAt: "2026-12-28T10:00:00.000Z",
+      });
+      const latest = readMatrixDraftFor("uxui", "designer");
+      assert.equal(latest?.contentVersion, "v2");
+      assert.deepEqual(latest?.levels, { a: 4, b: 4 });
+      assert.equal(latest?.previous?.contentVersion, "v1");
+      assert.deepEqual(latest?.previous?.levels, { a: 1, b: 2 });
+      assert.equal(isMatrixDraftCompatible(latest, "v2"), true);
+      assert.equal(isMatrixDraftCompatible(latest?.previous, "v2"), false);
+    } finally {
+      Reflect.deleteProperty(globalThis, "window");
+    }
   });
 });

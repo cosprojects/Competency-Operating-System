@@ -218,9 +218,18 @@ export function LearningCard({
           {card.plan ? (
             <div className="learning-plan-badge">
               <span>План · {card.plan.professionTitle}</span>
-              <span>{card.plan.currentLevel} → {card.plan.targetLevel}</span>
-              <Link href="/plan/result">К матрице</Link>
-              <Link href={`/plan/assess?profession=${card.plan.professionSlug}&grade=${card.plan.gradeCode}`}>Переоценить</Link>
+              {card.plan.stale ? (
+                <>
+                  <span>Требования изменились</span>
+                  <Link href={`/plan/assess?profession=${card.plan.professionSlug}&grade=${card.plan.gradeCode}`}>Переоценить</Link>
+                </>
+              ) : (
+                <>
+                  <span>{card.plan.currentLevel} → {card.plan.targetLevel}</span>
+                  <Link href="/plan/result">К матрице</Link>
+                  <Link href={`/plan/assess?profession=${card.plan.professionSlug}&grade=${card.plan.gradeCode}`}>Переоценить</Link>
+                </>
+              )}
             </div>
           ) : null}
           </div>

@@ -8,7 +8,7 @@ import { ViewEvent } from "@/components/ViewEvent";
 import { getCurrentUser } from "@/lib/auth";
 import { readFocus } from "@/lib/focus-server";
 import { getLatestMatrix, getMatrixRun, loadStudyProgress } from "@/lib/matrix-server";
-import { summarizeMatrix } from "@/lib/matrix";
+import { matrixContentVersion, summarizeMatrix } from "@/lib/matrix";
 import { getProfessionMarketLookup, isMarketDemo } from "@/lib/market";
 import { NOINDEX_NOFOLLOW } from "@/lib/seo";
 
@@ -109,7 +109,7 @@ export default async function PlanResultPage({
     if (!latest) {
       return (
         <div className="plan-page">
-          <PendingMatrixGate />
+          <PendingMatrixGate contentVersion={matrixContentVersion} />
         </div>
       );
     }

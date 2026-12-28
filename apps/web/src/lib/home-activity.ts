@@ -1,3 +1,5 @@
+import { isMatrixContentVersionCompatible } from "./matrix-compat.ts";
+
 export interface ActivityItem {
   key: string;
   timestamp: number;
@@ -38,7 +40,8 @@ export function compareAssessments(
 ): ActivityItem["comparison"] {
   if (!previous || !version || !rows.length ||
     current.professionSlug !== previous.professionSlug || current.gradeCode !== previous.gradeCode ||
-    current.contentVersion !== version || previous.contentVersion !== version ||
+    !isMatrixContentVersionCompatible(current.contentVersion, version) ||
+    !isMatrixContentVersionCompatible(previous.contentVersion, version) ||
     !(Date.parse(previous.savedAt) < Date.parse(current.savedAt))) return;
   let before = 0;
   let after = 0;

@@ -9,7 +9,7 @@ import type { MatrixPreview, MatrixSummary } from "@/lib/matrix";
 import type { MarketLookup } from "@/lib/market";
 
 type Preview = MatrixPreview & {
-  summary: MatrixSummary;
+  summary: MatrixSummary | null;
   market: MarketLookup | null;
   marketStatus: "ready" | "demo" | "empty";
 };
@@ -50,6 +50,7 @@ export function AnonymousMatrixResult({
         professionSlug: draft.professionSlug,
         gradeCode: draft.gradeCode,
         levels: draft.levels,
+        ...(draft.contentVersion ? { contentVersion: draft.contentVersion } : {}),
       }),
     })
       .then(async (response) => {
@@ -97,7 +98,7 @@ export function AnonymousMatrixResult({
     grade: data.grade,
     rows: data.rows,
     levels: data.levels,
-    stale: false,
+    stale: data.stale,
     createdAt: state.savedAt,
   };
   const professionHref = `/plan/grade?profession=${data.profession.slug}&grade=${data.grade.code}`;

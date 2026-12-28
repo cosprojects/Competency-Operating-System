@@ -70,6 +70,7 @@ export default async function PlanAssessPage({
         baseline={saved?.createdAt.getTime() ?? 0}
         initialLevels={saved?.levels ?? {}}
         isAuthed={Boolean(user)}
+        previousStale={Boolean(latest?.stale)}
       />
       <p className="small muted plan-form-foot">
         Хочешь другой грейд? <Link href={`/plan/grade?profession=${professionSlug}${focusQuery}`}>Вернуться к выбору</Link>.

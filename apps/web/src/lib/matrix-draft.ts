@@ -10,6 +10,8 @@
  * оценку: её можно открыть снова.
  */
 
+import { isMatrixContentVersionCompatible } from "./matrix-compat.ts";
+
 export const MATRIX_DRAFT_KEY = "axiona.matrixDraft.v1";
 export const MATRIX_HISTORY_KEY = "axiona.matrixHistory.v1";
 export const MATRIX_HISTORY_LIMIT = 20;
@@ -21,6 +23,18 @@ export interface MatrixDraft {
   savedAt: string;
   contentVersion?: string;
   previous?: Omit<MatrixDraft, "previous">;
+}
+
+/**
+ * Черновик совместим только при известной версии, которая совпадает с текущей.
+ * Используется перед переносом гостевой матрицы в аккаунт и перед подстановкой
+ * прошлых ответов в новую самооценку.
+ */
+export function isMatrixDraftCompatible(
+  draft: Pick<MatrixDraft, "contentVersion"> | null | undefined,
+  contentVersion: string,
+): boolean {
+  return draft != null && isMatrixContentVersionCompatible(draft.contentVersion, contentVersion);
 }
 
 function isLevel(value: unknown): value is number {
@@ -146,9 +160,20 @@ export function listMatrixDrafts(): MatrixDraft[] {
 export function writeMatrixDraft(draft: MatrixDraft): boolean {
   if (typeof window === "undefined") return false;
   const previous = readMatrixDraftFor(draft.professionSlug, draft.gradeCode);
-  if (previous && previous.contentVersion && previous.contentVersion === draft.contentVersion) {
+  if (previous) {
+    // Прошлый снимок сохраняем даже при смене версии: это исторические данные.
+    // Сравнение динамики всё равно отклонит разные версии в compareAssessments.
     const { professionSlug, gradeCode, contentVersion, levels, savedAt } = previous;
-    draft = { ...draft, previous: { professionSlug, gradeCode, contentVersion, levels, savedAt } };
+    draft = {
+      ...draft,
+      previous: {
+        professionSlug,
+        gradeCode,
+        ...(contentVersion ? { contentVersion } : {}),
+        levels,
+        savedAt,
+      },
+    };
   }
   let saved = false;
   try {

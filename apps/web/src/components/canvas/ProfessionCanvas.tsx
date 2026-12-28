@@ -1,7 +1,7 @@
 "use client";
 
 import { personalLayer, type Grade, type Snapshot } from "@/lib/personal-layer";
-import { readMatrixDraftFor } from "@/lib/matrix-draft";
+import { isMatrixDraftCompatible, readMatrixDraftFor } from "@/lib/matrix-draft";
 import { PersonalList, PersonalContext, PersonalDetail } from "./PersonalLayer";
 import { DemandContext, DemandDetail, DemandList } from "./Demand";
 import Link from "next/link";
@@ -78,6 +78,7 @@ export function ProfessionCanvas({
   initialView = "board",
   matrixGrades,
   snapshot,
+  contentVersion,
   market = null,
   prevProfession,
   nextProfession,
@@ -93,6 +94,7 @@ export function ProfessionCanvas({
   /** Рынок P0: блок в рейле, только для разрешённых профессий. */
   matrixGrades: Grade[];
   snapshot: Snapshot | null;
+  contentVersion: string;
   market?: import("@/lib/market").MarketBlockView | null;
   prevProfession?: { slug: string; title: string } | null;
   nextProfession?: { slug: string; title: string } | null;
@@ -389,20 +391,34 @@ export function ProfessionCanvas({
     window.addEventListener("pageshow", restore);
     const params = new URLSearchParams(location.search);
     setMode(params.get("priority") === "market" ? "market" : "gap");
-    if (!viewer) setGuest(readMatrixDraftFor(profession.slug));
+    if (!viewer) {
+      const draft = readMatrixDraftFor(profession.slug);
+      setGuest(
+        draft
+          ? {
+              professionSlug: draft.professionSlug,
+              gradeCode: draft.gradeCode,
+              levels: draft.levels,
+              stale: !isMatrixDraftCompatible(draft, contentVersion),
+            }
+          : null,
+      );
+    }
     return () => {
       window.removeEventListener("popstate", restore);
       window.removeEventListener("pageshow", restore);
     };
-  }, [uxui, viewer, pilot, byId, market]);
+  }, [uxui, viewer, pilot, byId, market, profession.slug, contentVersion]);
   const available = useMemo(() => new Set(competencies.map(c => c.id)), [competencies]);
   const marketMap = useMemo(() => pilot
     ? new Map(pilot.items.map(row => [row.competencyId, row])) : null, [pilot]);
   const demand = layer === "demand" ? marketMap : null;
   const mine = uxui && layer === "matrix";
-  const personal = useMemo(() => mine ? personalLayer(matrixGrades, viewer ? snapshot : guest,
+  const activeSnapshot = viewer ? snapshot : guest;
+  const staleSnapshot = activeSnapshot?.stale === true;
+  const personal = useMemo(() => mine ? personalLayer(matrixGrades, activeSnapshot,
     new Map(competencies.map(c => [c.id, c.title])), marketMap) : null,
-    [mine, matrixGrades, viewer, snapshot, guest, competencies, marketMap]);
+    [mine, matrixGrades, activeSnapshot, competencies, marketMap]);
   const personalItems = useMemo(() => personal
     ? new Map(personal.items.map(it => [it.id, it])) : null, [personal]);
   const previousView = useRef(view);
@@ -531,9 +547,22 @@ export function ProfessionCanvas({
           {mine ? personal ? <PersonalList data={personal} selected={selectedId} select={selectFromMarket}
             mode={mode} setMode={changePriority} demo={pilot?.status === "demo"} resultHref={resultHref} />
             : <section className="pm-layer pm-start">
-              <h3>{snapshot?.stale ? "Требования изменились" : "Сравни себя с грейдом"}</h3>
-              <p>Выбери грейд и заверши самооценку. На схеме появятся твои уровни и цели по каждой компетенции грейда.</p>
-              <Link className="button" href="/plan/grade?profession=uxui">Выбрать грейд</Link>
+              <h3>{staleSnapshot ? "Требования изменились" : "Сравни себя с грейдом"}</h3>
+              <p>
+                {staleSnapshot
+                  ? "Ответы к другой версии требований не переносим — пройди самооценку заново."
+                  : "Выбери грейд и заверши самооценку. На схеме появятся твои уровни и цели по каждой компетенции грейда."}
+              </p>
+              <Link
+                className="button"
+                href={
+                  staleSnapshot && activeSnapshot
+                    ? `/plan/assess?profession=${profession.slug}&grade=${activeSnapshot.gradeCode}`
+                    : "/plan/grade?profession=uxui"
+                }
+              >
+                {staleSnapshot ? "Обновить оценку" : "Выбрать грейд"}
+              </Link>
             </section> : pilot && demand ? <DemandList market={pilot} selected={selectedId} available={available}
             select={id => {
               trackClient("market_competency_click", { profession_id: pilot.professionId,

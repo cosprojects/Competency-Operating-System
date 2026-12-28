@@ -24,6 +24,21 @@ test("нет сравнения разных матриц, версий, неп�
     assert.equal(compareAssessments(rows,last,{...first,...overrides},"v1"),undefined);
   }
 });
+test("новая оценка после прежней версии не строит динамику", () => {
+  const current = { ...last, contentVersion: "v2" };
+  assert.equal(compareAssessments(rows, current, first, "v2"), undefined);
+  assert.equal(compareAssessments(rows, current, first, "v1"), undefined);
+});
+test("запись без версии не считается совместимой ни как текущая, ни как прошлая", () => {
+  assert.equal(
+    compareAssessments(rows, { ...last, contentVersion: undefined }, first, "v1"),
+    undefined,
+  );
+  assert.equal(
+    compareAssessments(rows, last, { ...first, contentVersion: undefined }, "v1"),
+    undefined,
+  );
+});
 test("в браузере остаётся ровно один прошлый снимок своей пары", () => {
   const map = new Map<string,string>();
   Object.defineProperty(globalThis,"window",{ configurable:true,value:{localStorage:{

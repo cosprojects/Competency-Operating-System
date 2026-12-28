@@ -7,9 +7,33 @@
  */
 
 import type { Answers } from "./assessment.ts";
+import { isMatrixContentVersionCompatible } from "./matrix-compat.ts";
 import { orderRows, type Demand, type Row } from "./result-order.ts";
 
 const PROGRESS_PREFIX = "axiona.assessment.v1.";
+
+export type HomeAssessmentSource = "progress" | "matrix" | "draft" | "none";
+
+export interface HomeAssessmentFreshness {
+  source: HomeAssessmentSource;
+  currentVersion: string;
+  matrixStale?: boolean;
+  draftContentVersion?: string | null;
+}
+
+/**
+ * Единое правило свежести для персональной главной.
+ *
+ * Матрица аккаунта приносит признак с сервера (он посчитан тем же правилом),
+ * гостевая — проверяется здесь. Запись без версии устаревшая.
+ */
+export function isHomeAssessmentStale(input: HomeAssessmentFreshness): boolean {
+  if (input.source === "matrix") return input.matrixStale === true;
+  if (input.source === "draft") {
+    return !isMatrixContentVersionCompatible(input.draftContentVersion, input.currentVersion);
+  }
+  return false;
+}
 
 export interface ProgressKeyParts {
   owner: string | null;

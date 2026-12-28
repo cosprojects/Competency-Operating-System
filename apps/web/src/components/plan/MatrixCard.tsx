@@ -11,8 +11,9 @@ export function MatrixCard({
   met: number;
   total: number;
 }) {
-  const ratio = total === 0 ? 0 : Math.round((met / total) * 100);
-  const filledSegments = Math.round((ratio / 100) * 12);
+  const stale = latest.stale;
+  const ratio = stale || total === 0 ? 0 : Math.round((met / total) * 100);
+  const filledSegments = stale ? 0 : Math.round((ratio / 100) * 12);
 
   return (
     <Link className="plan-matrix-card-result" href="/plan/result" aria-label="Открыть последнюю матрицу">
@@ -29,10 +30,19 @@ export function MatrixCard({
         ))}
       </div>
       <div className="plan-matrix-card-result-foot">
-        <span>
-          {met} из {total} требований
-        </span>
-        <span>Знания: {ratio}%</span>
+        {stale ? (
+          <>
+            <span>Требования изменились</span>
+            <span>Нужна переоценка</span>
+          </>
+        ) : (
+          <>
+            <span>
+              {met} из {total} требований
+            </span>
+            <span>Знания: {ratio}%</span>
+          </>
+        )}
       </div>
     </Link>
   );

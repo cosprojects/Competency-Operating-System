@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { listMatrixDrafts, type MatrixDraft } from "@/lib/matrix-draft";
+import {
+  isMatrixDraftCompatible,
+  listMatrixDrafts,
+  type MatrixDraft,
+} from "@/lib/matrix-draft";
 import { orderRows } from "@/lib/result-order";
 import { useHomeState } from "./useHomeState";
 import type { DashboardData } from "@/lib/home-server";
@@ -66,7 +70,7 @@ export function MyActions({ data }: { data: DashboardData }) {
     const grade = draft.professionSlug === data.profession.slug
       ? data.grades.find(g => g.code === draft.gradeCode) : undefined;
     const comparison = grade && compareAssessments(grade.rows, draft, draft.previous, data.contentVersion);
-    const stale = draft.contentVersion && draft.contentVersion !== data.contentVersion;
+    const stale = !isMatrixDraftCompatible(draft, data.contentVersion);
     items.push({
       key: "guest:" + pair, timestamp, date: activityDate(timestamp),
       category: "assessment", label: "Самооценка · " + gradeTitle, title,
@@ -95,9 +99,7 @@ export function MyActions({ data }: { data: DashboardData }) {
     study.push({ id, title });
   };
 
-  const studyIsStale =
-    state.step?.kind === "stale" ||
-    (state.source === "matrix" && data.matrix?.stale === true);
+  const studyIsStale = state.stale;
   const activeGrade = state.grade;
   if (activeGrade && state.levels) {
     // При наличии уровней — только реально ниже цели; stale и пропуски не участвуют,

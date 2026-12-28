@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import {
+  isHomeAssessmentStale,
   parseProgressKey,
   parseProgressPayload,
   pickNextStep,
@@ -29,6 +30,7 @@ export interface HomeState {
   total: number | null;
   isGuest: boolean;
   source: "progress" | "matrix" | "draft" | "none";
+  stale: boolean;
 }
 
 function readOwnProgress(userId: string | null, data: DashboardData): ProgressEntry[] {
@@ -99,6 +101,12 @@ export function useHomeState(data: DashboardData): HomeState {
       : guestDraft
         ? "draft"
         : "none";
+  const stale = isHomeAssessmentStale({
+    source,
+    currentVersion: data.contentVersion,
+    ...(matrix ? { matrixStale: matrix.stale } : {}),
+    ...(guestDraft ? { draftContentVersion: guestDraft.contentVersion } : {}),
+  });
   const levels = interrupted?.levels ?? matrix?.levels ?? guestDraft?.levels ?? null;
   const summary = levels && grade
     ? summarizeAssessment(
@@ -124,7 +132,7 @@ export function useHomeState(data: DashboardData): HomeState {
       levels,
       market: data.marketLookup,
       marketDemo: data.marketDemo,
-      stale: matrix?.stale ?? false,
+      stale,
     });
   }
 
@@ -151,5 +159,6 @@ export function useHomeState(data: DashboardData): HomeState {
     total,
     isGuest: data.userId === null,
     source,
+    stale,
   };
 }

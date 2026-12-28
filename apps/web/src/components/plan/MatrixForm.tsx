@@ -2,11 +2,15 @@
 
 import { LevelGuide } from "./LevelGuide";
 import { AssessmentBar, useAssessment } from "./Assessment";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SkillLevel } from "@/components/ui/SkillLevel";
-import { readMatrixDraft, writeMatrixDraft } from "@/lib/matrix-draft";
+import {
+  isMatrixDraftCompatible,
+  readMatrixDraft,
+  writeMatrixDraft,
+} from "@/lib/matrix-draft";
 import { rememberFocus } from "@/lib/focus-client";
 import type { MatrixRow } from "@/lib/matrix";
 
@@ -38,6 +42,7 @@ export function MatrixForm({
   contentVersion,
   baseline,
   isAuthed,
+  previousStale = false,
 }: {
   professionSlug: string;
   professionTitle: string;
@@ -52,11 +57,30 @@ export function MatrixForm({
   initialLevels: Record<string, number>;
   /** false — оценка без аккаунта: уровни остаются в браузере, в БД не пишутся. */
   isAuthed: boolean;
+  /** Последняя оценка аккаунта относится к другой версии требований. */
+  previousStale?: boolean;
 }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("all");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [staleDraft, setStaleDraft] = useState(false);
+
+  useEffect(() => {
+    if (isAuthed) {
+      setStaleDraft(false);
+      return;
+    }
+    const draft = readMatrixDraft();
+    setStaleDraft(
+      Boolean(
+        draft &&
+          draft.professionSlug === professionSlug &&
+          draft.gradeCode === gradeCode &&
+          !isMatrixDraftCompatible(draft, contentVersion),
+      ),
+    );
+  }, [isAuthed, professionSlug, gradeCode, contentVersion]);
 
   const groups = useMemo(() => {
     const map = new Map<string, MatrixRow[]>();
@@ -71,7 +95,12 @@ export function MatrixForm({
     storageKey, ids, initialLevels, baseline, () => {
       if (isAuthed) return null;
       const draft = readMatrixDraft();
-      return draft?.professionSlug === professionSlug && draft.gradeCode === gradeCode ? draft : null;
+      return draft &&
+        draft.professionSlug === professionSlug &&
+        draft.gradeCode === gradeCode &&
+        isMatrixDraftCompatible(draft, contentVersion)
+        ? draft
+        : null;
     },
   );
   const complete = ids.length > 0 && ids.every(id => levels[id] !== undefined);
@@ -112,7 +141,7 @@ export function MatrixForm({
       const response = await fetch("/api/matrix", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ professionSlug, gradeCode, levels: payload }),
+        body: JSON.stringify({ professionSlug, gradeCode, contentVersion, levels: payload }),
       });
       if (!response.ok) {
         const data = (await response.json().catch(() => null)) as { error?: string } | null;
@@ -139,6 +168,11 @@ export function MatrixForm({
           самооценка, а не аттестация.
         </p>
       </header>
+      {previousStale || staleDraft ? (
+        <p className="plan-warning" role="status">
+          Требования изменились. Прошлые ответы не переносим автоматически — отметь уровни заново.
+        </p>
+      ) : null}
 
       <AssessmentBar ids={ids} levels={levels} status={error ?? status}
         showAll={() => setTab("all")} busy={!ready || busy} />

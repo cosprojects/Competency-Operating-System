@@ -52,7 +52,7 @@ export function HomeNextStep({
 
   const hasGrade = state.grade !== null;
   const hasScore = hasGrade && state.levels !== null && state.summary !== null;
-  const isStale = state.source === "matrix" && data.matrix?.stale === true;
+  const isStale = state.stale;
   const isAfter = hasScore && state.source !== "progress" && state.summary!.skipped === 0;
   const numerator = isAfter ? state.met ?? 0 : state.summary?.answered ?? 0;
   const denominator = state.total ?? state.summary?.total ?? 0;
@@ -221,7 +221,9 @@ export function HomeNextStep({
     const description =
       step.kind === "gap" && step.competencyId
         ? definitions[step.competencyId]?.trim()
-        : undefined;
+        : step.kind === "stale"
+          ? step.reason
+          : undefined;
     const resultHref = `/plan/result?profession=${data.profession.slug}&grade=${state.grade!.code}`;
     right = (
       <>

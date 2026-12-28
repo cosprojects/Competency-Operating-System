@@ -8,7 +8,7 @@ import {
   IconPlan,
   IconStar,
 } from "@/components/icons";
-import type { ActivityItem } from "@/lib/home-activity";
+import { SELF_ASSESSMENT_COMPARISON_NOTE, type ActivityItem } from "@/lib/home-activity";
 import styles from "./ActivityFeed.module.css";
 
 type Filter = "all" | ActivityItem["category"];
@@ -48,12 +48,13 @@ function ActivityRow({ item }: { item: ActivityItem }) {
       {item.comparison ? (
         <div className={styles.comparison}>
           <p className={styles.total}>
-            <span>На уровне цели</span>{" "}
+            <span>На уровне цели по самооценке</span>{" "}
             <span className={styles.nowrap}>
               {item.comparison.before} → {item.comparison.after} из{" "}
               {item.comparison.total}
             </span>
           </p>
+          <p className={styles.comparisonNote}>{SELF_ASSESSMENT_COMPARISON_NOTE}</p>
 
           {item.comparison.changes.length > 0 ? (
             <details className={styles.changes}>

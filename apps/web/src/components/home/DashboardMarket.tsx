@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { IconInfo } from "@/components/icons";
+import { marketSharePercent } from "@/lib/home-dashboard";
 import type { DashboardMarket as DashboardMarketData } from "@/lib/home-server";
 import type { MarketBlockView } from "@/lib/market";
 
@@ -41,6 +42,22 @@ function fullPeriod(period: { from: string; to: string }): string {
     });
   };
   return `${format(period.from)} — ${format(period.to)}`;
+}
+
+const SOURCE_LABELS: Record<string, string> = {
+  "hh.ru": "hh.ru",
+  hh: "hh.ru",
+  rabota: "rabota.ru",
+  habr: "Хабр Карьера",
+};
+
+function formatSources(value: string | undefined): string {
+  const raw = value?.trim();
+  if (!raw) return "Источник не указан";
+  return raw
+    .split(",")
+    .map((part) => SOURCE_LABELS[part.trim()] ?? part.trim())
+    .join(", ");
 }
 
 /**
@@ -93,12 +110,28 @@ export function DashboardMarket({
     setOpen(true);
   }
 
+  if (!market.p0) return null;
+
   const demo = block?.status === "demo" || market.demo;
   const stale = block?.stale === true;
   const rows =
     block && !block.insufficient && block.items.length > 0 ? block.items.slice(0, 5) : null;
-  const sourceLabel =
-    block?.sourcesLabel && block.sourcesLabel !== "hh.ru" ? block.sourcesLabel : "HH";
+  const sourceLabel = formatSources(block?.sourcesLabel);
+  const sampleLabel = block
+    ? `${block.sample} ${plural(block.sample, [
+        "вакансия",
+        "вакансии",
+        "вакансий",
+      ])} из ${block.vacancies} ${plural(block.vacancies, [
+        "собранной",
+        "собранных",
+        "собранных",
+      ])} · ${block.employers} ${plural(block.employers, [
+        "работодатель",
+        "работодателя",
+        "работодателей",
+      ])}`
+    : null;
 
   return (
     <section className="hp-market" aria-labelledby="hp-market-title">
@@ -138,9 +171,11 @@ export function DashboardMarket({
               {block ? (
                 <>
                   <p className="hp-market-pop-title">
-                    <strong>{sourceLabel}</strong>
+                    <strong>Источник: {sourceLabel}</strong>
                   </p>
-                  <p>Период: {fullPeriod(block.period)}.</p>
+                  <p>
+                    Регион: {block.regionLabel}. Период: {fullPeriod(block.period)}.
+                  </p>
                   <p>
                     Выборка: {block.sample}{" "}
                     {plural(block.sample, ["вакансия", "вакансии", "вакансий"])} из{" "}
@@ -165,35 +200,76 @@ export function DashboardMarket({
           ) : null}
         </div>
         {demo ? <span className="hp-market-demo">Демо</span> : null}
-        {block ? <span className="hp-market-date">{shortRange(block.period)}</span> : null}
+        {block ? (
+          <span className="hp-market-date">Период: {shortRange(block.period)}</span>
+        ) : null}
       </div>
 
+      {block ? (
+        <div className="hp-market-meta">
+          <p>
+            <span>Источник:</span> {sourceLabel}
+          </p>
+          <p>
+            <span>Регион:</span> {block.regionLabel}
+          </p>
+          <p>
+            <span>Выборка:</span> {sampleLabel}
+          </p>
+        </div>
+      ) : null}
+
+      {block?.insufficient ? (
+        <p className="hp-market-note">
+          Порог: от 20 вакансий и 10 работодателей.
+        </p>
+      ) : null}
+      {demo ? (
+        <p className="hp-market-note">Демо-выборка: вакансии вымышлены для теста.</p>
+      ) : null}
+      {stale ? (
+        <p className="hp-market-note hp-market-note--warn">
+          Снимок не совпадает с версией матрицы.
+        </p>
+      ) : null}
+
       {rows ? (
-        <ul className="hp-market-list">
-          {rows.map((item) => {
-            const percent = item.sample > 0 ? Math.round((item.mentions / item.sample) * 100) : 0;
-            return (
-              <li key={item.competencyId}>
-                {available.has(item.competencyId) ? (
-                  <Link
-                    className="hp-market-name"
-                    href={`/professions/${slug}/${item.competencyId}`}
-                  >
-                    {item.title}
-                  </Link>
-                ) : (
-                  <span className="hp-market-name">{item.title}</span>
-                )}
-                <span className="hp-market-bar" aria-hidden="true">
-                  <i style={{ width: `${percent}%` }} />
-                </span>
-                <span className="hp-market-pct">{percent}%</span>
-              </li>
-            );
-          })}
-        </ul>
+        <>
+          <ul className="hp-market-list">
+            {rows.map((item) => {
+              const percent = marketSharePercent(item);
+              return (
+                <li key={item.competencyId}>
+                  {available.has(item.competencyId) ? (
+                    <Link
+                      className="hp-market-name"
+                      href={`/professions/${slug}/${item.competencyId}`}
+                    >
+                      {item.title}
+                    </Link>
+                  ) : (
+                    <span className="hp-market-name">{item.title}</span>
+                  )}
+                  <span className="hp-market-bar" aria-hidden="true">
+                    <i style={{ width: `${percent ?? 0}%` }} />
+                  </span>
+                  <span className="hp-market-pct">{percent === null ? "—" : `${percent}%`}</span>
+                </li>
+              );
+            })}
+          </ul>
+          {block ? (
+            <p className="hp-market-caption">
+              Доля — от {block.sample}{" "}
+              {plural(block.sample, ["вакансии", "вакансий", "вакансий"])} выборки, где
+              встречается требование. Одна вакансия считается один раз.
+            </p>
+          ) : null}
+        </>
       ) : (
-        <p className="hp-market-empty">{block ? "Пока мало данных" : "Данных пока нет"}</p>
+        <p className="hp-market-empty">
+          {block ? (block.insufficient ? "Пока мало данных" : "Данных пока нет") : "Данных пока нет"}
+        </p>
       )}
     </section>
   );

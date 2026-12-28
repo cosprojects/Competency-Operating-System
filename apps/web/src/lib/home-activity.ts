@@ -1,5 +1,9 @@
 import { isMatrixContentVersionCompatible } from "./matrix-compat.ts";
 
+/** Подпись к истории: динамика самооценки не равна подтверждённому росту. */
+export const SELF_ASSESSMENT_COMPARISON_NOTE =
+  "Это сравнение твоих ответов, а не подтверждённый рост.";
+
 export interface ActivityItem {
   key: string;
   timestamp: number;

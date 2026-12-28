@@ -163,7 +163,13 @@ export async function loadDashboard(
       label: "Самооценка · " + run.grade.title, title: run.profession.title,
       professionSlug: run.profession.slug,
       href: "/plan/result?run=" + encodeURIComponent(run.id),
-      detail: run.stale ? "Требования изменились" : run.comparison ? undefined : "На уровне цели " + run.met + " из " + run.total,
+      detail: run.stale
+        ? "Требования изменились"
+        : run.comparison
+          ? undefined
+          : run.answered < run.total
+            ? "Оценено " + run.answered + " из " + run.total
+            : "На уровне цели по самооценке " + run.met + " из " + run.total,
       comparison: run.comparison,
     });
   }

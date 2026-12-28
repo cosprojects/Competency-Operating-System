@@ -245,9 +245,56 @@ export interface NextStep {
   current?: number;
   target?: number;
   gap?: number;
+  /** Сколько ещё требований имеют такой же максимальный разрыв. */
+  tied?: number;
+  onlyGap?: boolean;
+  /** Реальное требование целевого уровня из матрицы. */
+  targetDescriptor?: string;
   demand?: { mentions: number; sample: number; demo: boolean };
   met?: number;
   total?: number;
+}
+
+export type HomeProgressStatus = "completed" | "draft" | "incomplete" | "stale";
+
+/** Статус самооценки для панели прогресса: завершена, черновик, пропуски или устарела. */
+export function homeProgressStatus(input: {
+  hasScore: boolean;
+  stale: boolean;
+  source: HomeAssessmentSource;
+  skipped: number | null | undefined;
+}): HomeProgressStatus | null {
+  if (!input.hasScore) return null;
+  if (input.stale) return "stale";
+  if (input.source === "progress") return "draft";
+  if ((input.skipped ?? 0) > 0) return "incomplete";
+  return "completed";
+}
+
+/**
+ * Рекомендации «Что изучить» допустимы только по завершённой актуальной
+ * самооценке без пропусков: черновик и устаревшие ответы их не дают.
+ */
+export function canRecommendNextStudy(input: {
+  stale: boolean;
+  source: HomeAssessmentSource;
+  summary: AssessmentSummary | null | undefined;
+}): boolean {
+  if (input.stale || input.source === "progress") return false;
+  return input.summary !== null && input.summary !== undefined && input.summary.skipped === 0;
+}
+
+export interface MarketShareInput {
+  mentions: number;
+  sample: number;
+  share: number | null;
+}
+
+/** Доля рынка в процентах; при отсутствии знаменателя или доли — null, не 0. */
+export function marketSharePercent(item: MarketShareInput): number | null {
+  if (typeof item.share !== "number" || !Number.isFinite(item.share)) return null;
+  if (!Number.isFinite(item.sample) || item.sample <= 0) return null;
+  return Math.round(item.share * 100);
 }
 
 function query(path: string, pairs: Array<[string, string]>): string {
@@ -295,7 +342,14 @@ export function pickNextStep(input: NextStepInput): NextStep {
       eyebrow: "Оценка не завершена",
       title: "Остались пропуски",
       reason: `Оценено ${summary.answered} из ${summary.total}, пропущено ${summary.skipped}. Заверши оценку, чтобы выбрать следующий шаг.`,
-      cta: { label: "Продолжить оценку", href: assessHref },
+      cta: {
+        label: "Продолжить оценку",
+        href: query("/plan/assess", [
+          ["profession", professionSlug],
+          ["grade", gradeCode],
+          ["resume", "1"],
+        ]),
+      },
       secondary: openSchema,
     };
   }
@@ -315,7 +369,7 @@ export function pickNextStep(input: NextStepInput): NextStep {
       kind: "all-met",
       eyebrow: "Следующий шаг",
       title: "Требования грейда закрыты",
-      reason: `По самооценке закрыто ${met} из ${total} требований грейда «${gradeTitle}». Можно сравнить другой грейд или открыть схему.`,
+      reason: `По самооценке закрыто ${met} из ${total} требований грейда «${gradeTitle}». Это твой ответ, а не подтверждённый уровень.`,
       cta: { label: "Сравнить грейды", href: gradeHref },
       secondary: openSchema,
       met,
@@ -323,24 +377,37 @@ export function pickNextStep(input: NextStepInput): NextStep {
     };
   }
 
+  const gaps = ordered.filter((row) => row.gap > 0);
+  const onlyGap = gaps.length === 1;
+  const tied = ordered.filter((row) => row.id !== next.id && row.gap === next.gap).length;
+  const targetDescriptor =
+    next.descriptors[String(next.targetLevel) as "1" | "2" | "3" | "4"]?.trim() || undefined;
   const demand = next.demand
     ? { mentions: next.demand.mentions, sample: next.demand.sample, demo: input.marketDemo === true }
     : undefined;
   const marketFact = demand
     ? ` В ${demand.demo ? "демо-выборке" : "вакансиях HH"} компетенцию упоминают в ${demand.mentions} из ${demand.sample} вакансий.`
     : "";
+  const gapLabel = onlyGap
+    ? "Единственный разрыв"
+    : tied > 0
+      ? "Один из равных разрывов"
+      : "Самый большой разрыв";
 
   return {
     kind: "gap",
     eyebrow: "Следующий шаг",
     title: next.title,
-    reason: `Самый большой разрыв: сейчас ${next.current}, цель ${next.targetLevel}, разрыв — ${next.gap}.${marketFact}`,
-    cta: { label: "Открыть на схеме", href: `/professions/${professionSlug}/${next.id}` },
+    reason: `${gapLabel}: сейчас ${next.current}, цель ${next.targetLevel}, разрыв — ${next.gap}.${marketFact}`,
+    cta: { label: "Открыть компетенцию", href: `/professions/${professionSlug}/${next.id}` },
     secondary: { label: "Вся матрица", href: resultHref },
     competencyId: next.id,
     current: next.current,
     target: next.targetLevel,
     gap: next.gap,
+    tied,
+    onlyGap,
+    ...(targetDescriptor ? { targetDescriptor } : {}),
     ...(demand ? { demand } : {}),
     met,
     total,

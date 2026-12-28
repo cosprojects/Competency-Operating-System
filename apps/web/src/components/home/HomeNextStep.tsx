@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { IconAcademicCapOutline, IconArrowRight, IconPlan } from "@/components/icons";
+import { IconArrowRight, IconPlan } from "@/components/icons";
 import { SelectMenu } from "./SelectMenu";
 import type { HomeState } from "./useHomeState";
 import type { DashboardData } from "@/lib/home-server";
 import { assessmentHref } from "@/lib/assessment-links";
+import { homeProgressStatus, type HomeProgressStatus } from "@/lib/home-dashboard";
 
 function plural(count: number, forms: [string, string, string]): string {
   const mod10 = count % 10;
@@ -27,6 +28,13 @@ function formatShortDate(value: string | null): string | null {
     year: "numeric",
   });
 }
+
+const STATUS_LABELS: Record<HomeProgressStatus, string> = {
+  completed: "Оценка завершена",
+  draft: "Черновик",
+  incomplete: "Остались пропуски",
+  stale: "Требования изменились",
+};
 
 /**
  * Панель прогресса: слева самооценка и грейд, справа следующий шаг.
@@ -49,10 +57,17 @@ export function HomeNextStep({
   const hasGrade = state.grade !== null;
   const hasScore = hasGrade && state.levels !== null && state.summary !== null;
   const isStale = state.stale;
-  const isAfter = hasScore && state.source !== "progress" && state.summary!.skipped === 0;
-  const numerator = isAfter ? state.met ?? 0 : state.summary?.answered ?? 0;
+  const status = homeProgressStatus({
+    hasScore,
+    stale: isStale,
+    source: state.source,
+    skipped: state.summary?.skipped,
+  });
+  const completed = status === "completed";
+  const answered = state.summary?.answered ?? 0;
+  const met = state.met ?? 0;
   const denominator = state.total ?? state.summary?.total ?? 0;
-  const scaleFilled = isAfter ? state.met ?? 0 : state.summary?.answered ?? 0;
+  const scaleFilled = completed ? met : answered;
   const date = formatShortDate(state.date);
 
   async function changeGrade(code: string): Promise<void> {
@@ -120,25 +135,42 @@ export function HomeNextStep({
           <p className="hp-panel-label">Самооценка</p>
           {gradeSelect}
         </div>
-        {date ? (
-          <p className="hp-score-meta">
-            <span className="hp-score-date">{date}</span>
-          </p>
-        ) : null}
+        <p className="hp-score-meta">
+          <span className="hp-status hp-status--warn" data-home-status="stale">
+            {STATUS_LABELS.stale}
+          </span>
+          {date ? <span className="hp-score-date">{date}</span> : null}
+          {state.grade ? (
+            <span className="hp-score-grade">Грейд «{state.grade.title}»</span>
+          ) : null}
+        </p>
       </>
     );
-  } else {
+  } else if (completed) {
     left = (
       <>
         <div className="hp-left-head hp-left-head--score">
           <p className="hp-panel-label">Самооценка</p>
           {gradeSelect}
         </div>
-        <p className="hp-fraction" aria-label={`${numerator} из ${denominator}`}>
-          <strong>{numerator}</strong>
-          <span aria-hidden="true">/</span>
-          <strong>{denominator}</strong>
-        </p>
+        <div className="hp-metrics">
+          <div className="hp-metric" data-home-metric="answered">
+            <span className="hp-metric-label">Оценено</span>
+            <span className="hp-fraction" aria-label={`${answered} из ${denominator}`}>
+              <strong>{answered}</strong>
+              <span aria-hidden="true">/</span>
+              <strong>{denominator}</strong>
+            </span>
+          </div>
+          <div className="hp-metric hp-metric--goal" data-home-metric="met">
+            <span className="hp-metric-label">На уровне цели</span>
+            <span className="hp-fraction" aria-label={`${met} из ${denominator}`}>
+              <strong>{met}</strong>
+              <span aria-hidden="true">/</span>
+              <strong>{denominator}</strong>
+            </span>
+          </div>
+        </div>
         <div
           className="hp-scale"
           style={{ gridTemplateColumns: `repeat(${Math.max(1, denominator)}, minmax(0, 1fr))` }}
@@ -149,8 +181,53 @@ export function HomeNextStep({
           ))}
         </div>
         <p className="hp-score-meta">
-          <span>{isAfter ? "На уровне цели" : "Оценено"}</span>
+          <span className="hp-status hp-status--complete" data-home-status="completed">
+            {STATUS_LABELS.completed}
+          </span>
           {date ? <span className="hp-score-date">{date}</span> : null}
+          {state.grade ? (
+            <span className="hp-score-grade">Грейд «{state.grade.title}»</span>
+          ) : null}
+        </p>
+      </>
+    );
+  } else {
+    left = (
+      <>
+        <div className="hp-left-head hp-left-head--score">
+          <p className="hp-panel-label">Самооценка</p>
+          {gradeSelect}
+        </div>
+        <div className="hp-metric" data-home-metric="answered">
+          <span className="hp-metric-label">Оценено</span>
+          <span className="hp-fraction" aria-label={`${answered} из ${denominator}`}>
+            <strong>{answered}</strong>
+            <span aria-hidden="true">/</span>
+            <strong>{denominator}</strong>
+          </span>
+        </div>
+        <div
+          className="hp-scale"
+          style={{ gridTemplateColumns: `repeat(${Math.max(1, denominator)}, minmax(0, 1fr))` }}
+          aria-hidden="true"
+        >
+          {Array.from({ length: Math.max(1, denominator) }, (_, index) => (
+            <i className={index < scaleFilled ? "is-filled" : ""} key={index} />
+          ))}
+        </div>
+        <p className="hp-score-meta">
+          <span
+            className={`hp-status ${
+              status === "draft" ? "hp-status--muted" : "hp-status--warn"
+            }`}
+            data-home-status={status}
+          >
+            {status ? STATUS_LABELS[status] : ""}
+          </span>
+          {date ? <span className="hp-score-date">{date}</span> : null}
+          {state.grade ? (
+            <span className="hp-score-grade">Грейд «{state.grade.title}»</span>
+          ) : null}
         </p>
       </>
     );
@@ -210,18 +287,18 @@ export function HomeNextStep({
     );
   } else if (state.step) {
     const step = state.step;
-    const description =
-      step.kind === "gap" && step.competencyId
-        ? definitions[step.competencyId]?.trim()
-        : step.kind === "stale"
-          ? step.reason
-          : undefined;
     const resultHref = `/plan/result?profession=${data.profession.slug}&grade=${state.grade!.code}`;
     right = (
       <>
-        <p className="hp-panel-label">Следующий шаг</p>
+        <p className="hp-panel-label">{step.eyebrow}</p>
         <h2 className="hp-panel-title">{step.title}</h2>
-        {description ? <p className="hp-panel-desc">{description}</p> : null}
+        {step.reason ? <p className="hp-panel-desc">{step.reason}</p> : null}
+        {step.kind === "gap" && step.targetDescriptor ? (
+          <p className="hp-step-requirement">
+            <span className="hp-step-requirement-label">Цель {step.target}:</span>{" "}
+            {step.targetDescriptor}
+          </p>
+        ) : null}
         {step.kind === "gap" ? (
           <p className="hp-step-meta">
             <span>Сейчас {step.current}</span>
@@ -231,9 +308,13 @@ export function HomeNextStep({
         ) : null}
         <div className="hp-panel-actions">
           {step.kind === "gap" ? (
-            <Link className="button hp-primary" href={step.cta.href}>
-              <span>Изучить</span>
-              <IconAcademicCapOutline />
+            <Link
+              className="button hp-primary"
+              href={step.cta.href}
+              aria-label={`Открыть компетенцию «${step.title}»`}
+            >
+              <span>{step.cta.label}</span>
+              <IconArrowRight />
             </Link>
           ) : (
             <Link className="button hp-primary" href={step.cta.href}>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { assessmentHref } from "@/lib/assessment-links";
+import { canRecommendNextStudy } from "@/lib/home-dashboard";
 import { isMatrixDraftCompatible } from "@/lib/matrix-draft";
 import { orderRows } from "@/lib/result-order";
 import type { HomeState } from "./useHomeState";
@@ -48,13 +49,19 @@ export function buildHomeActivityItems(data: DashboardData, state: HomeState): A
       ? data.grades.find(g => g.code === draft.gradeCode) : undefined;
     const comparison = grade && compareAssessments(grade.rows, draft, draft.previous, data.contentVersion);
     const stale = !isMatrixDraftCompatible(draft, data.contentVersion);
+    const answered = grade
+      ? grade.rows.filter((row) => typeof draft.levels[row.id] === "number").length
+      : null;
     items.push({
       key: "guest:" + pair, timestamp, date: activityDate(timestamp),
       category: "assessment", label: "Самооценка · " + gradeTitle, title,
       professionSlug: draft.professionSlug,
       href: "/plan/result?" + new URLSearchParams({ profession: draft.professionSlug, grade: draft.gradeCode }),
       detail: stale ? "Требования изменились" : !comparison && grade
-        ? "На уровне цели " + metFromRows(grade.rows, draft.levels).met + " из " + grade.rows.length : undefined,
+        ? answered === grade.rows.length
+          ? "На уровне цели по самооценке " + metFromRows(grade.rows, draft.levels).met + " из " + grade.rows.length
+          : "Оценено " + answered + " из " + grade.rows.length
+        : undefined,
       comparison,
     });
   }
@@ -99,10 +106,15 @@ export function MyActions({
 
   const studyIsStale = state.stale;
   const activeGrade = state.grade;
+  const canRecommend = canRecommendNextStudy({
+    stale: studyIsStale,
+    source: state.source,
+    summary: state.summary,
+  });
   if (activeGrade && state.levels) {
     // При наличии уровней — только реально ниже цели; stale и пропуски не участвуют,
     // произвольными строками список не дополняем.
-    if (!studyIsStale) {
+    if (canRecommend) {
       const known: Record<string, number> = {};
       for (const row of activeGrade.rows) {
         const level = state.levels[row.id];
@@ -118,7 +130,7 @@ export function MyActions({
         if (row.gap > 0) addStudy(row.id, row.title);
       }
     }
-  } else if (activeGrade) {
+  } else if (activeGrade && canRecommend) {
     for (const row of activeGrade.rows) addStudy(row.id, row.title);
   }
   if (!state.levels && study.length < 2) {

@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { compareAssessments } from "../apps/web/src/lib/home-activity.ts";
+import {
+  compareAssessments,
+  SELF_ASSESSMENT_COMPARISON_NOTE,
+} from "../apps/web/src/lib/home-activity.ts";
 import { readMatrixDraftFor, writeMatrixDraft } from "../apps/web/src/lib/matrix-draft.ts";
 
 const rows = ["a", "b"].map(id => ({id, title: id, targetLevel: 2}));
@@ -38,6 +41,20 @@ test("запись без версии не считается совмести�
     compareAssessments(rows, last, { ...first, contentVersion: undefined }, "v1"),
     undefined,
   );
+});
+test("ноль — полноценный ответ в сравнении, пропуск — нет", () => {
+  const zeroFirst = { ...first, levels: { a: 0, b: 2 } };
+  const zeroLast = { ...zeroFirst, savedAt: last.savedAt, levels: { a: 1, b: 2 } };
+  const result = compareAssessments(rows, zeroLast, zeroFirst, "v1");
+  assert.deepEqual(result?.changes.map((c) => [c.id, c.before, c.after]), [["a", 0, 1]]);
+  assert.equal(
+    compareAssessments(rows, { ...zeroLast, levels: { a: 1 } }, zeroFirst, "v1"),
+    undefined,
+  );
+});
+test("подпись истории не выдаёт самооценку за подтверждённый рост", () => {
+  assert.match(SELF_ASSESSMENT_COMPARISON_NOTE, /сравнение твоих ответов/);
+  assert.match(SELF_ASSESSMENT_COMPARISON_NOTE, /не подтверждённый рост/);
 });
 test("в браузере остаётся ровно один прошлый снимок своей пары", () => {
   const map = new Map<string,string>();

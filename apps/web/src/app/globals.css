@@ -19528,7 +19528,7 @@ a.dash-market-item-title:hover {
 }
 
 .hp-left-head--score {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .hp-left-head .hp-panel-label {
@@ -19580,7 +19580,7 @@ a.dash-market-item-title:hover {
   display: flex;
   align-items: baseline;
   gap: 6px;
-  margin: 0 0 12px;
+  margin: 0;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -19603,6 +19603,45 @@ a.dash-market-item-title:hover {
   font-size: 30px;
   font-weight: 500;
   line-height: 1;
+}
+
+.hp-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+
+.hp-metric {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+}
+
+.hp-metric--goal {
+  padding-top: 12px;
+  border-top: 1px solid #e1e4ee;
+}
+
+.hp-metric-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.hp-metric--goal .hp-metric-label {
+  color: var(--ink);
+}
+
+.hp-metric--goal .hp-fraction strong {
+  font-size: 32px;
+}
+
+.hp-metric--goal .hp-fraction strong:first-child {
+  color: var(--ink);
 }
 
 .hp-scale {
@@ -19634,9 +19673,35 @@ a.dash-market-item-title:hover {
   line-height: 18px;
 }
 
-.hp-score-meta > span:first-child {
-  color: var(--ink);
-  font-weight: 600;
+.hp-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 18px;
+}
+
+.hp-status--complete {
+  background: #eef2ff;
+  color: var(--accent-dark);
+}
+
+.hp-status--muted {
+  background: #e9edf4;
+  color: var(--muted);
+}
+
+.hp-status--warn {
+  background: #fff7ed;
+  color: #b45309;
+}
+
+.hp-score-grade {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
 }
 
 .hp-score-date {
@@ -19673,6 +19738,26 @@ a.dash-market-item-title:hover {
   overflow-wrap: normal;
   word-break: normal;
   hyphens: none;
+}
+
+.hp-step-requirement {
+  max-width: 55ch;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: rgba(255, 255, 255, 0.72);
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.hp-step-requirement-label {
+  color: var(--ink);
+  font-weight: 650;
 }
 
 .hp-step-meta {
@@ -20123,6 +20208,43 @@ a.dash-market-item-title:hover {
   white-space: nowrap;
 }
 
+.hp-market-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.hp-market-meta p {
+  margin: 0;
+}
+
+.hp-market-meta span {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hp-market-note {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.hp-market-note--warn {
+  color: #b45309;
+}
+
+.hp-market-caption {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
 .hp-market-demo {
   padding: 2px 6px;
   border-radius: 999px;
@@ -20284,6 +20406,10 @@ a.hp-market-name:focus-visible {
     font-size: 38px;
   }
 
+  .hp-metric--goal .hp-fraction strong {
+    font-size: 28px;
+  }
+
   .hp-market-pop {
     right: auto;
     left: 0;
@@ -20375,6 +20501,10 @@ a.hp-market-name:focus-visible {
   .hp-market-list li {
     grid-template-columns: minmax(0, 1fr) 64px 34px;
     gap: 8px;
+  }
+
+  .hp-market-meta {
+    font-size: 11.5px;
   }
 
   .hp-action {

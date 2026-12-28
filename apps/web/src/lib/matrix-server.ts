@@ -116,6 +116,7 @@ export interface MatrixHistoryEntry {
   createdAt: Date;
   profession: { slug: string; title: string };
   grade: { code: string; title: string };
+  answered: number;
   met: number;
   total: number;
   stale: boolean;
@@ -136,6 +137,7 @@ export async function listMatrixRuns(userId: string, limit = 20, filter: MatrixF
     if (!profession || !grade) continue;
     const rows = getMatrixRows(run.professionSlug, run.gradeCode);
     const levels = parseLevels(run.levelsJson);
+    const answered = rows.filter((row) => levels[row.id] !== undefined).length;
     const met = rows.filter((row) => (levels[row.id] ?? 0) >= row.targetLevel).length;
     const previous = runs.slice(index + 1).find(other =>
       other.professionSlug === run.professionSlug && other.gradeCode === run.gradeCode);
@@ -149,6 +151,7 @@ export async function listMatrixRuns(userId: string, limit = 20, filter: MatrixF
       createdAt: run.createdAt,
       profession: { slug: profession.slug, title: profession.title },
       grade: { code: grade.code, title: grade.title },
+      answered,
       met,
       total: rows.length,
       stale: !isMatrixContentVersionCompatible(run.contentVersion, matrixContentVersion),

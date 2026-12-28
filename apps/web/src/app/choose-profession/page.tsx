@@ -55,7 +55,7 @@ export default async function ChooseProfessionPage({
   }));
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-onboarding-page>
       <OnboardingHeader user={user ? { email: user.email } : null} />
       <ProfessionPicker
         professions={items}

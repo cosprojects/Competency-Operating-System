@@ -5,9 +5,12 @@ import { describe, it } from "node:test";
 import {
   buildOnboardingAvailability,
   buildProfessionPreview,
+  buildProfessionConfirmCopy,
+  buildProfessionPreviewSummary,
   orderProfessionsForOnboarding,
   selectInitialProfessionSlug,
 } from "../apps/web/src/lib/onboarding.ts";
+import { compactSearchText, matchesSearchTokens } from "../apps/web/src/lib/search-index.ts";
 import type { ContentProfession, PublicContent } from "../apps/web/src/lib/content-types.ts";
 
 const root = process.cwd();
@@ -181,5 +184,56 @@ describe("первый выбор профессии", () => {
       ordered.map((profession) => profession.slug),
       ["uxui", "product", "graphic", "new"],
     );
+  });
+
+  it("коротко описывает все 13 профессий для первого выбора, не меняя канонический текст", () => {
+    assert.equal(content.professions.length, 13);
+    for (const profession of content.professions) {
+      const preview = buildProfessionPreview(profession);
+      const summary = preview.previewDescription;
+      assert.equal(preview.description, profession.description, profession.slug);
+      assert.equal(summary, buildProfessionPreviewSummary(profession));
+      assert.notEqual(summary, profession.description, `${profession.slug}: нужен короткий текст`);
+      assert.ok(summary.length > 40 && summary.length <= 130, `${profession.slug}: длина ${summary.length}`);
+      assert.match(summary, /[.!?]$/u, `${profession.slug}: фраза должна быть закончена`);
+      assert.ok(!summary.includes("…") && !summary.includes("..."), `${profession.slug}: без обрыва`);
+      const sentences = summary.split(/(?<=[.!?])\s+/u).filter(Boolean);
+      assert.ok(sentences.length >= 1 && sentences.length <= 2, `${profession.slug}: ${sentences.length} фраз`);
+      for (const sentence of sentences) {
+        assert.ok(sentence.length > 15, `${profession.slug}: слишком короткая фраза`);
+      }
+    }
+  });
+
+  it("поиск первого выбора идёт по полному описанию, а не по короткому предпросмотру", () => {
+    const uxui = content.professions.find((profession) => profession.slug === "uxui");
+    assert.ok(uxui);
+    const preview = buildProfessionPreview(uxui);
+    assert.ok(uxui.description.includes("включая"));
+    assert.ok(!preview.previewDescription.includes("включая"));
+    const searchText = compactSearchText(
+      [uxui.title, uxui.titleEn ?? "", uxui.description].join(" "),
+    );
+    assert.equal(matchesSearchTokens(searchText, compactSearchText("включая")), true);
+  });
+
+  it("подпись подтверждения конкретна для каждой роли и доступна по названию профессии", () => {
+    const labels = new Set<string>();
+    for (const profession of content.professions) {
+      const copy = buildProfessionConfirmCopy(profession);
+      assert.match(copy.label, /^Выбрать \S/u, profession.slug);
+      assert.ok(copy.label.split(/\s+/u).length <= 3, `${profession.slug}: ${copy.label}`);
+      assert.ok(copy.label.length <= 26, `${profession.slug}: ${copy.label.length}`);
+      assert.equal(copy.ariaLabel.startsWith(copy.label), true, profession.slug);
+      assert.ok(copy.ariaLabel.includes(profession.title), profession.slug);
+      assert.equal(labels.has(copy.label), false, `${profession.slug}: подпись не уникальна`);
+      labels.add(copy.label);
+    }
+    const uxui = content.professions.find((profession) => profession.slug === "uxui");
+    assert.ok(uxui);
+    assert.deepEqual(buildProfessionConfirmCopy(uxui), {
+      label: "Выбрать UX/UI",
+      ariaLabel: "Выбрать UX/UI — UX/UI-дизайнер",
+    });
   });
 });

@@ -7168,7 +7168,8 @@ body:has([data-welcome-page]) .mobile-nav {
 @media (max-width: 900px) {
   /* На приветствии нет нижнего меню, поэтому баннер не нужно поднимать на
      его высоту: иначе на коротком экране он закрывает основной CTA. */
-  body:has([data-welcome-page]) .consent-banner {
+  body:has([data-welcome-page]) .consent-banner,
+  body:has([data-onboarding-page]) .consent-banner {
     bottom: max(8px, env(safe-area-inset-bottom));
   }
 }

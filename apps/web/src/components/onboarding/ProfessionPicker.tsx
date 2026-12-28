@@ -10,7 +10,10 @@ import {
   IconSearch,
 } from "@/components/icons";
 import { PrimaryCta } from "@/components/ui/PrimaryCta";
-import type { OnboardingProfessionPreview } from "@/lib/onboarding";
+import {
+  buildProfessionConfirmCopy,
+  type OnboardingProfessionPreview,
+} from "@/lib/onboarding";
 import { compactSearchText, matchesSearchTokens } from "@/lib/search-index";
 import { ProfessionPreviewMap } from "./ProfessionPreviewMap";
 import styles from "./ProfessionPicker.module.css";
@@ -33,6 +36,7 @@ function PreviewCard({
   onConfirm: (slug: string) => Promise<void>;
 }) {
   const titleId = useId().replaceAll(":", "");
+  const confirmCopy = buildProfessionConfirmCopy(profession);
   return (
     <section
       className={`${styles.card}${variant === "desktop" ? ` ${styles.desktopCard}` : ` ${styles.inlineCard}`}`}
@@ -45,7 +49,7 @@ function PreviewCard({
           {profession.title}
         </h2>
       ) : null}
-      <p className={styles.previewDesc}>{profession.description}</p>
+      <p className={styles.previewDesc}>{profession.previewDescription}</p>
       <div className={styles.mapBlock}>
         <ProfessionPreviewMap graph={profession.graph} />
       </div>
@@ -60,9 +64,10 @@ function PreviewCard({
           type="button"
           disabled={busy}
           ariaBusy={busy}
+          ariaLabel={busy ? "Сохраняю выбор профессии" : confirmCopy.ariaLabel}
           onClick={() => void onConfirm(profession.slug)}
         >
-          {busy ? "Сохраняю…" : "Выбрать профессию"}
+          {busy ? "Сохраняю…" : <span className={styles.confirmLabel}>{confirmCopy.label}</span>}
           {busy ? null : <IconArrowRight />}
         </PrimaryCta>
         {/* Обычная ссылка, а не клиентский переход: возврат из полной схемы

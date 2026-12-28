@@ -32,8 +32,94 @@ export interface PreviewGraph {
 export interface OnboardingProfessionPreview {
   slug: string;
   title: string;
+  /** Каноническое описание профессии: поиск и каталог работают с ним. */
   description: string;
+  /** Короткий текст для предпросмотра первого выбора: 1–2 фразы о работе. */
+  previewDescription: string;
   graph: PreviewGraph;
+}
+
+/**
+ * Короткие описания для первого выбора. Составлены по каноническим описаниям
+ * профессий из контента и не заменяют их: карточка, схема и поиск по полному
+ * описанию остаются на исходных данных.
+ */
+const PREVIEW_SUMMARIES: Readonly<Record<string, string>> = {
+  "3ddesigner":
+    "Моделирует и скульптит объекты, настраивает материалы, свет и рендер. Собирает и анимирует сцены под задачи продакшна.",
+  aidesigner:
+    "Проектирует продукты с опорой на генеративные модели и AI-агентов. Ведёт исследование, сценарии, интерфейсы и прототипы.",
+  appdesign:
+    "Проектирует мобильные интерфейсы по исследованиям и гайдлайнам платформ. Доводит решения до дизайн-системы и разработки.",
+  artdir:
+    "Определяет визуальный язык продукта и бренда. Направляет команду и контролирует качество визуальных решений.",
+  game:
+    "Проектирует игровые системы, правила и сценарии. Проверяет гипотезы на прототипах и плейтестах, доводит механику до реализации.",
+  graphic:
+    "Формирует визуальный язык бренда: цвет, типографику, композицию и айдентику. Готовит макеты к производству и разработке.",
+  interior:
+    "Проектирует интерьер: зонирование, стиль, материалы и свет. Готовит визуализации и документацию, ведёт проект.",
+  motion:
+    "Проектирует движение в интерфейсах, роликах и 3D-сценах. Отвечает за анимацию, кинетику, звук и композитинг.",
+  presentation:
+    "Формирует сценарий и визуальную систему слайдов. Адаптирует подачу под аудиторию и доводит материал до защиты.",
+  product:
+    "Соединяет исследование аудитории, продуктовую логику и визуальную систему. Связывает решения с ценностью для людей и бизнеса.",
+  uxresearch:
+    "Проводит исследования пользователей: подбирает методы и респондентов. Синтезирует данные интервью, тестов и аналитики.",
+  uxui:
+    "Проектирует опыт и интерфейс продукта: сценарии, прототипы и дизайн-систему. Связывает решения с метриками и целями бизнеса.",
+  webdesigner:
+    "Проектирует веб-страницы и интерфейсы: структуру, сценарии и визуальный слой. Учитывает адаптивность и собирает дизайн-систему.",
+};
+
+/** Короткие подписи кнопки подтверждения: роль вместо общего «Выбрать профессию». */
+const CONFIRM_ROLE_LABELS: Readonly<Record<string, string>> = {
+  "3ddesigner": "3D-дизайнера",
+  aidesigner: "AI native",
+  appdesign: "дизайн приложений",
+  artdir: "арт-директора",
+  game: "гейм-дизайнера",
+  graphic: "графический дизайн",
+  interior: "дизайн интерьеров",
+  motion: "моушн-дизайнера",
+  presentation: "дизайн презентаций",
+  product: "продуктовый дизайн",
+  uxresearch: "UX-исследователя",
+  uxui: "UX/UI",
+  webdesigner: "веб-дизайнера",
+};
+
+function firstSentence(text: string): string {
+  const trimmed = text.trim();
+  const match = trimmed.match(/^[^.!?]+[.!?]/u);
+  return (match?.[0] ?? trimmed).trim();
+}
+
+/**
+ * Текст предпросмотра. Для новых профессий без ручной подписи берём первое
+ * предложение канонического описания, а не обрезаем строку посреди мысли.
+ */
+export function buildProfessionPreviewSummary(
+  profession: Pick<ContentProfession, "slug" | "description">,
+): string {
+  const curated = PREVIEW_SUMMARIES[profession.slug]?.trim();
+  return curated || firstSentence(profession.description);
+}
+
+export interface ProfessionConfirmCopy {
+  /** Видимая подпись кнопки: «Выбрать UX/UI». */
+  label: string;
+  /** Доступное название: подпись и полное название профессии. */
+  ariaLabel: string;
+}
+
+export function buildProfessionConfirmCopy(
+  profession: Pick<ContentProfession, "slug" | "title">,
+): ProfessionConfirmCopy {
+  const role = CONFIRM_ROLE_LABELS[profession.slug] ?? profession.title;
+  const label = `Выбрать ${role}`;
+  return { label, ariaLabel: `${label} — ${profession.title}` };
 }
 
 export interface OnboardingAvailabilityGroup {
@@ -223,6 +309,7 @@ export function buildProfessionPreview(
 ): OnboardingProfessionPreview {
   const nodes = orderedCompetencies(profession);
   const edges = linkedEdges(nodes);
+  const previewDescription = buildProfessionPreviewSummary(profession);
   const byId = new Map(nodes.map((node) => [node.id, node]));
   const children = new Map<string, string[]>();
   for (const edge of edges) {
@@ -239,6 +326,7 @@ export function buildProfessionPreview(
       slug: profession.slug,
       title: profession.title,
       description: profession.description,
+      previewDescription,
       graph: makeGraph("fork", nodes, [root.id, ...childIds], forkEdges),
     };
   }
@@ -251,6 +339,7 @@ export function buildProfessionPreview(
         slug: profession.slug,
         title: profession.title,
         description: profession.description,
+        previewDescription,
         graph: makeGraph(
           "chain",
           nodes,
@@ -270,6 +359,7 @@ export function buildProfessionPreview(
       slug: profession.slug,
       title: profession.title,
       description: profession.description,
+      previewDescription,
       graph: makeGraph("pair", nodes, [firstEdge.from, firstEdge.to], [firstEdge]),
     };
   }
@@ -279,6 +369,7 @@ export function buildProfessionPreview(
       slug: profession.slug,
       title: profession.title,
       description: profession.description,
+      previewDescription,
       graph: makeGraph("list", nodes, nodes.slice(0, 3).map((node) => node.id), []),
     };
   }
@@ -287,6 +378,7 @@ export function buildProfessionPreview(
     slug: profession.slug,
     title: profession.title,
     description: profession.description,
+    previewDescription,
     graph: makeGraph("empty", [], [], []),
   };
 }

@@ -139,14 +139,36 @@ export function readMatrixDraft(): MatrixDraft | null {
 /** Последняя оценка для конкретной профессии (и грейда, если он известен). */
 export function readMatrixDraftFor(professionSlug: string, gradeCode?: string): MatrixDraft | null {
   const latest = readMatrixDraft();
-  if (
+  const fromLatest =
     latest &&
     latest.professionSlug === professionSlug &&
     (gradeCode === undefined || latest.gradeCode === gradeCode)
-  ) {
-    return latest;
-  }
-  return pickDraftFromHistory(readHistory(), professionSlug, gradeCode);
+      ? latest
+      : null;
+  const fromHistory = pickDraftFromHistory(readHistory(), professionSlug, gradeCode);
+  if (!fromLatest) return fromHistory;
+  if (!fromHistory) return fromLatest;
+  return timeOf(fromHistory) > timeOf(fromLatest) ? fromHistory : fromLatest;
+}
+
+export interface GuestMatrixDraft {
+  draft: MatrixDraft | null;
+  stale: boolean;
+}
+
+/**
+ * Гостевой черновик точной пары «профессия + грейд»: совместимый можно
+ * переносить в форму, несовместимый только включает предупреждение.
+ */
+export function resolveGuestMatrixDraft(
+  professionSlug: string,
+  gradeCode: string,
+  contentVersion: string,
+): GuestMatrixDraft {
+  const draft = readMatrixDraftFor(professionSlug, gradeCode);
+  if (!draft) return { draft: null, stale: false };
+  if (!isMatrixDraftCompatible(draft, contentVersion)) return { draft: null, stale: true };
+  return { draft, stale: false };
 }
 
 /** Все сохранённые в браузере оценки, свежие сверху. */

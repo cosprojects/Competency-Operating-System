@@ -17,8 +17,7 @@ import {
   groupAssessmentRows,
 } from "@/lib/assessment-order";
 import {
-  isMatrixDraftCompatible,
-  readMatrixDraft,
+  resolveGuestMatrixDraft,
   writeMatrixDraft,
 } from "@/lib/matrix-draft";
 import { rememberFocus } from "@/lib/focus-client";
@@ -81,15 +80,7 @@ export function MatrixForm({
       setStaleDraft(false);
       return;
     }
-    const draft = readMatrixDraft();
-    setStaleDraft(
-      Boolean(
-        draft &&
-          draft.professionSlug === professionSlug &&
-          draft.gradeCode === gradeCode &&
-          !isMatrixDraftCompatible(draft, contentVersion),
-      ),
-    );
+    setStaleDraft(resolveGuestMatrixDraft(professionSlug, gradeCode, contentVersion).stale);
   }, [isAuthed, professionSlug, gradeCode, contentVersion]);
 
   const groups = useMemo(() => {
@@ -99,13 +90,7 @@ export function MatrixForm({
   const { levels, answer, ready, status, clearProgress } = useAssessment(
     storageKey, ids, initialLevels, baseline, () => {
       if (isAuthed) return null;
-      const draft = readMatrixDraft();
-      return draft &&
-        draft.professionSlug === professionSlug &&
-        draft.gradeCode === gradeCode &&
-        isMatrixDraftCompatible(draft, contentVersion)
-        ? draft
-        : null;
+      return resolveGuestMatrixDraft(professionSlug, gradeCode, contentVersion).draft;
     },
   );
   const complete = ids.length > 0 && ids.every(id => levels[id] !== undefined);

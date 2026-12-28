@@ -3,7 +3,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Answers } from "@/lib/assessment";
-import { nextMissing, parseProgress } from "@/lib/assessment";
+import { nextMissing, parseProgress, restoreAssessmentLevels } from "@/lib/assessment";
 
 export interface UseAssessmentResult {
   levels: Answers;
@@ -66,7 +66,7 @@ export function useAssessment(
     const since = Math.max(baseline, Date.parse(completed?.savedAt ?? "") || 0);
     const parsed = parseProgress(safeGetItem(storageKey), ids, since);
     const previous = completed?.levels ?? initial;
-    const restored = Object.fromEntries(ids.map(id => [id, parsed?.[id] ?? previous[id]]));
+    const restored = restoreAssessmentLevels(ids, parsed, previous);
     levelsRef.current = restored;
     setLevels(restored);
     if (parsed) setStatus(STATUS_RESTORED);
@@ -115,13 +115,60 @@ function prefersReducedMotion(): boolean {
   }
 }
 
-function focusArticle(id: string): void {
+function stickyTopInset(): number {
+  const bar = document.querySelector<HTMLElement>(".assessment-bar");
+  if (!bar) return 16;
+  const style = window.getComputedStyle(bar);
+  if (style.position !== "sticky" && style.position !== "fixed") return 16;
+  const top = Number.parseFloat(style.top) || 0;
+  return top + bar.getBoundingClientRect().height + 16;
+}
+
+function bottomNavInset(): number {
+  const nav = document.querySelector<HTMLElement>(".mobile-nav-bar");
+  if (!nav) return 16;
+  const style = window.getComputedStyle(nav);
+  const rect = nav.getBoundingClientRect();
+  if ((style.position !== "fixed" && style.position !== "sticky") || rect.height <= 0) return 16;
+  return rect.height + 16;
+}
+
+/**
+ * Фокусирует первый незаполненный вопрос и ставит его в видимую область
+ * между закреплённой панелью прогресса и мобильной навигацией.
+ */
+export function focusAssessmentQuestion(id: string): void {
   const target = document.getElementById(`assessment-${id}`);
   if (target === null) return;
   target.focus({ preventScroll: true });
   const reduce = prefersReducedMotion();
-  if (typeof target.scrollIntoView === "function") {
-    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  const topInset = stickyTopInset();
+  const bottomInset = bottomNavInset();
+  const viewport = window.innerHeight;
+  const available = Math.max(0, viewport - topInset - bottomInset);
+  const rect = target.getBoundingClientRect();
+  const targetTop = window.scrollY + rect.top;
+  const desired =
+    rect.height <= available
+      ? targetTop - topInset - Math.max(0, (available - rect.height) / 2)
+      : targetTop - topInset;
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - viewport);
+  window.scrollTo({
+    top: Math.min(Math.max(0, desired), maxScroll),
+    behavior: reduce ? "auto" : "smooth",
+  });
+}
+
+/** Все ответы уже есть, но оценка не отправлена — ведём к завершению. */
+export function focusAssessmentCompletion(): void {
+  const button = document.querySelector<HTMLButtonElement>(
+    '.assessment-bar__btn[type="submit"]',
+  );
+  if (!button) return;
+  button.focus({ preventScroll: true });
+  const reduce = prefersReducedMotion();
+  if (typeof button.scrollIntoView === "function") {
+    button.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
   }
 }
 
@@ -147,7 +194,7 @@ export function AssessmentBar({ ids, levels, status, showAll, busy }: Assessment
     // Focus after parent switches to the all tab and renders.
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
-        focusArticle(next);
+        focusAssessmentQuestion(next);
       });
     });
   }, [busy, ids, levels, showAll]);

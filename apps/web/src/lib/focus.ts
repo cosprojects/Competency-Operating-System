@@ -14,3 +14,21 @@ export function focusRows<T extends { id: string }>(rows: T[], focus: unknown): 
     focusedId: focus,
   };
 }
+
+/**
+ * Явно разделяет два входа в анкету.
+ *
+ * `resume` — продолжение прерванной оценки: строки не переставляются, фокус
+ * не получает подпись перехода со схемы. Без `resume` сохраняется прежний
+ * сценарий `focus` для обратной совместимости существующих ссылок.
+ */
+export function resolveAssessmentEntry<T extends { id: string }>(
+  rows: T[],
+  input: { focus?: unknown; resume?: boolean },
+): { rows: T[]; focusedId: string | undefined; resume: boolean } {
+  if (input.resume) {
+    return { rows, focusedId: undefined, resume: true };
+  }
+  const focused = focusRows(rows, input.focus);
+  return { ...focused, resume: false };
+}

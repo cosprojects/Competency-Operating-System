@@ -64,6 +64,8 @@ export const studyStatusSchema = z.object({
 export const matrixSchema = z.object({
   professionSlug: z.string().trim().min(1).max(100),
   gradeCode: z.string().trim().min(1).max(50),
+  /** Версия требований, по которой человек отвечал. Без неё запись несовместима. */
+  contentVersion: z.string().trim().min(1).max(500).optional(),
   levels: z.record(z.number().int().min(0).max(4)),
 });
 

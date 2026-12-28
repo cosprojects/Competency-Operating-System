@@ -7,6 +7,23 @@ import styles from "./AxionaHero3D.module.css";
 type AxionaHeroModule = typeof import("@/vendor/axiona-hero/axiona-hero.esm.js");
 
 /**
+ * Проверяем контекст до загрузки three.js: при выключенном WebGL остаётся
+ * постер без ошибок рендера в консоли. Пробный контекст сразу отпускаем.
+ */
+function supportsWebGL(): boolean {
+  if (typeof document === "undefined") return false;
+  try {
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
+    if (!context) return false;
+    context.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Реалтайм 3D-фигура героя главной (WebGL, three.js).
  *
  * Заменяет фоновое видео: тот же силуэт и свет, но сцена живая — сфера
@@ -19,9 +36,16 @@ type AxionaHeroModule = typeof import("@/vendor/axiona-hero/axiona-hero.esm.js")
 export function AxionaHero3D({
   className,
   theme = "light",
+  variant = "hero",
 }: {
   className?: string;
   theme?: "light" | "dark";
+  /**
+   * `hero` — прежняя абсолютная фигура на главной.
+   * `onboarding` — фигура в потоке приветствия: сохраняет пропорции и на
+   * телефоне показывает статичный постер, не поднимая WebGL.
+   */
+  variant?: "hero" | "onboarding";
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
 
@@ -31,6 +55,10 @@ export function AxionaHero3D({
     // На экранах ≤1280px сцену не поднимаем: там фигура скрыта (CSS модуля),
     // а WebGL не должен отнимать кадры у прокрутки.
     if (window.matchMedia("(max-width: 1280px)").matches) return;
+    // При reduced motion достаточно фирменного постера: без анимации,
+    // без WebGL-контекста и без лишней работы в кадре.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!supportsWebGL()) return;
 
     let disposed = false;
     let hero: import("@/vendor/axiona-hero/axiona-hero.esm.js").AxionaHeroInstance | null = null;
@@ -93,7 +121,13 @@ export function AxionaHero3D({
     };
   }, [theme]);
 
-  const classes = className ? `${styles.figure} ${className}` : styles.figure;
+  const classes = [
+    styles.figure,
+    variant === "onboarding" ? styles.onboarding : "",
+    className ?? "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return <div ref={hostRef} className={classes} aria-hidden="true" />;
 }

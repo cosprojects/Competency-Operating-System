@@ -117,6 +117,15 @@ export function IconCheckCircle({ className }: { className?: string }) {
   );
 }
 
+// Простая галочка для выбранной строки списка.
+export function IconCheck({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+      <path d="m5 12 4.5 4.5L19 7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor" />
+    </svg>
+  );
+}
+
 export function IconAddSquare({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
@@ -544,6 +553,17 @@ export function IconGamepad({ className }: { className?: string }) {
       <path d="M8 11v4M6 13h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       <circle cx="16" cy="12" r="1" fill="currentColor" />
       <circle cx="18" cy="14" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Информация о продукте — пункт «Об AXIONA». */
+export function IconInfo({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M12 11v5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="12" cy="8" r="1" fill="currentColor" />
     </svg>
   );
 }

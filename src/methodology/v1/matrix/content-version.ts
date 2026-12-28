@@ -21,3 +21,21 @@ export function matrixContentVersionOf(parts: MatrixContentVersionParts): string
     ...parts.gradeVersions,
   ].join("+");
 }
+
+/**
+ * Совместимость сохранённой самооценки с текущими требованиями.
+ *
+ * Единственное правило для всех поверхностей: версия должна быть известна и
+ * точно совпадать с текущей. Запись без версии не считается совместимой —
+ * иначе старые ответы автоматически получают статус актуальных.
+ */
+export function isMatrixContentVersionCompatible(
+  savedVersion: string | null | undefined,
+  currentVersion: string,
+): boolean {
+  return (
+    typeof savedVersion === "string" &&
+    savedVersion.length > 0 &&
+    savedVersion === currentVersion
+  );
+}

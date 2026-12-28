@@ -13,6 +13,8 @@ interface BaseProps {
   children: ReactNode;
   /** Для доступности, когда подпись — иконка. */
   ariaLabel?: string;
+  disabled?: boolean;
+  ariaBusy?: boolean;
 }
 
 type PrimaryCtaProps =
@@ -54,7 +56,7 @@ function applyTone(element: HTMLElement): void {
  * `prefers-reduced-motion` слой просто не двигается (центр, без слежения).
  */
 export function PrimaryCta(props: PrimaryCtaProps) {
-  const { className, children, ariaLabel, onClick } = props;
+  const { className, children, ariaLabel, onClick, disabled = false, ariaBusy } = props;
   const href = "href" in props ? props.href : undefined;
   const type = "type" in props && props.type ? props.type : "button";
 
@@ -162,7 +164,14 @@ export function PrimaryCta(props: PrimaryCtaProps) {
       <Link
         {...shared}
         href={href}
-        onClick={onClick}
+        aria-disabled={disabled || undefined}
+        onClick={(event) => {
+          if (disabled) {
+            event.preventDefault();
+            return;
+          }
+          onClick?.();
+        }}
         ref={(element) => {
           elementRef.current = element;
         }}
@@ -176,6 +185,8 @@ export function PrimaryCta(props: PrimaryCtaProps) {
     <button
       {...shared}
       type={type}
+      disabled={disabled}
+      aria-busy={ariaBusy || undefined}
       onClick={onClick}
       ref={(element) => {
         elementRef.current = element;

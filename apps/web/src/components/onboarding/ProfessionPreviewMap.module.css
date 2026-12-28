@@ -1,0 +1,241 @@
+.root {
+  width: 100%;
+}
+
+.caption {
+  margin: 0 0 14px;
+  color: #132238;
+  font-size: 16px;
+  font-weight: 540;
+  line-height: 1.35;
+  letter-spacing: -0.18px;
+}
+
+.figure {
+  margin: 0;
+}
+
+.nodes {
+  min-height: 188px;
+}
+
+.node {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #dfe5ef;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(19, 34, 56, 0.06);
+  color: #132238;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.18px;
+  text-align: center;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+
+.fork {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.forkRoot {
+  position: relative;
+  width: min(100%, 280px);
+  min-height: 52px;
+}
+
+.forkRoot::after,
+.childNode::before,
+.chainNode:not(:first-child)::before,
+.chainNode:not(:last-child)::after {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4f46e5;
+  content: "";
+}
+
+.forkRoot::after {
+  bottom: -4px;
+  left: calc(50% - 4px);
+}
+
+.forkBranch {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.forkLines {
+  display: block;
+  width: 100%;
+  height: 30px;
+}
+
+.forkChildren {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 10px;
+}
+
+.childNode {
+  position: relative;
+  min-height: 62px;
+}
+
+.childNode::before {
+  top: -4px;
+  left: calc(50% - 4px);
+}
+
+.chainLine {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: 24px;
+  margin: 0 auto;
+}
+
+.chainLine path,
+.forkLines path {
+  fill: none;
+  stroke: #9089fa;
+  stroke-width: 1.5;
+}
+
+.chain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chainNode {
+  position: relative;
+  width: min(100%, 420px);
+  min-height: 46px;
+}
+
+.chainNode:not(:first-child)::before {
+  top: -4px;
+  left: calc(50% - 4px);
+}
+
+.chainNode:not(:last-child)::after {
+  bottom: -4px;
+  left: calc(50% - 4px);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.list .node {
+  min-height: 44px;
+}
+
+.fallbackNote {
+  margin: 12px 0 0;
+  color: #586982;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.empty {
+  margin: 0;
+  color: #586982;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1199px) and (max-height: 820px) {
+  .caption {
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .node {
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .forkRoot {
+    min-height: 38px;
+  }
+
+  .childNode {
+    min-height: 46px;
+  }
+
+  .chainNode {
+    min-height: 38px;
+  }
+
+  .forkLines {
+    height: 20px;
+  }
+
+  .chainLine {
+    height: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .caption {
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  .nodes {
+    min-height: 0;
+  }
+
+  .node {
+    min-height: 38px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .forkRoot {
+    width: min(100%, 210px);
+    min-height: 38px;
+  }
+
+  .forkBranch {
+    max-width: none;
+  }
+
+  .forkChildren {
+    column-gap: 8px;
+  }
+
+  .childNode {
+    min-height: 46px;
+  }
+
+  .chainNode {
+    width: 100%;
+    min-height: 38px;
+  }
+
+  .forkLines {
+    height: 20px;
+  }
+
+  .chainLine {
+    height: 18px;
+  }
+}

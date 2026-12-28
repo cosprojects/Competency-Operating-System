@@ -3,7 +3,7 @@ import { ProfessionCanvas } from "@/components/canvas/ProfessionCanvas";
 import type { CanvasCompetency, CanvasProfession, CompetencyStates, ItemStates } from "@/components/canvas/types";
 import { JsonLd } from "@/components/JsonLd";
 import { ViewEvent } from "@/components/ViewEvent";
-import { getMatrixGrades, getMatrixCompetency } from "@/lib/matrix";
+import { getMatrixGrades, getMatrixCompetency, matrixContentVersion } from "@/lib/matrix";
 import { getLatestMatrix } from "@/lib/matrix-server";
 import { getCurrentUser } from "@/lib/auth";
 import { getProfessionMarketBlock } from "@/lib/market";
@@ -190,6 +190,7 @@ export async function ProfessionView({
         initialView={initialView}
         matrixGrades={matrixGrades}
         snapshot={snapshot}
+        contentVersion={matrixContentVersion}
         market={market}
         prevProfession={prevProfession}
         nextProfession={nextProfession}

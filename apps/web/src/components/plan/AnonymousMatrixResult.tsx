@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MatrixResult, type MatrixResultData } from "@/components/plan/MatrixResult";
 import { PlanStepper } from "@/components/plan/PlanStepper";
-import { readMatrixDraft } from "@/lib/matrix-draft";
+import { readMatrixDraft, readMatrixDraftFor } from "@/lib/matrix-draft";
 import type { MatrixPreview, MatrixSummary } from "@/lib/matrix";
 import type { MarketLookup } from "@/lib/market";
 
 type Preview = MatrixPreview & {
-  summary: MatrixSummary;
+  summary: MatrixSummary | null;
   market: MarketLookup | null;
   marketStatus: "ready" | "demo" | "empty";
 };
@@ -18,19 +18,26 @@ type State =
   | { status: "loading" }
   | { status: "empty" }
   | { status: "error" }
-  | { status: "ready"; preview: Preview };
+  | { status: "ready"; preview: Preview; savedAt: string };
 
 /**
  * Результат матрицы без аккаунта.
  *
  * Уровни лежат в localStorage, сводку считает сервер (`POST /api/matrix/preview`).
  * В БД ничего не пишется; «Добавить к изучению» ведёт к регистрации.
+ * Профессия и грейд выбирают нужный черновик из гостевой истории.
  */
-export function AnonymousMatrixResult() {
+export function AnonymousMatrixResult({
+  profession,
+  grade,
+}: {
+  profession?: string;
+  grade?: string;
+} = {}) {
   const [state, setState] = useState<State>({ status: "loading" });
 
   useEffect(() => {
-    const draft = readMatrixDraft();
+    const draft = profession ? readMatrixDraftFor(profession, grade) : readMatrixDraft();
     if (!draft) {
       setState({ status: "empty" });
       return;
@@ -43,6 +50,7 @@ export function AnonymousMatrixResult() {
         professionSlug: draft.professionSlug,
         gradeCode: draft.gradeCode,
         levels: draft.levels,
+        ...(draft.contentVersion ? { contentVersion: draft.contentVersion } : {}),
       }),
     })
       .then(async (response) => {
@@ -50,7 +58,7 @@ export function AnonymousMatrixResult() {
         return (await response.json()) as Preview;
       })
       .then((preview) => {
-        if (!cancelled) setState({ status: "ready", preview });
+        if (!cancelled) setState({ status: "ready", preview, savedAt: draft.savedAt });
       })
       .catch(() => {
         if (!cancelled) setState({ status: "error" });
@@ -58,7 +66,7 @@ export function AnonymousMatrixResult() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [profession, grade]);
 
   if (state.status === "loading") {
     return <p className="plan-empty">Собираем матрицу…</p>;
@@ -90,7 +98,8 @@ export function AnonymousMatrixResult() {
     grade: data.grade,
     rows: data.rows,
     levels: data.levels,
-    stale: false,
+    stale: data.stale,
+    createdAt: state.savedAt,
   };
   const professionHref = `/plan/grade?profession=${data.profession.slug}&grade=${data.grade.code}`;
 

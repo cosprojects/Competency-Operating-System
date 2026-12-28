@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { SearchGroup } from "@/components/ProfessionSearch";
 import { ProfessionSearch } from "@/components/ProfessionSearch";
 import { getCurrentUser } from "@/lib/auth";
+import { readFocus } from "@/lib/focus-server";
 import { competencySearchText, getProfessionGroups, getProfessions, pluralWord, professionSphere } from "@/lib/content";
 import { compactSearchText } from "@/lib/search-index";
 import { sphereBadgeStyle } from "@/lib/spheres";
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 
 export default async function ProfessionsPage() {
   const user = await getCurrentUser();
+  const focus = await readFocus(user);
   let savedSlugs: string[] = [];
   if (user) {
     const favorites = await getDb().favorite.findMany({
@@ -68,6 +70,7 @@ export default async function ProfessionsPage() {
         groups={groups}
         viewer={user ? { email: user.email } : null}
         savedSlugs={savedSlugs}
+        currentSlug={focus?.professionSlug}
       />
     </>
   );

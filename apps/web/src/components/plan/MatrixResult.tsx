@@ -11,6 +11,7 @@ export interface MatrixResultData {
   rows: MatrixRow[];
   levels: Record<string, MatrixLevel>;
   stale: boolean;
+  createdAt?: Date | string;
 }
 
 export function MatrixResult({
@@ -22,7 +23,7 @@ export function MatrixResult({
   anonymous = false,
 }: {
   latest: MatrixResultData;
-  summary: MatrixSummary;
+  summary: MatrixSummary | null;
   study: Record<string, StudyProgress>;
   /** Рынок P0 для профессии; null — профессия вне P0 или данных мало. */
   market?: MarketLookup | null;
@@ -32,6 +33,11 @@ export function MatrixResult({
   anonymous?: boolean;
 }) {
   const reassessHref = `/plan/assess?profession=${latest.profession.slug}&grade=${latest.grade.code}`;
+  const created = latest.createdAt ? new Date(latest.createdAt) : null;
+  const createdLabel =
+    created && !Number.isNaN(created.getTime())
+      ? created.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })
+      : null;
 
   return (
     <div className="plan-result">
@@ -40,16 +46,32 @@ export function MatrixResult({
           <div>
             <p className="mx-role">{latest.profession.title} · Грейд «{latest.grade.title}»</p>
             <h1>Твоя матрица</h1>
+            {createdLabel ? <p className="mx-date">Оценка от {createdLabel}</p> : null}
           </div>
-          <Link className="button secondary small" href={reassessHref}>Переоценить</Link>
+          {!latest.stale ? (
+            <Link className="button secondary small" href={reassessHref}>Переоценить</Link>
+          ) : null}
         </div>
-        <p className="mx-summary">По самооценке закрыто <strong>{summary.met} из {summary.total}</strong> требований.</p>
-        {latest.stale && <p className="plan-warning">Требования изменились. Пройди самооценку заново, чтобы обновить матрицу.</p>}
+        {!latest.stale && summary ? (
+          <p className="mx-summary">По самооценке закрыто <strong>{summary.met} из {summary.total}</strong> требований.</p>
+        ) : null}
       </header>
-      <ResultExplorer rows={latest.rows} levels={latest.levels} slug={latest.profession.slug}
-        study={study} market={latest.stale || marketStatus === "empty" ? null : market}
-        demo={marketStatus === "demo"} anonymous={anonymous} />
-      {anonymous && <p className="mx-account">
+      {latest.stale ? (
+        <section aria-label="Нужна переоценка">
+          <p className="plan-warning">
+            Требования изменились. Уровни не переносим автоматически, поэтому прежний счёт
+            и рекомендации не показываем. Пройди самооценку заново — прошлая оценка сохранится.
+          </p>
+          <div className="plan-actions">
+            <Link className="button" href={reassessHref}>Обновить оценку</Link>
+          </div>
+        </section>
+      ) : (
+        <ResultExplorer rows={latest.rows} levels={latest.levels} slug={latest.profession.slug}
+          study={study} market={marketStatus === "empty" ? null : market}
+          demo={marketStatus === "demo"} anonymous={anonymous} />
+      )}
+      {anonymous && !latest.stale && <p className="mx-account">
         Матрица сохранена в этом браузере. <Link href="/register?returnTo=%2Fplan%2Fresult">Создать аккаунт</Link>, чтобы продолжить на другом устройстве.
       </p>}
       <Link href="/plan">← К плану</Link>

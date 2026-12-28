@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { rateLimit, requestIpHash, sameOrigin } from "@/lib/auth";
+import { isMatrixContentVersionCompatible } from "@/lib/matrix-compat";
 import {
   getMatrixGrade,
   getMatrixProfession,
@@ -45,6 +46,10 @@ export async function POST(request: Request) {
   }
 
   const rows = getMatrixRows(professionSlug, gradeCode);
+  const stale = !isMatrixContentVersionCompatible(
+    parsed.data.contentVersion,
+    matrixContentVersion,
+  );
   const levels: Record<string, MatrixLevel> = {};
   for (const row of rows) {
     const value = parsed.data.levels[row.id];
@@ -54,6 +59,7 @@ export async function POST(request: Request) {
   const titles = Object.fromEntries(rows.map((row) => [row.id, row.title]));
   const preview: MatrixPreview = {
     contentVersion: matrixContentVersion,
+    stale,
     profession,
     grade,
     rows,
@@ -61,8 +67,9 @@ export async function POST(request: Request) {
   };
   return NextResponse.json({
     ...preview,
-    summary: summarizeMatrix(grade.requirements, levels, titles),
-    market: getProfessionMarketLookup(professionSlug),
-    marketStatus: activeMarketSnapshot().status,
+    // Для несовместимой оценки не считаем текущие разрывы и не подмешиваем рынок.
+    summary: stale ? null : summarizeMatrix(grade.requirements, levels, titles),
+    market: stale ? null : getProfessionMarketLookup(professionSlug),
+    marketStatus: stale ? "empty" : activeMarketSnapshot().status,
   });
 }

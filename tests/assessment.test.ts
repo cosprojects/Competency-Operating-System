@@ -1,7 +1,12 @@
 // tests/assessment.test.ts
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { nextMissing, parseProgress, progressKey } from "../apps/web/src/lib/assessment.ts";
+import {
+  nextMissing,
+  parseProgress,
+  progressKey,
+  restoreAssessmentLevels,
+} from "../apps/web/src/lib/assessment.ts";
 
 
 test("progressKey: encodes parts collision-free", () => {
@@ -75,4 +80,45 @@ test('nextMissing all complete returns undefined', () => {
 test('nextMissing missing cursor and unknown cursor', () => {
   assert.equal(nextMissing(ids, {}, null), 'a');
   assert.equal(nextMissing(ids, {}, 'nope'), 'a');
+});
+
+test('restoreAssessmentLevels: новый прогресс не смешивается с прошлой матрицей', () => {
+  const previous = { a: 4, b: 4, c: 4 };
+  assert.deepEqual(restoreAssessmentLevels(ids, { a: 1, c: 0 }, previous), {
+    a: 1,
+    b: undefined,
+    c: 0,
+  });
+});
+
+test('restoreAssessmentLevels: без нового прогресса используется прошлая матрица', () => {
+  assert.deepEqual(restoreAssessmentLevels(ids, null, { a: 3, c: 0 }), {
+    a: 3,
+    b: undefined,
+    c: 0,
+  });
+});
+
+test('более свежий незавершённый прогресс важнее завершённого черновика', () => {
+  const draftSavedAt = Date.parse('2026-12-28T10:00:00.000Z');
+  const newer = JSON.stringify({
+    savedAt: draftSavedAt + 1000,
+    levels: { a: 0, b: 1 },
+  });
+  const older = JSON.stringify({
+    savedAt: draftSavedAt - 1000,
+    levels: { a: 4, b: 4 },
+  });
+  const completed = { a: 2, b: 2, c: 0 };
+
+  assert.deepEqual(parseProgress(newer, ids, draftSavedAt), { a: 0, b: 1 });
+  assert.equal(parseProgress(older, ids, draftSavedAt), null);
+  assert.deepEqual(
+    restoreAssessmentLevels(ids, parseProgress(newer, ids, draftSavedAt), completed),
+    { a: 0, b: 1, c: undefined },
+  );
+  assert.deepEqual(
+    restoreAssessmentLevels(ids, parseProgress(older, ids, draftSavedAt), completed),
+    completed,
+  );
 });

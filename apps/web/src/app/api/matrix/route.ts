@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getCurrentUser, rateLimit, sameOrigin } from "@/lib/auth";
 import { trackServerEvent } from "@/lib/analytics";
 import { getDb } from "@/lib/db";
+import { isMatrixContentVersionCompatible } from "@/lib/matrix-compat";
 import {
   getMatrixGrade,
   getMatrixProfession,
@@ -9,6 +10,7 @@ import {
   matrixContentVersion,
 } from "@/lib/matrix";
 import { matrixSchema } from "@/lib/validation";
+import { setFocusCookie } from "@/lib/focus-server";
 
 /** MVP «План»: сохранить снимок самооценки матрицы. */
 export async function POST(request: Request) {
@@ -30,7 +32,20 @@ export async function POST(request: Request) {
   const parsed = matrixSchema.safeParse(payload);
   if (!parsed.success) return NextResponse.json({ error: "Некорректная матрица" }, { status: 400 });
 
-  const { professionSlug, gradeCode, levels } = parsed.data;
+  const { professionSlug, gradeCode, levels, contentVersion } = parsed.data;
+
+  // Сохраняем только оценку, которая отвечена на текущую версию требований.
+  // Старый гостевой черновик без версии или с чужой версией не получает
+  // статус актуального автоматически.
+  if (!isMatrixContentVersionCompatible(contentVersion, matrixContentVersion)) {
+    return NextResponse.json(
+      {
+        error:
+          "Требования изменились, поэтому оценка не сохранилась. Пройди самооценку заново — прошлые записи остались.",
+      },
+      { status: 409 },
+    );
+  }
   const profession = getMatrixProfession(professionSlug);
   const grade = getMatrixGrade(professionSlug, gradeCode);
   if (!profession || !grade) {
@@ -60,6 +75,22 @@ export async function POST(request: Request) {
       contentVersion: matrixContentVersion,
     },
   });
+
+  // Сохранённая оценка делает пару «профессия + грейд» текущим фокусом.
+  // Старые снимки не удаляем: история оценок остаётся в MatrixRun.
+  try {
+    await db.user.update({
+      where: { id: user.id },
+      data: { focusProfessionSlug: professionSlug, focusGradeCode: gradeCode },
+    });
+  } catch {
+    // Матрица уже сохранена; выбор в cookie не даст главной потерять контекст.
+  }
+  try {
+    await setFocusCookie({ professionSlug, gradeCode });
+  } catch {
+    // В аккаунте фокус уже сохранён в профиле; cookie — только ускоритель чтения.
+  }
 
   await trackServerEvent({
     name: "matrix_saved",

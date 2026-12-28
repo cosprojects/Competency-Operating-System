@@ -6,7 +6,8 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { IconCloseSquare } from "@/components/icons";
 import { ProfessionTile } from "@/components/ProfessionTile";
 import type { SearchProfession } from "@/components/ProfessionTile";
-import { matchesSearchTokens } from "@/lib/search-index";
+import { ProfessionChooser } from "@/components/home/ProfessionChooser";
+import { compactSearchText, matchesSearchTokens } from "@/lib/search-index";
 
 export type { SearchProfession } from "@/components/ProfessionTile";
 
@@ -16,19 +17,16 @@ export interface SearchGroup {
   professions: SearchProfession[];
 }
 
-function normalize(value: string): string {
-  return value.trim().toLowerCase().replaceAll("ё", "е");
-}
-
-
 export function ProfessionSearch({
   groups,
   viewer,
   savedSlugs,
+  currentSlug,
 }: {
   groups: SearchGroup[];
   viewer: { email: string } | null;
   savedSlugs: string[];
+  currentSlug?: string;
 }) {
   const router = useRouter();
   const saved = useMemo(() => new Set(savedSlugs), [savedSlugs]);
@@ -36,7 +34,7 @@ export function ProfessionSearch({
   // Фильтрация идёт по отложенному значению: поле ввода не ждёт пересчёта
   // списка и остаётся отзывчивым на каждом символе.
   const deferredQuery = useDeferredValue(query);
-  const normalized = normalize(deferredQuery);
+  const normalized = compactSearchText(deferredQuery);
 
   const visibleGroups = useMemo(
     () =>
@@ -84,6 +82,19 @@ export function ProfessionSearch({
       <div className="search-head" data-enter>
         <h1>Выбери направление</h1>
         <p>Открой профессию и посмотри, из каких компетенций она складывается — и какие материалы к ним есть.</p>
+        <div className="search-choose">
+          <ProfessionChooser
+            professions={groups.flatMap((group) =>
+              group.professions.map((profession) => ({
+                slug: profession.slug,
+                title: profession.title,
+                description: profession.description,
+              })),
+            )}
+            triggerLabel="Выбрать профессию"
+            currentSlug={currentSlug}
+          />
+        </div>
       </div>
 
       {visibleGroups.length === 0 ? (

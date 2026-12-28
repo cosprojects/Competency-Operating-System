@@ -1,5 +1,7 @@
+import { compareAssessments, type ActivityItem } from "./home-activity";
 import { getDb } from "./db";
 import { findCompetency } from "./content";
+import { isMatrixContentVersionCompatible } from "./matrix-compat";
 import {
   getMatrixGrade,
   getMatrixProfession,
@@ -50,14 +52,21 @@ function parseLevels(raw: string): Record<string, MatrixLevel> {
   }
 }
 
-/** Последняя матрица пользователя. */
-export async function getLatestMatrix(userId: string): Promise<LatestMatrix | null> {
-  const db = getDb();
-  const run = await db.matrixRun.findFirst({
-    where: { userId },
-    orderBy: { createdAt: "desc" },
-  });
-  if (!run) return null;
+export interface MatrixFilter {
+  professionSlug?: string;
+  gradeCode?: string;
+}
+
+type MatrixRunRecord = {
+  id: string;
+  professionSlug: string;
+  gradeCode: string;
+  levelsJson: string;
+  contentVersion: string;
+  createdAt: Date;
+};
+
+function toLatestMatrix(run: MatrixRunRecord): LatestMatrix | null {
   const profession = getMatrixProfession(run.professionSlug);
   const grade = getMatrixGrade(run.professionSlug, run.gradeCode);
   if (!profession || !grade) return null;
@@ -68,8 +77,87 @@ export async function getLatestMatrix(userId: string): Promise<LatestMatrix | nu
     grade,
     rows: getMatrixRows(run.professionSlug, run.gradeCode),
     levels: parseLevels(run.levelsJson),
-    stale: run.contentVersion !== matrixContentVersion,
+    stale: !isMatrixContentVersionCompatible(run.contentVersion, matrixContentVersion),
   };
+}
+
+/**
+ * Последняя матрица пользователя.
+ *
+ * Без фильтра — как раньше, последняя по всем профессиям. С фильтром
+ * возвращает только совместимую пару: главная не показывает уровни одной
+ * профессии под требованиями другой.
+ */
+export async function getLatestMatrix(
+  userId: string,
+  filter: MatrixFilter = {},
+): Promise<LatestMatrix | null> {
+  const db = getDb();
+  const where: { userId: string; professionSlug?: string; gradeCode?: string } = { userId };
+  if (filter.professionSlug) where.professionSlug = filter.professionSlug;
+  if (filter.gradeCode) where.gradeCode = filter.gradeCode;
+  const run = await db.matrixRun.findFirst({
+    where,
+    orderBy: { createdAt: "desc" },
+  });
+  return run ? toLatestMatrix(run) : null;
+}
+
+/** Конкретная оценка пользователя — для истории и прямых ссылок. */
+export async function getMatrixRun(userId: string, runId: string): Promise<LatestMatrix | null> {
+  const db = getDb();
+  const run = await db.matrixRun.findFirst({ where: { id: runId, userId } });
+  return run ? toLatestMatrix(run) : null;
+}
+
+export interface MatrixHistoryEntry {
+  comparison?: ActivityItem["comparison"];
+  id: string;
+  createdAt: Date;
+  profession: { slug: string; title: string };
+  grade: { code: string; title: string };
+  answered: number;
+  met: number;
+  total: number;
+  stale: boolean;
+}
+
+/** История оценок: сохраняется при смене профессии, свежие сверху. */
+export async function listMatrixRuns(userId: string, limit = 20, filter: MatrixFilter = {}): Promise<MatrixHistoryEntry[]> {
+  const db = getDb();
+  const runs = await db.matrixRun.findMany({
+    where: { ...filter, userId },
+    orderBy: { createdAt: "desc" },
+    take: limit + 1,
+  });
+  const result: MatrixHistoryEntry[] = [];
+  for (const [index, run] of runs.slice(0, limit).entries()) {
+    const profession = getMatrixProfession(run.professionSlug);
+    const grade = getMatrixGrade(run.professionSlug, run.gradeCode);
+    if (!profession || !grade) continue;
+    const rows = getMatrixRows(run.professionSlug, run.gradeCode);
+    const levels = parseLevels(run.levelsJson);
+    const answered = rows.filter((row) => levels[row.id] !== undefined).length;
+    const met = rows.filter((row) => (levels[row.id] ?? 0) >= row.targetLevel).length;
+    const previous = runs.slice(index + 1).find(other =>
+      other.professionSlug === run.professionSlug && other.gradeCode === run.gradeCode);
+    const snapshot = (item: MatrixRunRecord) => ({
+      professionSlug: item.professionSlug, gradeCode: item.gradeCode, contentVersion: item.contentVersion,
+      savedAt: item.createdAt.toISOString(), levels: parseLevels(item.levelsJson),
+    });
+    result.push({
+      comparison: compareAssessments(rows, snapshot(run), previous && snapshot(previous), matrixContentVersion),
+      id: run.id,
+      createdAt: run.createdAt,
+      profession: { slug: profession.slug, title: profession.title },
+      grade: { code: grade.code, title: grade.title },
+      answered,
+      met,
+      total: rows.length,
+      stale: !isMatrixContentVersionCompatible(run.contentVersion, matrixContentVersion),
+    });
+  }
+  return result;
 }
 
 /** Прогресс изучения по компетенциям: отметки знаний/навыков и сохранение. */
@@ -131,8 +219,13 @@ export async function loadStudyProgress(
 export async function loadPlanContext(
   userId: string,
   competencyIds: string[],
+  /** Активная профессия: чужая матрица не подставляется в карточки. */
+  professionSlug?: string,
 ): Promise<Record<string, PlanContext>> {
-  const latest = await getLatestMatrix(userId);
+  const latest = await getLatestMatrix(
+    userId,
+    professionSlug ? { professionSlug } : {},
+  );
   if (!latest) return {};
   const result: Record<string, PlanContext> = {};
   for (const competencyId of competencyIds) {

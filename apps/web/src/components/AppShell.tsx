@@ -23,7 +23,7 @@ export function AppShell({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isHome = pathname === "/" || pathname === "/about";
   const isSearch = pathname === "/professions";
   const isCanvas = isCanvasPath(pathname);
   const isPlain =
@@ -35,6 +35,20 @@ export function AppShell({
   const isPlanHome = pathname === "/plan";
   const isWorkspace = pathname.startsWith("/admin");
   const isSecondary = !isHome && !isSearch && !isCanvas && !isPlain && !isWorkspace;
+
+  // Выбор профессии для первого визита — самостоятельный экран со своей
+  // спокойной шапкой. Рабочий рейл, мобильное меню и футер здесь не нужны.
+  if (pathname === "/choose-profession") {
+    return (
+      <>
+        <main className="app-main">
+          <div className="app-viewport">{children}</div>
+        </main>
+        <ToastHost />
+        <ButtonHoverLights />
+      </>
+    );
+  }
 
   return (
     <>

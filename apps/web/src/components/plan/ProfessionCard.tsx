@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { ComponentType } from "react";
+import { FocusLink } from "@/components/home/FocusLink";
 import { IconGamepad, IconHome } from "@/components/icons";
 import { IconLinearArrowRight, IconLinearBolt, IconLinearBox, IconLinearCrown, IconLinearGraph, IconLinearLayers, IconLinearMagic, IconLinearPalette, IconLinearRulerCrossPen, IconLinearPhone, IconLinearPresentation, IconLinearWeb } from "@/components/icons-library";
 import { matrixFamilyLabel, type MatrixProfession } from "@/lib/matrix";
@@ -31,7 +31,7 @@ export function ProfessionCard({
 }) {
   const Icon = PROFESSION_ICONS[profession.slug] ?? IconLinearLayers;
   return (
-    <Link className="plan-matrix-card" href={href}>
+    <FocusLink className="plan-matrix-card" href={href} professionSlug={profession.slug}>
       <span className="plan-matrix-card-badge">{matrixFamilyLabel(profession.family)}</span>
       <span className="plan-matrix-card-head">
         <Icon className="plan-matrix-card-icon" />
@@ -42,6 +42,6 @@ export function ProfessionCard({
         <span>Выбрать профессию</span>
         <IconLinearArrowRight />
       </span>
-    </Link>
+    </FocusLink>
   );
 }

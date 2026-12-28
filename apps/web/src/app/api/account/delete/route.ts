@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { clearSessionCookie, getCurrentUser, sameOrigin } from "@/lib/auth";
+import { clearFocusCookie } from "@/lib/focus-server";
 import { getDb } from "@/lib/db";
 
 export async function POST(request: Request) {
@@ -16,5 +17,6 @@ export async function POST(request: Request) {
     db.user.delete({ where: { id: user.id } }),
   ]);
   await clearSessionCookie();
+  await clearFocusCookie();
   return NextResponse.json({ ok: true });
 }

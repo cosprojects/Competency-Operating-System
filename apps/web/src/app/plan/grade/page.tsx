@@ -6,8 +6,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { PlanStepper } from "@/components/plan/PlanStepper";
 import { getCurrentUser } from "@/lib/auth";
+import { readFocus } from "@/lib/focus-server";
 import { getLatestMatrix } from "@/lib/matrix-server";
 import { getMatrixRows, getGradeHighlightRows, getMatrixGrades, getMatrixProfession } from "@/lib/matrix";
+import { assessmentHref } from "@/lib/assessment-links";
 import { NOINDEX_NOFOLLOW } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -29,14 +31,16 @@ export default async function PlanGradePage({
   const grades = getMatrixGrades(profession.slug);
   // Грейд из последней матрицы подставляем только своему аккаунту; без входа — просто выбор.
   const user = await getCurrentUser();
-  const latest = user ? await getLatestMatrix(user.id) : null;
-  const fallbackGrade =
-    latest && latest.profession.slug === profession.slug ? latest.grade.code : undefined;
+  const focusState = await readFocus(user);
+  const latest = user ? await getLatestMatrix(user.id, { professionSlug: profession.slug }) : null;
+  const focusGrade =
+    focusState?.professionSlug === profession.slug ? focusState.gradeCode : undefined;
+  const fallbackGrade = latest?.grade.code ?? focusGrade;
   const selectedCode = requestedGrade && grades.some((grade) => grade.code === requestedGrade)
     ? requestedGrade
     : fallbackGrade;
   const selected = selectedCode ? grades.find((grade) => grade.code === selectedCode) : undefined;
-  const focused = profession.slug === "uxui" && typeof focus === "string"
+  const focused = typeof focus === "string"
     ? grades.flatMap(g => getMatrixRows(profession.slug, g.code)).find(row => row.id === focus)
     : undefined;
   const target = selected?.requirements.find(row => row.competencyId === focused?.id);
@@ -53,7 +57,7 @@ export default async function PlanGradePage({
           компании грейды могут называться иначе.
         </p>
         {focused && <p className="demand-focus">
-          <Link href={`/professions/uxui/${encodeURIComponent(focused.id)}?layer=demand`}>← {focused.title}</Link>
+          <Link href={`/professions/${profession.slug}/${encodeURIComponent(focused.id)}?layer=demand`}>← {focused.title}</Link>
           {selected && (target ? ` · Цель для этого грейда — ${target.targetLevel} из 4` : " · В требования этого грейда не входит")}
         </p>}
         <Link className="plan-back" href="/plan/start">
@@ -110,7 +114,11 @@ export default async function PlanGradePage({
               </div>
               <Link
                 className="learning-next-cta"
-                href={`/plan/assess?profession=${profession.slug}&grade=${selected.code}${target ? "&focus=" + encodeURIComponent(target.competencyId) : ""}`}
+                href={assessmentHref(
+                  profession.slug,
+                  selected.code,
+                  target ? { focus: target.competencyId } : {},
+                )}
               >
                 Далее
                 <IconArrowRight />

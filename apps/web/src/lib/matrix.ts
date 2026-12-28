@@ -46,6 +46,8 @@ export interface MatrixRow extends MatrixCompetencyView {
 /** Матрица для предпросмотра без аккаунта: считает сервер, хранит браузер. */
 export interface MatrixPreview {
   contentVersion: string;
+  /** Оценка относится к другой версии требований или не содержит версии. */
+  stale: boolean;
   profession: MatrixProfession;
   grade: MatrixGrade;
   rows: MatrixRow[];

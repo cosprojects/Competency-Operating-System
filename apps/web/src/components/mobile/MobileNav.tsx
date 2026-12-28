@@ -11,6 +11,7 @@ import {
   IconCloseSquare,
   IconHome,
   IconHomeAdd,
+  IconInfo,
   IconMenu,
   IconPlaster,
   IconQuestion,
@@ -42,6 +43,12 @@ const ITEMS = [
     label: "План",
     icon: IconGraphUp,
     match: (p: string) => p === "/plan" || p.startsWith("/plan/"),
+  },
+  {
+    href: "/about",
+    label: "Об AXIONA",
+    icon: IconInfo,
+    match: (p: string) => p === "/about",
   },
 ];
 

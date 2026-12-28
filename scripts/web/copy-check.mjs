@@ -45,6 +45,7 @@ const ALLOWLIST = [
  */
 const AUTHORED = [
   /(^|\/)app\/page\.tsx$/,
+  /(^|\/)components\/home\/LandingHome\.tsx$/,
   /(^|\/)components\/WhyDialog\.tsx$/,
   /(^|\/)components\/account\/WelcomeToast\.tsx$/,
   /(^|\/)lib\/landing-variants\.ts$/,

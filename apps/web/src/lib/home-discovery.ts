@@ -88,7 +88,7 @@ export function buildHomeDiscovery(
         kind: "example",
         eyebrow: "Доступность / Пример задачи",
         title: "Как проверить доступность формы",
-        description: "Проверь форму регистрации клавишей Tab и найди, где пропадает выделение.",
+        description: "Узнай, как заметить, что при переходе между полями теряется фокус.",
         ctaLabel: "Открыть компетенцию",
         href: `/professions/${profession.slug}/${accessibility.id}`,
         competencyId: accessibility.id,

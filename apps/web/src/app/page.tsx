@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { HomeDashboard } from "@/components/home/HomeDashboard";
-import { LandingHome } from "@/components/home/LandingHome";
+import { WelcomeHome } from "@/components/home/WelcomeHome";
 import { getCurrentUser } from "@/lib/auth";
 import { readFocus } from "@/lib/focus-server";
 import { loadDashboard } from "@/lib/home-server";
@@ -8,9 +8,9 @@ import { canonical, socialMetadata } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
-const HOME_TITLE = "AXIONA — разберись в профессии и строй свой путь развития";
+const HOME_TITLE = "AXIONA — выбери профессию и узнай, какие навыки нужны";
 const HOME_DESCRIPTION =
-  "AXIONA собирает профессиональные знания и навыки в понятную структуру: компетенции, знания, навыки и материалы для развития.";
+  "Первый шаг в AXIONA: посмотри, какие навыки нужны в профессии, оцени свой уровень и реши, что изучать дальше.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const user = await getCurrentUser();
@@ -33,10 +33,9 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Корень сайта.
  *
- * Пока профессия не выбрана явно, показываем прежнюю главную — она же
- * доступна как «Об AXIONA» по адресу `/about`. После выбора отдаём
- * персональную главную только для активной профессии; данные не кэшируются
- * между пользователями.
+ * Пока профессия не выбрана явно, показываем короткое приветствие и один
+ * переход к выбору. Подробный рассказ о продукте остался на `/about`,
+ * персональная главная — только для активной профессии.
  */
 export default async function HomePage({
   searchParams,
@@ -46,9 +45,9 @@ export default async function HomePage({
   const { welcome } = await searchParams;
   const user = await getCurrentUser();
   const focus = await readFocus(user);
-  if (!focus) return <LandingHome welcome={welcome} />;
+  if (!focus) return <WelcomeHome userEmail={user?.email ?? null} welcome={welcome} />;
 
   const data = await loadDashboard(user, focus);
-  if (!data) return <LandingHome welcome={welcome} />;
+  if (!data) return <WelcomeHome userEmail={user?.email ?? null} welcome={welcome} />;
   return <HomeDashboard data={data} />;
 }

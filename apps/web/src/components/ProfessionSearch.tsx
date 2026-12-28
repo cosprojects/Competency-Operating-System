@@ -7,7 +7,7 @@ import { IconCloseSquare } from "@/components/icons";
 import { ProfessionTile } from "@/components/ProfessionTile";
 import type { SearchProfession } from "@/components/ProfessionTile";
 import { ProfessionChooser } from "@/components/home/ProfessionChooser";
-import { matchesSearchTokens } from "@/lib/search-index";
+import { compactSearchText, matchesSearchTokens } from "@/lib/search-index";
 
 export type { SearchProfession } from "@/components/ProfessionTile";
 
@@ -16,11 +16,6 @@ export interface SearchGroup {
   title: string;
   professions: SearchProfession[];
 }
-
-function normalize(value: string): string {
-  return value.trim().toLowerCase().replaceAll("ё", "е");
-}
-
 
 export function ProfessionSearch({
   groups,
@@ -39,7 +34,7 @@ export function ProfessionSearch({
   // Фильтрация идёт по отложенному значению: поле ввода не ждёт пересчёта
   // списка и остаётся отзывчивым на каждом символе.
   const deferredQuery = useDeferredValue(query);
-  const normalized = normalize(deferredQuery);
+  const normalized = compactSearchText(deferredQuery);
 
   const visibleGroups = useMemo(
     () =>

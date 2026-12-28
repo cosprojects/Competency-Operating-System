@@ -7158,6 +7158,21 @@ button.rail-item {
   display: none;
 }
 
+/* Приветствие первого визита: рабочий рейл и нижнее меню остаются в разметке
+   каркаса, но не выводятся — на экране только спокойная шапка онбординга. */
+body:has([data-welcome-page]) .nav-rail,
+body:has([data-welcome-page]) .mobile-nav {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  /* На приветствии нет нижнего меню, поэтому баннер не нужно поднимать на
+     его высоту: иначе на коротком экране он закрывает основной CTA. */
+  body:has([data-welcome-page]) .consent-banner {
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}
+
 @media (max-width: 900px) {
   /* Старый рейл на мобильных скрыт — его заменяет нижняя панель */
   .nav-rail,

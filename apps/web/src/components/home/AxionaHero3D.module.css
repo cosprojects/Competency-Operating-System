@@ -16,6 +16,20 @@
   pointer-events: none;
 }
 
+/* В приветствии фигура живёт в потоке: размер задаёт колонка/обёртка,
+   пропорции остаются теми же 845:475, а на телефоне остаётся постер. */
+.figure.onboarding {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 845 / 475;
+  margin: 0;
+}
+
 .figure canvas {
   display: block;
   width: 100%;
@@ -51,7 +65,7 @@
    • ≤ 1280px  — фигура скрыта, hero остаётся текстовым.
    На телефоне/планшете сцену не поднимаем вовсе (см. AxionaHero3D.tsx). */
 @media (max-width: 1499px) and (min-width: 1281px) {
-  .figure {
+  .figure:not(.onboarding) {
     width: calc(119vw - 1146px);
     height: auto;
     aspect-ratio: 845 / 475;
@@ -59,7 +73,7 @@
 }
 
 @media (max-width: 1280px) {
-  .figure {
+  .figure:not(.onboarding) {
     display: none;
   }
 }

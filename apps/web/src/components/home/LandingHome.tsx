@@ -1,6 +1,5 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import Link from "next/link";
-import { WelcomeToast } from "@/components/account/WelcomeToast";
 import { IconCheckCircle } from "@/components/icons";
 import { HomeWhyButton } from "@/components/home/HomeWhyButton";
 import { AxionaHero3D } from "@/components/home/AxionaHero3D";
@@ -42,10 +41,10 @@ const ROADMAP = [
 ];
 
 /**
- * Текущая главная без персонального фокуса. Она же открывается как «Об AXIONA»
- * (`/about`), пока профессия не выбрана.
+ * Подробный рассказ о продукте. Открывается на `/about`; первый визит на `/`
+ * обслуживает короткое приветствие `WelcomeHome`.
  */
-export async function LandingHome({ welcome }: { welcome?: string }) {
+export async function LandingHome() {
   const user = await getCurrentUser();
   let savedSlugs: string[] = [];
   if (user) {
@@ -217,7 +216,6 @@ export async function LandingHome({ welcome }: { welcome?: string }) {
         </div>
       </div>
       <SiteFooter />
-      {welcome === "1" ? <WelcomeToast /> : null}
     </>
   );
 }

@@ -36,6 +36,20 @@ export function AppShell({
   const isWorkspace = pathname.startsWith("/admin");
   const isSecondary = !isHome && !isSearch && !isCanvas && !isPlain && !isWorkspace;
 
+  // Выбор профессии для первого визита — самостоятельный экран со своей
+  // спокойной шапкой. Рабочий рейл, мобильное меню и футер здесь не нужны.
+  if (pathname === "/choose-profession") {
+    return (
+      <>
+        <main className="app-main">
+          <div className="app-viewport">{children}</div>
+        </main>
+        <ToastHost />
+        <ButtonHoverLights />
+      </>
+    );
+  }
+
   return (
     <>
       <NavRail user={user} />

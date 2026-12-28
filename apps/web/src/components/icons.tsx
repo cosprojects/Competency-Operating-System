@@ -117,6 +117,15 @@ export function IconCheckCircle({ className }: { className?: string }) {
   );
 }
 
+// Простая галочка для выбранной строки списка.
+export function IconCheck({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+      <path d="m5 12 4.5 4.5L19 7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor" />
+    </svg>
+  );
+}
+
 export function IconAddSquare({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>

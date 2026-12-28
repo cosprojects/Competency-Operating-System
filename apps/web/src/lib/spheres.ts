@@ -17,6 +17,12 @@
 export interface SphereDefinition {
   id: string;
   title: string;
+  /**
+   * Направление продукта, к которому относится сфера. Несколько сфер могут
+   * входить в одно направление: например, «Исследования» — часть дизайна.
+   * Для первого знакомства показываем именно направления, а не внутренние сферы.
+   */
+  direction: string;
   /** Базовый цвет сферы: цвет текста бейджа; фон — этот же цвет с alpha 20%. */
   color: string;
   slugs: string[];
@@ -38,6 +44,7 @@ export const SPHERES: SphereDefinition[] = [
   {
     id: "design",
     title: "Дизайн",
+    direction: "Дизайн",
     color: "#4f46e5",
     slugs: [
       "uxui",
@@ -57,6 +64,7 @@ export const SPHERES: SphereDefinition[] = [
   {
     id: "research",
     title: "Исследования",
+    direction: "Дизайн",
     color: "#0ea5e9",
     slugs: ["uxresearch"],
   },
@@ -65,6 +73,7 @@ export const SPHERES: SphereDefinition[] = [
 export const FALLBACK_SPHERE: SphereDefinition = {
   id: "other",
   title: "Другое",
+  direction: "Другое",
   color: "#64748b",
   slugs: [],
 };

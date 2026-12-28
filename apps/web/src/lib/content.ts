@@ -150,6 +150,8 @@ export function contentTypeSummary(competency: ContentCompetency): string {
 export interface ProfessionGroup {
   id: string;
   title: string;
+  /** Направление продукта: сферы «Исследования» и «Дизайн» входят в «Дизайн». */
+  direction: string;
   color: string;
   professions: ContentProfession[];
 }
@@ -171,13 +173,20 @@ export function getProfessionGroups(): ProfessionGroup[] {
     const sorted = [...professions].sort((a, b) =>
       (b.updatedAt ?? "").localeCompare(a.updatedAt ?? ""),
     );
-    groups.push({ id: sphere.id, title: sphere.title, color: sphere.color, professions: sorted });
+    groups.push({
+      id: sphere.id,
+      title: sphere.title,
+      direction: sphere.direction,
+      color: sphere.color,
+      professions: sorted,
+    });
   }
   const rest = getProfessions().filter((profession) => !placed.has(profession.slug));
   if (rest.length > 0) {
     groups.push({
       id: FALLBACK_SPHERE.id,
       title: "Другие профессии",
+      direction: FALLBACK_SPHERE.direction,
       color: FALLBACK_SPHERE.color,
       professions: rest,
     });

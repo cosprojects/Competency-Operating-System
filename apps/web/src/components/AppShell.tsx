@@ -26,6 +26,7 @@ export function AppShell({
   const isHome = pathname === "/" || pathname === "/about";
   const isSearch = pathname === "/professions";
   const isCanvas = isCanvasPath(pathname);
+  const isLearningStand = pathname.startsWith("/dev/learning-components");
   const isPlain =
     pathname === "/login" ||
     pathname === "/register" ||
@@ -48,6 +49,12 @@ export function AppShell({
         <ButtonHoverLights />
       </>
     );
+  }
+
+  // Локальный стенд DS-09.5 вне публичной навигации: собственный контейнер
+  // без рейла и футера; маршрут закрыт в production на уровне страницы.
+  if (isLearningStand) {
+    return <main>{children}</main>;
   }
 
   return (

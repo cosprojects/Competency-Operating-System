@@ -29,5 +29,12 @@ COPY --from=builder /app/package.json /app/package.json
 COPY --from=builder /app/apps/web/package.json ./package.json
 COPY --from=builder /app/apps/web/.next ./.next
 COPY --from=builder /app/apps/web/public ./public
+COPY --from=builder /app/release/beta-1.json /app/apps/web/release/beta-1.json
+COPY --from=builder /app/release/beta-1-source-review.json /app/apps/web/release/beta-1-source-review.json
+COPY --from=builder /app/src/methodology/v1/competency/model/competencies.json /app/apps/web/src/methodology/v1/competency/model/competencies.json
+COPY --from=builder /app/src/methodology/v1/competency/model/professions.json /app/apps/web/src/methodology/v1/competency/model/professions.json
+COPY --from=builder /app/src/methodology/v1/matrix/content/competencies.json /app/apps/web/src/methodology/v1/matrix/content/competencies.json
+COPY --from=builder /app/src/methodology/v1/competency/catalog/it.json /app/apps/web/src/methodology/v1/competency/catalog/it.json
+COPY --from=builder /app/src/methodology/v1/learning-sources/registry.json /app/apps/web/src/methodology/v1/learning-sources/registry.json
 EXPOSE 3000
 CMD ["node", "/app/node_modules/next/dist/bin/next", "start", "-p", "3000"]

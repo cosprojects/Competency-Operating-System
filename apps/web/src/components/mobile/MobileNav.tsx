@@ -60,6 +60,12 @@ const ADMIN_ITEMS = [
     match: (p: string) => p.startsWith("/admin/materials") || p === "/admin",
   },
   {
+    href: "/admin/learning",
+    label: "Обучение",
+    icon: IconGraduation,
+    match: (p: string) => p.startsWith("/admin/learning"),
+  },
+  {
     href: "/admin/metrics",
     label: "Аналитика",
     icon: IconChart,

@@ -61,6 +61,12 @@ const ADMIN_ITEMS = [
     match: (pathname: string) => pathname.startsWith("/admin/materials") || pathname === "/admin",
   },
   {
+    href: "/admin/learning",
+    label: "Обучение",
+    icon: IconGraduation,
+    match: (pathname: string) => pathname.startsWith("/admin/learning"),
+  },
+  {
     href: "/admin/metrics",
     label: "Аналитика",
     icon: IconChart,

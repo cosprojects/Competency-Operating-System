@@ -436,3 +436,254 @@ model MatrixRun {
   @@index([userId, createdAt])
   @@index([professionSlug, gradeCode])
 }
+
+// ---- DS-09.4: автоматический цикл обучения, агенты, бюджет и версии ----
+// Попытка: fixture/dry-run по умолчанию; публичная автопубликация выключена.
+// Тарифы, ключи и суммы в схеме не задаются и не подставляются.
+
+model LearningSettings {
+  id                       String   @id @default("default")
+  scheduleEnabled          Boolean  @default(false)
+  timezone                 String   @default("UTC")
+  scheduleFrequencyMinutes Int?
+  maxRevisionsPerTask      Int      @default(2)
+  maxRetryAttempts         Int      @default(2)
+  timeoutMs                Int      @default(120000)
+  parallelism              Int      @default(1)
+  batchSize                Int      @default(1)
+  maxCallsPerRun           Int      @default(20)
+  limitRunAmount           Float?
+  limitDayAmount           Float?
+  limitMonthAmount         Float?
+  currency                 String?
+  tariffVersion            String?
+  liveCallsEnabled         Boolean  @default(false)
+  publicAutopublishEnabled Boolean  @default(false)
+  updatedBy                String?
+  updatedAt                DateTime @updatedAt
+  createdAt                DateTime @default(now())
+}
+
+model LearningAgentConfig {
+  id             String   @id @default(cuid())
+  agent          String   @unique
+  name           String
+  model          String?
+  promptVersion  String
+  enabled        Boolean  @default(true)
+  order          Int      @default(0)
+  dependsOnJson  String   @default("[]")
+  updatedBy      String?
+  updatedAt      DateTime @updatedAt
+  createdAt      DateTime @default(now())
+}
+
+model LearningLock {
+  key       String   @id
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model LearningCycle {
+  id               String    @id @default(cuid())
+  runId            String    @unique
+  runKey           String    @unique
+  contentHash      String
+  semanticKey      String
+  mode             String    @default("fixture")
+  trigger          String
+  status           String
+  currentStep      String?
+  snapshotJson     String
+  settingsJson     String
+  inputJson        String
+  requestedBy      String
+  synthetic        Boolean   @default(true)
+  publishTarget    String    @default("disabled")
+  pauseRequested   Boolean   @default(false)
+  stopRequested    Boolean   @default(false)
+  lastErrorCode    String?
+  lastErrorMessage String?
+  startedAt        DateTime?
+  finishedAt       DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  steps        LearningCycleStep[]
+  objectives   LearningObjective[]
+  taskVersions LearningTaskVersion[]
+  reviews      LearningMethodologistReview[]
+  usage        LearningLlmUsage[]
+  publications LearningPublication[]
+
+  @@index([status, createdAt])
+  @@index([semanticKey])
+}
+
+model LearningCycleStep {
+  id             String    @id @default(cuid())
+  cycleId        String
+  cycle          LearningCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  step           String
+  agent          String
+  status         String
+  attempt        Int       @default(1)
+  idempotencyKey String
+  inputHash      String?
+  outputHash     String?
+  startedAt      DateTime?
+  finishedAt     DateTime?
+  errorCode      String?
+  errorMessage   String?
+  metaJson       String    @default("{}")
+  createdAt      DateTime  @default(now())
+
+  @@index([cycleId])
+  @@index([idempotencyKey])
+}
+
+model LearningObjective {
+  id              String   @id @default(cuid())
+  objectiveId     String
+  cycleId         String
+  cycle           LearningCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  semanticKey     String
+  contentHash     String
+  competencyId    String
+  descriptorLevel Int
+  descriptorPart  String
+  professionId    String
+  contextId       String
+  version         Int      @default(1)
+  status          String
+  idStatus        String
+  payloadJson     String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([objectiveId, version])
+  @@index([semanticKey])
+}
+
+model LearningTaskVersion {
+  id              String   @id @default(cuid())
+  taskId          String
+  version         Int
+  cycleId         String
+  cycle           LearningCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  objectiveId     String
+  professionId    String
+  contextId       String
+  status          String
+  schemaVersion   String
+  contentHash     String
+  conditionPublic String
+  answerKeyJson   String
+  payloadJson     String
+  authorType      String   @default("generator")
+  authorId        String?
+  changeReason    String?
+  sourceVersionId String?
+  createdAt       DateTime @default(now())
+
+  @@unique([taskId, version])
+  @@index([status])
+  @@index([cycleId])
+}
+
+model LearningMethodologistReview {
+  id                          String   @id @default(cuid())
+  reviewId                    String   @unique
+  taskVersionId               String
+  taskId                      String
+  taskVersion                 Int
+  cycleId                     String
+  cycle                       LearningCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  independent                 Boolean  @default(true)
+  separateSession             Boolean  @default(true)
+  authorSelfAssessmentVisible Boolean  @default(false)
+  reviewerModel               String?
+  promptVersion               String
+  verdict                     String
+  perCriterionJson            String
+  answerChecksJson            String
+  requiredChangesJson         String
+  blockingReasonsJson         String
+  disputedInterpretation      String?
+  ownSolution                 String?
+  payloadJson                 String
+  createdAt                   DateTime @default(now())
+
+  @@index([taskId, taskVersion])
+  @@index([cycleId])
+}
+
+model LearningLlmUsage {
+  id            String    @id @default(cuid())
+  cycleId       String
+  cycle         LearningCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  step          String
+  objectiveId   String?
+  taskId        String?
+  taskVersion   Int?
+  model         String
+  promptVersion String
+  startedAt     DateTime
+  finishedAt    DateTime?
+  cacheHitTokens  Int?
+  cacheMissTokens Int?
+  outputTokens    Int?
+  tariffVersion String?
+  currency      String?
+  tariffDate    String?
+  costAmount    Float?
+  costBasis     String
+  status        String
+  errorCode     String?
+  errorMessage  String?
+  attempt       Int       @default(1)
+  createdAt     DateTime  @default(now())
+
+  @@index([cycleId, step])
+  @@index([taskId, taskVersion])
+  @@index([createdAt])
+}
+
+model LearningTariff {
+  id                     String   @id @default(cuid())
+  version                String   @unique
+  model                  String
+  currency               String
+  cacheHitPerMillion     Float
+  cacheMissPerMillion    Float
+  outputPerMillion       Float
+  effectiveFrom          DateTime
+  effectiveTo            DateTime?
+  confirmed              Boolean  @default(false)
+  source                 String?
+  createdBy              String?
+  createdAt              DateTime @default(now())
+}
+
+model LearningPublication {
+  id             String   @id @default(cuid())
+  cycleId        String
+  cycle          LearningCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  taskId         String
+  taskVersionId  String
+  version        Int
+  target         String   @default("simulated_test_catalog")
+  status         String   @default("published")
+  simulation     Boolean  @default(true)
+  active         Boolean  @default(true)
+  publishedBy    String
+  publishedAt    DateTime @default(now())
+  rolledBackBy   String?
+  rolledBackAt   DateTime?
+  rollbackReason String?
+  restoredAt     DateTime?
+
+  @@index([taskId, active])
+  @@index([cycleId])
+  @@index([target])
+}
